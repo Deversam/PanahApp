@@ -65,8 +65,15 @@ class AppUpdateNotifier extends _$AppUpdateNotifier with AppLogger {
             try {
               final latestVersion = releaseOrder(remote.version, remote.suffix);
               final currentVersion = releaseOrder(appInfo.version, appInfo.beta);
-              if (latestVersion > currentVersion) {
-                if (remote.fullVersion == _ignoreReleasePref.read()) {
+              // PanahGozar test-N tags: compare run numbers. The running build's number is baked
+              // in by CI (--dart-define=panahgozar_release=<run number>); 0 = unknown/older build,
+              // which is offered the newest release once (dismissal is remembered per tag).
+              const ownRelease = int.fromEnvironment('panahgozar_release');
+              final remoteRun = int.tryParse(remote.buildNumber) ?? 0;
+              final isTestTag = remote.releaseTag.startsWith('test-');
+              final newer = isTestTag ? remoteRun > ownRelease : latestVersion > currentVersion;
+              if (newer) {
+                if (remote.fullVersion == _ignoreReleasePref.read() || remote.releaseTag == _ignoreReleasePref.read()) {
                   loggy.debug("ignored release [${remote.fullVersion}]");
                   return state = AppUpdateStateIgnored(remote);
                 }
@@ -116,7 +123,7 @@ class AppUpdateNotifier extends _$AppUpdateNotifier with AppLogger {
 
   Future<void> ignoreRelease(RemoteVersionEntity version) async {
     loggy.debug("ignoring release [${version.fullVersion}]");
-    await _ignoreReleasePref.write(version.fullVersion);
+    await _ignoreReleasePref.write(version.releaseTag);
     state = AppUpdateStateIgnored(version);
   }
 }

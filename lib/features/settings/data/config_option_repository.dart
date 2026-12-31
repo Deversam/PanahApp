@@ -48,14 +48,11 @@ abstract class ConfigOptions {
     mapFrom: Region.values.byName,
     mapTo: (value) => value.name,
   );
+
   /// A GitHub proxy for where GitHub is blocked: the core fetches the app's own files on GitHub (free
   /// profiles, app lists, releases) through it when neither GitHub nor jsDelivr answers. Rule sets
   /// download through the selected proxy and never use it. Empty: none.
-  static final githubProxy = PreferencesNotifier.create<String, String>(
-    "github-proxy",
-    "",
-    validator: isGithubProxy,
-  );
+  static final githubProxy = PreferencesNotifier.create<String, String>("github-proxy", "", validator: isGithubProxy);
   static final useSystemTlsEngine = PreferencesNotifier.create<bool, bool>("use-system-tls-engine", true);
   static final certificateStore = PreferencesNotifier.create<CertificateStore, String>(
     "certificate-store",
@@ -82,7 +79,6 @@ abstract class ConfigOptions {
     mapFrom: (value) => value != "off",
     mapTo: (value) => value ? "on" : "off",
   );
-
 
   /// Android: what to do with TUN connections no app owns, e.g. from an app left out of the VPN that
   /// binds its socket to the VPN network (#2927). Off by default.
@@ -116,7 +112,7 @@ abstract class ConfigOptions {
 
   static final remoteDnsAddress = PreferencesNotifier.create<String, String>(
     "remote-dns-address",
-    "tcp://8.8.8.8",
+    "https://8.8.8.8/dns-query", // PanahGozar: DoH remote DNS (PattNG-style), faster than tcp DNS
     possibleValues: List.of([
       "local",
       // "udp://223.5.5.5",
@@ -125,6 +121,7 @@ abstract class ConfigOptions {
       "tcp://8.8.8.8",
       "tcp://1.1.1.1",
       "https://1.1.1.1/dns-query",
+      "https://8.8.8.8/dns-query",
       "https://dns.cloudflare.com/dns-query",
       "tcp://4.4.2.2",
     ]),
@@ -272,7 +269,7 @@ abstract class ConfigOptions {
 
   static final connectionTestUrl = PreferencesNotifier.create<String, String>(
     "connection-test-url",
-    "http://captive.apple.com/hotspot-detect.html",
+    "http://connectivitycheck.gstatic.com/generate_204",
     possibleValues: List.of([
       "http://connectivitycheck.gstatic.com/generate_204",
       "http://www.gstatic.com/generate_204",
@@ -406,7 +403,10 @@ abstract class ConfigOptions {
   /// tab still does.
   static final hideLocalProxyOnPick = PreferencesNotifier.create<bool, bool>("hide-local-proxy-on-pick", false);
 
-  static final enableFakeDns = PreferencesNotifier.create<bool, bool>("enable-fake-dns", false);
+  static final enableFakeDns = PreferencesNotifier.create<bool, bool>(
+    "enable-fake-dns",
+    true,
+  ); // PanahGozar: FakeDNS on like PattNG
 
   // static final enableDnsRouting = PreferencesNotifier.create<bool, bool>("enable-dns-routing", true);
 
@@ -534,7 +534,8 @@ abstract class ConfigOptions {
     "extra-security-psiphon-protocol-mode",
     PsiphonProtocolMode.auto,
     // in-proxy cannot run behind the user's proxy: the hop keeps every protocol then
-    mapFrom: (value) => PsiphonProtocolMode.behindDetour.firstWhere((e) => e.name == value, orElse: () => PsiphonProtocolMode.auto),
+    mapFrom: (value) =>
+        PsiphonProtocolMode.behindDetour.firstWhere((e) => e.name == value, orElse: () => PsiphonProtocolMode.auto),
     mapTo: (value) => value.name,
   );
 
@@ -558,7 +559,8 @@ abstract class ConfigOptions {
   static final unblockerPsiphonProtocolMode = PreferencesNotifier.create<PsiphonProtocolMode, String>(
     "unblocker-psiphon-protocol-mode",
     PsiphonProtocolMode.auto,
-    mapFrom: (value) => PsiphonProtocolMode.values.firstWhere((e) => e.name == value, orElse: () => PsiphonProtocolMode.auto),
+    mapFrom: (value) =>
+        PsiphonProtocolMode.values.firstWhere((e) => e.name == value, orElse: () => PsiphonProtocolMode.auto),
     mapTo: (value) => value.name,
   );
 
@@ -1085,10 +1087,7 @@ class ConfigOptionRepository with ExceptionHandler, InfraLogger {
           final own = options.toJson();
           final merged = keepOwnRemoteDnsOnly(
             own,
-            keepOwnDnsBehindExtraSecurity(
-              own,
-              ProfileParser.applyProfileOverride(options.toJson(), profileOverride),
-            ),
+            keepOwnDnsBehindExtraSecurity(own, ProfileParser.applyProfileOverride(options.toJson(), profileOverride)),
           );
           // a profile does not undo the kill switch, nor turn it or its firewall on or off
           final kept = keepOwnBlockQuic(own, keepOwnKillSwitch(own, merged));

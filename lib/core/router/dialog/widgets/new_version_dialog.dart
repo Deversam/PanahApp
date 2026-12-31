@@ -37,9 +37,11 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
     }, [newVersion]);
 
     Future<void> openPage() => UriUtils.tryLaunch(Uri.parse(newVersion.url));
-    Future<void> update() async {
-      final updating = await ref.read(appUpdaterProvider.notifier).update(newVersion);
-      if (!updating) await openPage();
+    // PanahGozar: no auto-install — «دانلود» opens the release page, user installs manually.
+    Future<void> update() => openPage();
+    Future<void> later() async {
+      await ref.read(appUpdateNotifierProvider.notifier).ignoreRelease(newVersion);
+      if (context.mounted) context.pop();
     }
 
     return PopScope(
@@ -172,7 +174,7 @@ class NewVersionDialog extends HookConsumerWidget with PresLogger {
           // "ignore" is in the content: three buttons did not fit one row on a phone in longer
           // languages (Persian, Russian), and the dialog stacked them
           AppUpdaterIdle() => [
-            TextButton(onPressed: context.pop, child: Text(t.common.later)),
+            TextButton(onPressed: later, child: Text(t.common.later)),
             FilledButton(onPressed: update, child: Text(text.updateNow)),
           ],
         },

@@ -177,8 +177,8 @@ abstract class Preferences {
   /// day after the start. A check from About runs either way.
   static final autoCheckUpdates = PreferencesNotifier.create<bool, bool>(
     "auto_check_updates",
-    false,
-  ); // PanahGozar: no upstream update check
+    true,
+  ); // PanahGozar: check Deversam/PanahApp releases (throttled in AppUpdateNotifier)
 
   /// The dev build (version+build) that last joined the beta channel on its own, so that a dev
   /// build joins it once and the user can still leave it.

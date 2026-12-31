@@ -99,7 +99,7 @@
   "intro": {
     "banner": "All you need for an unrestricted internet",
     "termsAndPolicyCaution(rich)": "By continuing you agree to ${tap(@:pages.about.termsAndConditions)}",
-    "info(rich)": "PanahGozar, based on Hiddify (GPL-3.0). ${tap_source(Open source)} and ${tap_license(License)}"
+    "info(rich)": "PanahGozar (GPL-3.0). ${tap_source(Open source)} and ${tap_license(License)}"
   },
   "pages": {
     "home": {
@@ -504,7 +504,7 @@
         "decryptionPassword": "Decryption password (optional)",
         "decryptionPasswordHint": "With it, and only with it, the config can be turned back into a normal one",
         "publicKey": "Config encryption public key",
-        "publicKeyMsg": "Providers encrypt configs for PanahGozar with this key (HiddifyCli config encrypt)."
+        "publicKeyMsg": "Providers encrypt configs for PanahGozar with this key."
       },
       "reorder": "Drag to reorder",
       "share": {
@@ -947,7 +947,7 @@
         "cycleServiceMode": "Switch to the next service mode",
         "off": "Off",
         "failed": "Could not register: taken by another app or not supported here",
-        "failedLinux": "Could not register: taken by another app or not supported here (Wayland). You can bind “HiddifyCli app toggle” to a shortcut in your desktop's keyboard settings instead.",
+        "failedLinux": "Could not register: taken by another app or not supported here (Wayland). You can bind “app toggle” to a shortcut in your desktop's keyboard settings instead.",
         "recordMsg": "Hold Ctrl, Alt, Shift or ${meta} and press a letter, a digit, F1 to F12 or Space. Esc cancels.",
         "needModifier": "Hold Ctrl, Alt, Shift or ${meta} with the key",
         "unsupportedKey": "This key can not be used: pick a letter, a digit, F1 to F12 or Space",
@@ -2072,12 +2072,12 @@
       "description(rich)": "By using Psiphon, you agree to the ${tos(Terms of service)} and acknowledge the ${privacy(Privacy policy)}. Read them carefully before you continue."
     },
     "newVersion": {
-      "title": "Update available",
-      "msg": "A new version of @:common.appTitle is available. Update now?",
+      "title": "New PanahGozar version",
+      "msg": "A new PanahGozar version is available. Download it to keep the best connection.",
       "currentVersion": "Current version",
       "newVersion": "New version",
       "changelog": "What's new",
-      "updateNow": "Update now",
+      "updateNow": "Download",
       "downloading": "Downloading…",
       "installing": "Starting the installer…",
       "allowInstall": "Allow PanahGozar to install apps in the settings that opened, then try again.",
@@ -2211,7 +2211,7 @@
       "msg": "Let’s get started. Add a connection profile with your VPN server details.\n\nNo server yet? No problem. The guide below shows how to set one up for free.",
       "helpBtn": {
         "label": "Show me how",
-        "url": "https://hiddify.com/manager/"
+        "url": "https://github.com/Deversam/PanahApp"
       }
     },
     "unknownDomainsWarning": {

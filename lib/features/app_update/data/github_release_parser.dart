@@ -10,6 +10,31 @@ abstract class GithubReleaseParser {
   static RemoteVersionEntity? parse(Map<String, dynamic> json) {
     if (json['draft'] == true) return null;
     final fullTag = (json['tag_name'] as String? ?? '').trim();
+    // PanahGozar CI tags: test-<run number> (e.g. test-41). Map to 0.0.<run> so ordering works;
+    // preRelease is false so every user is offered it (all PanahGozar releases are prereleases).
+    final testMatch = RegExp(r'^test-(\d+)$').firstMatch(fullTag);
+    if (testMatch != null) {
+      return RemoteVersionEntity(
+        version: '0.0.${testMatch.group(1)}',
+        buildNumber: testMatch.group(1)!,
+        releaseTag: fullTag,
+        preRelease: false,
+        url: json['html_url'] as String,
+        publishedAt: DateTime.parse(json['published_at'] as String),
+        flavor: Environment.prod,
+        assets: [
+          for (final asset in json['assets'] as List? ?? const [])
+            if (asset case {'name': final String name, 'browser_download_url': final String url})
+              ReleaseAsset(
+                name: name,
+                url: url,
+                size: (asset['size'] as num?)?.toInt() ?? 0,
+                digest: asset['digest'] is String ? asset['digest'] as String : null,
+              ),
+        ],
+        changelog: changelog(json['body'] as String? ?? ''),
+      );
+    }
     final match = _tag.firstMatch(fullTag);
     if (match == null) return null;
     final suffix = match.group(2) ?? '';
