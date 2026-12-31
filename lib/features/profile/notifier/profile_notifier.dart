@@ -11,6 +11,7 @@ import 'package:hiddify/core/model/failures.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
+import 'package:hiddify/features/panahgozar_login/subscription_mirrors.dart';
 import 'package:hiddify/features/profile/add/model/free_profiles_model.dart';
 import 'package:hiddify/features/profile/add/profile_files.dart';
 import 'package:hiddify/features/profile/config_editor/model/device_fields.dart';
@@ -624,6 +625,12 @@ class UpdateProfileNotifier extends _$UpdateProfileNotifier with AppLogger {
           )
           .run();
       final failure = result.getLeft().toNullable();
+      if (failure == null) return result;
+      // PanahGozar mirror fallback: the same subscription through the next
+      // mirror (Iran -> ParsPack -> Netherlands -> GitHub). A mirror that
+      // succeeds becomes the profile's URL (upsertRemote by profileId).
+      final mirrored = await _updateViaMirrors(profile, isBulk: isBulk);
+      if (mirrored != null && mirrored.isRight()) return mirrored;
       // a link encrypted with the app key is the core's alone to open: credentials can not be put in it
       if (isBulk || isEncryptedLink(url)) return result;
       if (failure is! ProfileDownloadFailure || failure.problem != DownloadProblem.authRequired) return result;
@@ -632,6 +639,33 @@ class UpdateProfileNotifier extends _$UpdateProfileNotifier with AppLogger {
       url = ProfileCredentials.withBasicAuth(url, credentials);
     }
   });
+
+  /// Tries the stored PanahGozar mirrors other than [profile]'s current URL,
+  /// in order. Null when this profile is not a PanahGozar subscription or no
+  /// mirror is stored; otherwise the first success, or the last failure.
+  Future<Either<ProfileFailure, Unit>?> _updateViaMirrors(RemoteProfileEntity profile, {required bool isBulk}) async {
+    final stored = await PanahgozarSubscriptionMirrors.load();
+    final mirrors = PanahgozarSubscriptionMirrors.ordered([
+      ...stored,
+      ...PanahgozarSubscriptionMirrors.derive(profile.url),
+    ]).where((url) => url != profile.url).toList();
+    if (mirrors.isEmpty || !PanahgozarSubscriptionMirrors.belongsTo(profile.url, stored)) return null;
+    Either<ProfileFailure, Unit>? last;
+    for (final mirror in mirrors) {
+      loggy.info('subscription mirror fallback: trying next mirror');
+      final result = await _profilesRepo
+          .upsertRemote(
+            mirror,
+            profileId: profile.id,
+            onSkipped: (s) => _skipped = s,
+            askPassword: isBulk ? null : ({required wrong}) => _askOpeningPassword(ref, wrong: wrong),
+          )
+          .run();
+      last = result;
+      if (result.isRight()) return last;
+    }
+    return last;
+  }
 
   /// The update under way, if any.
   Future<void>? _running;

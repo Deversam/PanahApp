@@ -9,6 +9,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
+import 'package:hiddify/features/panahgozar_login/subscription_mirrors.dart';
 import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,17 +17,30 @@ import 'package:material_ui/material_ui.dart';
 /// Configurable at build time: --dart-define=PANAHGOZAR_API_BASE=https://...
 const panahgozarApiBase = String.fromEnvironment(
   'PANAHGOZAR_API_BASE',
-  defaultValue: 'https://ir.panahgozar.cc.cd/app-api',
+  defaultValue: 'https://panahgozar.cc.cd/app-api',
 );
 
 class PanahgozarLoginPage extends HookConsumerWidget {
   const PanahgozarLoginPage({super.key});
 
-  Future<void> _importAndEnter(WidgetRef ref, String subscriptionUrl) async {
-    await ref.read(addProfileNotifierProvider.notifier).addClipboard(subscriptionUrl.trim());
-    final state = ref.read(addProfileNotifierProvider);
-    if (state.hasError) throw state.error!;
-    await ref.read(Preferences.introCompleted.notifier).update(true);
+  /// Imports the subscription, trying each mirror in order until one
+  /// succeeds (Iran -> ParsPack -> Netherlands -> GitHub, as ordered by the
+  /// backend). The mirror list is kept for refresh fallback.
+  Future<void> _importAndEnter(WidgetRef ref, List<String> subscriptionUrls) async {
+    final mirrors = PanahgozarSubscriptionMirrors.ordered(subscriptionUrls);
+    if (mirrors.isEmpty) throw Exception('لینک اشتراک معتبر نیست.');
+    await PanahgozarSubscriptionMirrors.save(mirrors);
+    Object? lastError;
+    for (final url in mirrors) {
+      await ref.read(addProfileNotifierProvider.notifier).addClipboard(url);
+      final state = ref.read(addProfileNotifierProvider);
+      if (!state.hasError) {
+        await ref.read(Preferences.introCompleted.notifier).update(true);
+        return;
+      }
+      lastError = state.error;
+    }
+    throw lastError ?? Exception('دریافت اشتراک از هیچ‌کدام از سرورها ممکن نشد.');
   }
 
   @override
@@ -80,13 +94,20 @@ class PanahgozarLoginPage extends HookConsumerWidget {
       if (data is! Map) throw Exception('پاسخ سرویس ورود معتبر نیست.');
       final token = data['token']?.toString();
       final sub = (data['subscription_url'] ?? data['subscriptionUrl'])?.toString();
-      if (sub == null || sub.isEmpty) {
+      // Ordered mirrors (Iran -> ParsPack -> Netherlands -> GitHub); the
+      // single subscription_url stays as the first/only entry for old backends.
+      final rawMirrors = data['subscription_urls'] ?? data['subscriptionUrls'];
+      final mirrors = PanahgozarSubscriptionMirrors.ordered([
+        if (rawMirrors is List) ...rawMirrors.map((e) => e.toString()),
+        if (sub != null && sub.isNotEmpty) sub,
+      ]);
+      if (mirrors.isEmpty) {
         throw Exception('اشتراکی برای این حساب پیدا نشد. با پشتیبانی در تماس باشید.');
       }
       if (token != null && token.isNotEmpty) {
         await const FlutterSecureStorage().write(key: 'panahgozar_token', value: token);
       }
-      await _importAndEnter(ref, sub);
+      await _importAndEnter(ref, mirrors);
     });
 
     final isDark = theme.brightness == Brightness.dark;
@@ -210,7 +231,7 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                                             if (link.text.trim().isEmpty) {
                                               throw Exception('لینک اشتراک را وارد کنید.');
                                             }
-                                            await _importAndEnter(ref, link.text);
+                                            await _importAndEnter(ref, PanahgozarSubscriptionMirrors.derive(link.text));
                                           }),
                                   ),
                                 ),
@@ -226,7 +247,7 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                                                 .read(dialogNotifierProvider.notifier)
                                                 .showQrScanner();
                                             if (code == null || code.isEmpty) return;
-                                            await _importAndEnter(ref, code);
+                                            await _importAndEnter(ref, PanahgozarSubscriptionMirrors.derive(code));
                                           }),
                                   ),
                                 ),
