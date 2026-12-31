@@ -12,6 +12,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/panah_background.dart';
+import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/features/panahgozar_login/subscription_mirrors.dart';
 import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -211,11 +212,12 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                 padding: const EdgeInsets.all(24),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 420),
-                  child: Card(
-                    elevation: 0,
-                    color: theme.colorScheme.surfaceContainer.withValues(alpha: .94),
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.vertical(top: Radius.circular(120), bottom: Radius.circular(32)),
+                  child: PanahGlassSurface(
+                    // Static surface: real backdrop blur over the night road.
+                    blur: true,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(120),
+                      bottom: Radius.circular(32),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(26, 34, 26, 22),

@@ -39,6 +39,16 @@ abstract final class PanahTokens {
   static const radiusSheet = 32.0;
   static const radiusInput = 18.0;
   static const radiusChip = 999.0;
+
+  // Liquid Glass layer (light, tasteful): translucent fills over the night
+  // road, a specular top highlight and a bright rim. Real backdrop blur is
+  // reserved for a few static surfaces (nav, sheets, login card); scrolling
+  // lists use the same gradient without blur so weak phones stay smooth.
+  static const glassBlurSigma = 16.0;
+  static const glassRimDark = Color(0x59FFFFFF); // white 35%
+  static const glassRimLight = Color(0xB3FFFFFF); // white 70%
+  static const glassHighlightDark = Color(0x14FFFFFF); // white 8%
+  static const glassHighlightLight = Color(0x8CFFFFFF); // white 55%
 }
 
 class ConnectionButtonTheme extends ThemeExtension<ConnectionButtonTheme> {

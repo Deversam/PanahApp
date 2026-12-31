@@ -10,6 +10,7 @@ import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:hiddify/core/widget/ambient_motion.dart';
+import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/core/widget/animated_text.dart';
 import 'package:hiddify/core/widget/unique_keys_layout.dart';
 import 'package:hiddify/features/chain/model/chain_enum.dart';
@@ -600,13 +601,9 @@ class _ConnectionButton extends HookWidget {
         Gap(24 * scale),
         Column(
           children: [
-            Container(
+            PanahGlassSurface(
+              borderRadius: BorderRadius.circular(999),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 9),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainer.withValues(alpha: .88),
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: theme.colorScheme.primary.withValues(alpha: .45)),
-              ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [

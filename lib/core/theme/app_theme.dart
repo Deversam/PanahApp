@@ -54,9 +54,11 @@ class AppTheme {
       labelLarge: base.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
     );
     const pill = StadiumBorder();
+    // Liquid Glass: cards are translucent with a bright rim; the gradient
+    // highlight lives in PanahGlassSurface where a surface needs it most.
     final cardShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(PanahTokens.radiusCard),
-      side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .55)),
+      side: BorderSide(color: dark ? PanahTokens.glassRimDark : PanahTokens.glassRimLight),
     );
     return base.copyWith(
       scaffoldBackgroundColor: dark && mode.trueBlack ? Colors.black : scheme.surface,
@@ -72,7 +74,7 @@ class AppTheme {
         iconTheme: IconThemeData(color: scheme.primary),
       ),
       cardTheme: CardThemeData(
-        color: scheme.surfaceContainer,
+        color: scheme.surfaceContainer.withValues(alpha: dark ? .72 : .78),
         elevation: 0,
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         shape: cardShape,
@@ -115,13 +117,13 @@ class AppTheme {
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
           foregroundColor: scheme.primary,
-          backgroundColor: scheme.primaryContainer.withValues(alpha: dark ? .45 : .65),
+          backgroundColor: scheme.primaryContainer.withValues(alpha: dark ? .38 : .55),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         ),
       ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: scheme.surfaceContainerHigh,
+        fillColor: scheme.surfaceContainerHigh.withValues(alpha: dark ? .66 : .72),
         contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(PanahTokens.radiusInput),
@@ -144,8 +146,8 @@ class AppTheme {
         suffixIconColor: scheme.onSurfaceVariant,
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: scheme.surfaceContainerHigh,
-        selectedColor: scheme.primaryContainer,
+        backgroundColor: scheme.surfaceContainerHigh.withValues(alpha: dark ? .66 : .72),
+        selectedColor: scheme.primaryContainer.withValues(alpha: .88),
         checkmarkColor: scheme.onPrimaryContainer,
         labelStyle: text.labelLarge?.copyWith(color: scheme.onSurface),
         side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .6)),
@@ -153,14 +155,19 @@ class AppTheme {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: scheme.surfaceContainer,
+        backgroundColor: scheme.surfaceContainer.withValues(alpha: dark ? .88 : .92),
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(28),
+          side: BorderSide(color: dark ? PanahTokens.glassRimDark : PanahTokens.glassRimLight),
+        ),
         titleTextStyle: text.titleLarge?.copyWith(color: scheme.onSurface),
         contentTextStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: scheme.surfaceContainer,
+        // Transparent: the sheet host wraps content in PanahGlassSurface
+        // with real backdrop blur.
+        backgroundColor: Colors.transparent,
         elevation: 0,
         showDragHandle: true,
         dragHandleColor: scheme.primary.withValues(alpha: .55),
@@ -169,8 +176,9 @@ class AppTheme {
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        height: 74,
-        backgroundColor: scheme.surfaceContainer,
+        height: 68,
+        // Transparent: hosted in a floating PanahGlassSurface with blur.
+        backgroundColor: Colors.transparent,
         indicatorColor: scheme.primaryContainer,
         indicatorShape: pill,
         labelTextStyle: WidgetStateProperty.resolveWith(
@@ -186,7 +194,7 @@ class AppTheme {
         ),
       ),
       navigationRailTheme: NavigationRailThemeData(
-        backgroundColor: scheme.surfaceContainer,
+        backgroundColor: Colors.transparent,
         indicatorColor: scheme.primaryContainer,
         indicatorShape: pill,
         selectedIconTheme: IconThemeData(color: scheme.primary),
@@ -240,12 +248,12 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: dark ? PanahTokens.nightCardHigh : PanahTokens.nightDeep,
+        backgroundColor: (dark ? PanahTokens.nightCardHigh : PanahTokens.nightDeep).withValues(alpha: .92),
         contentTextStyle: text.bodyMedium?.copyWith(color: PanahTokens.onNight),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
       popupMenuTheme: PopupMenuThemeData(
-        color: scheme.surfaceContainer,
+        color: scheme.surfaceContainer.withValues(alpha: dark ? .92 : .95),
         elevation: 2,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         textStyle: text.bodyMedium?.copyWith(color: scheme.onSurface),

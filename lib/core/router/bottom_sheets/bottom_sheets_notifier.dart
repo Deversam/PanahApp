@@ -3,6 +3,7 @@ import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/router/bottom_sheets/widgets/quick_settings_modal.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/router/go_router/go_router_notifier.dart';
+import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/features/app_based_routing/model/app_package_info.dart';
 import 'package:hiddify/features/app_based_routing/overview/app_list_share_modal.dart';
 import 'package:hiddify/features/connection/widget/connection_health_sheet.dart';
@@ -31,9 +32,15 @@ class BottomSheetsNotifier extends _$BottomSheetsNotifier {
       useRootNavigator: true,
       constraints: BottomSheetConst.boxConstraints,
       isScrollControlled: isScrollControlled,
-      builder: (context) => ClipRRect(
+      // Liquid Glass sheet: transparent host, real backdrop blur in the
+      // glass surface (one static surface, cheap on weak phones).
+      backgroundColor: Colors.transparent,
+      barrierColor: Colors.black.withValues(alpha: .35),
+      builder: (context) => PanahGlassSurface(
+        blur: true,
         borderRadius: BottomSheetConst.borderRadius,
         child: Material(
+          type: MaterialType.transparency,
           child: Padding(
             padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
             child: child,

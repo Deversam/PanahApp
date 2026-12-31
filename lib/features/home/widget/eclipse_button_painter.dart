@@ -242,28 +242,61 @@ class EclipseButtonPainter extends CustomPainter {
       );
     }
 
-    // Gloss.
+    // Liquid Glass gloss: a specular pool of light at the top-left of the
+    // disc, like light bending through a glass lens. Painted gradients
+    // only — no backdrop blur on this animated surface.
     canvas.drawRect(
       discRect,
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.center,
-          colors: [Colors.white.withValues(alpha: .14), Colors.transparent],
+          colors: [Colors.white.withValues(alpha: .16), Colors.transparent],
         ).createShader(discRect),
+    );
+    final specularRect = Rect.fromCircle(
+      center: center.translate(-r * .38, -r * .52),
+      radius: r * .62,
+    );
+    canvas.drawOval(
+      specularRect,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [Colors.white.withValues(alpha: connected ? .30 : .22), Colors.transparent],
+        ).createShader(specularRect),
+    );
+    // Inner refraction ring: a faint second edge inside the rim.
+    canvas.drawCircle(
+      center,
+      r * .93,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = Colors.white.withValues(alpha: .14),
     );
     canvas.restore();
 
-    // Rim.
+    // Rim: bright where the light hits (top), fading round the sides —
+    // the liquid-glass edge.
+    final rimRect = Rect.fromCircle(center: center, radius: r - 1);
     canvas.drawCircle(
       center,
       r - 1,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..color = (error ? const Color(0xFFFF6B6B) : PanahTokens.mintSoft).withValues(
-          alpha: connected ? .9 : busy ? .6 : .35,
-        ),
+        ..strokeWidth = 2.2
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: connected ? .95 : .75),
+            (error ? const Color(0xFFFF6B6B) : PanahTokens.mintSoft)
+                .withValues(alpha: connected ? .9 : busy ? .6 : .35),
+            (error ? const Color(0xFFFF6B6B) : PanahTokens.mint)
+                .withValues(alpha: connected ? .55 : .22),
+          ],
+          stops: const [0, .35, 1],
+        ).createShader(rimRect),
     );
 
     // The P mark itself.

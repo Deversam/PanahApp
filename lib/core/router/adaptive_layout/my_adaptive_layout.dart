@@ -6,6 +6,7 @@ import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/router/adaptive_layout/shell_route_action.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/router/go_router/routing_config_notifier.dart';
+import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/features/stats/widget/side_bar_stats_overview.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -99,7 +100,10 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                     children: [
                       FocusScope(
                         node: navScopeNode,
-                        child: NavigationRail(
+                        child: PanahGlassSurface(
+                          margin: const EdgeInsets.all(10),
+                          borderRadius: BorderRadius.circular(28),
+                          child: NavigationRail(
                           extended: Breakpoint(context).isDesktop(),
                           destinations: _navRailDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
                           selectedIndex: navigationShell.currentIndex,
@@ -112,6 +116,7 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                                   ),
                                 )
                               : null,
+                          ),
                         ),
                       ),
                       // Keeps the rail visible to screen readers (#2097).
@@ -124,13 +129,25 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                       Expanded(child: Semantics(container: true, child: navigationShell)),
                     ],
                   ),
+            // Floating Liquid Glass bar: one static backdrop blur, the
+            // night road shows through it.
             bottomNavigationBar: isMobileBreakpoint
                 ? FocusScope(
                     node: navScopeNode,
-                    child: NavigationBar(
-                      selectedIndex: navigationShell.currentIndex <= 1 ? navigationShell.currentIndex : 0,
-                      destinations: _navDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
-                      onDestinationSelected: (index) => _onTap(context, index),
+                    child: SafeArea(
+                      top: false,
+                      child: PanahGlassSurface(
+                        blur: true,
+                        margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+                        borderRadius: BorderRadius.circular(30),
+                        child: NavigationBar(
+                          backgroundColor: Colors.transparent,
+                          elevation: 0,
+                          selectedIndex: navigationShell.currentIndex <= 1 ? navigationShell.currentIndex : 0,
+                          destinations: _navDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
+                          onDestinationSelected: (index) => _onTap(context, index),
+                        ),
+                      ),
                     ),
                   )
                 : null,

@@ -1,6 +1,7 @@
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
+import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/core/widget/panah_mark.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
@@ -315,9 +316,10 @@ class SettingsSection extends HookConsumerWidget {
         leading: Container(
           width: 44,
           height: 44,
-          decoration: BoxDecoration(
-            color: theme.colorScheme.primaryContainer.withValues(alpha: .65),
+          decoration: PanahGlassSurface.fakeDecoration(
+            context,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(22), bottom: Radius.circular(14)),
+            selected: true,
           ),
           child: Icon(icon, color: theme.colorScheme.primary),
         ),

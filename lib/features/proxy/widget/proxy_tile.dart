@@ -7,6 +7,8 @@ import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/ambient_motion.dart';
+import 'package:hiddify/core/theme/theme_extensions.dart';
+import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/core/widget/unique_keys_layout.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/proxy/active/ip_widget.dart';
@@ -236,12 +238,31 @@ class ProxyTile extends HookConsumerWidget with PresLogger {
         ),
       ),
       selected: selected,
-      selectedTileColor: theme.colorScheme.primaryContainer,
+      // Fake Liquid Glass row: gradient + rim, no backdrop blur in lists.
+      tileColor: Colors.transparent,
+      selectedTileColor: theme.colorScheme.primaryContainer.withValues(alpha: .82),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(
+          color: theme.brightness == Brightness.dark
+              ? PanahTokens.glassRimDark
+              : PanahTokens.glassRimLight,
+        ),
+      ),
       onTap: onTap,
       onLongPress: () async => await ref.read(dialogNotifierProvider.notifier).showProxyInfo(outboundInfo: proxy),
       horizontalTitleGap: 4,
     );
-    return _Quiet(quiet: quiet, child: tile);
+    return _Quiet(
+      quiet: quiet,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+        child: DecoratedBox(
+          decoration: PanahGlassSurface.fakeDecoration(context, selected: selected),
+          child: tile,
+        ),
+      ),
+    );
   }
 
   Widget _ping(

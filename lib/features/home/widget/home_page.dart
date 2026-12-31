@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/widget/panah_background.dart';
+import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
@@ -159,7 +160,7 @@ class HomePage extends HookConsumerWidget {
                         // in proxy mode, a smaller tab beside this one on how to point apps at the proxy
                         const Flexible(child: LocalProxyHint()),
                         Material(
-                          color: theme.colorScheme.primaryContainer,
+                          color: theme.colorScheme.primaryContainer.withValues(alpha: .82),
                           borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(22),
                             topRight: Radius.circular(22),
@@ -211,20 +212,14 @@ class HomeTitle extends ConsumerWidget {
         // given size. With the height alone that box had no width, so the title moved right when
         // the logo arrived (#2789).
         // In a text of its own: only a text has a baseline for the row to align.
-        Container(
-          width: 46,
-          height: 46,
+        PanahGlassSurface(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(23), bottom: Radius.circular(14)),
           padding: const EdgeInsets.all(5),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFF0E6B4F), Color(0xFF03150F)],
-            ),
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(23), bottom: Radius.circular(14)),
-            border: Border.all(color: const Color(0xFF34D399).withValues(alpha: .55)),
+          child: SizedBox(
+            width: 36,
+            height: 36,
+            child: Image.asset('assets/images/panahgozar_logo.png', fit: BoxFit.contain),
           ),
-          child: Image.asset('assets/images/panahgozar_logo.png', fit: BoxFit.contain),
         ),
         const Gap(8),
         Text.rich(
@@ -279,12 +274,9 @@ class _AutoBestServerChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isFa = Localizations.localeOf(context).languageCode == 'fa';
-    return Container(
+    return PanahGlassSurface(
+      borderRadius: BorderRadius.circular(999),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainer.withValues(alpha: .9),
-        borderRadius: BorderRadius.circular(999),
-      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
