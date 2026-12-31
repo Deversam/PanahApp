@@ -11,6 +11,6 @@ PRODUCT_NAME = PanahGozar
 PRODUCT_BUNDLE_IDENTIFIER = $(HIDDIFY_APP_BUNDLE_IDENTIFIER)
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 PanahGozar. Based on Hiddify (GPL-3.0).
+PRODUCT_COPYRIGHT = Copyright © 2026 PanahGozar (GPL-3.0).
 
 #include "NetworkExtension.xcconfig"

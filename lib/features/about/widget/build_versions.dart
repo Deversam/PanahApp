@@ -44,13 +44,13 @@ class BuildVersions extends ConsumerWidget {
   }
 
   static const _appRepo = "https://github.com/Deversam/PanahApp/tree/";
-  static const _coreRepo = "https://github.com/hiddify/hiddify-core/tree/";
+  static const _coreRepo = "";
 
   /// A commit hash that opens the repository at that commit on GitHub; "unknown" or empty stays plain text.
   Widget _line(BuildContext context, String label, String? open, String? commit, String repo, TextStyle? style, {String? date}) {
     // "-dirty" marks uncommitted changes in the build tree; the commit itself is the part before it
     final hash = commit?.split("-").first ?? "";
-    final linkable = RegExp(r'^[0-9a-f]{7,40}$').hasMatch(hash);
+    final linkable = repo.isNotEmpty && RegExp(r'^[0-9a-f]{7,40}$').hasMatch(hash);
     final link = style?.copyWith(color: Theme.of(context).colorScheme.primary, decoration: TextDecoration.underline);
     return Wrap(
       children: [

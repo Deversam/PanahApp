@@ -21,7 +21,7 @@
       providing flexibility and performance for all kinds of network configurations.
     </p>
     <p>
-      Based on Hiddify (GPL-3.0), PanahGozar helps users connect securely and 
+      PanahGozar helps users connect securely and 
       manage complex proxy configurations through a clean graphical interface.
     </p>
   </description>
@@ -64,24 +64,24 @@
 
   <url type="homepage">https://github.com/Deversam/PanahApp</url>
   <url type="bugtracker">https://github.com/Deversam/PanahApp/issues</url>
-  <url type="help">https://docs.hiddify.com</url>
+  <url type="help">https://github.com/Deversam/PanahApp</url>
 
   <provides>
-    <binary>hiddify</binary>
+    <binary>panahgozar</binary>
   </provides>
 
   <releases>
     <release version="1.0.0" date="2025-10-25">
       <description>
-        <p>Initial Linux release of Hiddify with multi-protocol support and modern UI.</p>
+        <p>Initial Linux release of PanahGozar with multi-protocol support and modern UI.</p>
       </description>
     </release>
   </releases>
 
-  <translation type="gettext">hiddify</translation>
+  <translation type="gettext">panahgozar</translation>
 
   <custom>
-    <value key="PackageName">hiddify</value>
+    <value key="PackageName">panahgozar</value>
     <value key="Priority">optional</value>
     <value key="Section">x11</value>
     <value key="InstalledSize">6604</value>

@@ -1,4 +1,4 @@
-Hiddify is a free, open-source and ad-free proxy and VPN client. It is built on sing-box and works with almost every protocol and subscription format, so you can use it with any proxy panel, including Hiddify Manager.
+PanahGozar is a simple Persian proxy and VPN client. Sign in, services update automatically, and the best server is picked for you.
 
 <b>Main features</b>
 <ul>
@@ -13,6 +13,6 @@ Hiddify is a free, open-source and ad-free proxy and VPN client. It is built on 
 <li>31 languages, dark and light themes.</li>
 </ul>
 
-Hiddify is also available for iOS, Windows, macOS and Linux.
+PanahGozar is also available for Windows, macOS and Linux.
 
-Source code: https://github.com/hiddify/hiddify-app
+Source code: https://github.com/Deversam/PanahApp

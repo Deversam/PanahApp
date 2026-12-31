@@ -1,1 +1,1 @@
-See the release notes: https://github.com/hiddify/hiddify-app/releases
+See the release notes: https://github.com/Deversam/PanahApp/releases

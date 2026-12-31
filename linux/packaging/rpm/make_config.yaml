@@ -1,7 +1,7 @@
 display_name: PanahGozar
 url: https://github.com/Deversam/PanahApp
 license: GPL-3.0-only
-summary: PanahGozar, a simple Persian VPN client (based on Hiddify, GPL-3.0).
+summary: PanahGozar, a simple Persian VPN client (GPL-3.0).
 
 packager: PanahGozar
 packagerEmail: linux@panahgozar.cc.cd
