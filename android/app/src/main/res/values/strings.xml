@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stop">Stop</string>
-    <string name="quick_toggle">Toggle</string>
-    <string name="shortcut_connect">Connect</string>
-    <string name="shortcut_disconnect">Disconnect</string>
-    <string name="status_starting">Connecting…</string>
-    <string name="status_started">Connected</string>
-    <string name="status_stopping">Disconnecting…</string>
+    <string name="stop">توقف</string>
+    <string name="quick_toggle">وصل/قطع</string>
+    <string name="shortcut_connect">وصل شو</string>
+    <string name="shortcut_disconnect">قطع کن</string>
+    <string name="status_starting">در حال اتصال…</string>
+    <string name="status_started">متصل</string>
+    <string name="status_stopping">در حال قطع…</string>
     <!-- the kill switch holds all traffic back while the core is down -->
-    <string name="status_blocked">Kill switch: traffic blocked until you connect again</string>
+    <string name="status_blocked">کیل‌سوییچ: تا اتصال دوباره ترافیک مسدود است</string>
     <string name="mode_vpn">VPN</string>
     <string name="mode_proxy">Proxy</string>
     <!-- the channel's name in the system's notification settings -->
-    <string name="notification_channel_name">Hiddify service</string>
+    <string name="notification_channel_name">سرویس پناه‌گذر</string>
     <!-- the core's own groups in the notification, as the app names them; the app sends them in its language -->
-    <string name="group_lowest">Fastest</string>
-    <string name="group_balance">Auto</string>
+    <string name="group_lowest">سریع‌ترین</string>
+    <string name="group_balance">خودکار</string>
     <!-- the home screen widget; the app sends its own texts in its language once it runs -->
-    <string name="widget_description">Connection, ping, profile and proxy at a glance</string>
-    <string name="widget_off">Tap to connect</string>
-    <string name="widget_connecting">Connecting…</string>
-    <string name="widget_disconnecting">Disconnecting…</string>
-    <string name="widget_on">Connected</string>
-    <string name="widget_profile">Profile</string>
-    <string name="widget_close">Close</string>
-    <string name="widget_proxy">Active proxy</string>
-    <string name="widget_connect">Connect</string>
-    <string name="widget_disconnect">Disconnect</string>
-    <string name="widget_timeout">Timeout</string>
-    <string name="widget_insecure">Insecure</string>
-    <string name="widget_open_app">Open Hiddify</string>
-    <string name="widget_tap_again">Tap again to stop</string>
-    <string name="widget_add_profile">Add profile</string>
-    <string name="widget_ping">Ping</string>
+    <string name="widget_description">اتصال، پینگ، پروفایل و پروکسی در یک نگاه</string>
+    <string name="widget_off">برای اتصال بزن</string>
+    <string name="widget_connecting">در حال اتصال…</string>
+    <string name="widget_disconnecting">در حال قطع…</string>
+    <string name="widget_on">متصل</string>
+    <string name="widget_profile">پروفایل</string>
+    <string name="widget_close">بستن</string>
+    <string name="widget_proxy">سرور فعال</string>
+    <string name="widget_connect">وصل شو</string>
+    <string name="widget_disconnect">قطع کن</string>
+    <string name="widget_timeout">تمام شد</string>
+    <string name="widget_insecure">ناامن</string>
+    <string name="widget_open_app">باز کردن پناه‌گذر</string>
+    <string name="widget_tap_again">برای توقف دوباره بزن</string>
+    <string name="widget_add_profile">افزودن پروفایل</string>
+    <string name="widget_ping">پینگ</string>
     <!-- the widget's buttons and its settings screen (WidgetConfigActivity); the app sends these
          in its own language too -->
-    <string name="widget_a_update">Update subscription</string>
-    <string name="widget_a_profile">Choose profile</string>
-    <string name="widget_a_extra">Extra security</string>
-    <string name="widget_a_unblocker">Unblocker</string>
+    <string name="widget_a_update">به‌روزرسانی اشتراک</string>
+    <string name="widget_a_profile">انتخاب پروفایل</string>
+    <string name="widget_a_extra">امنیت بیشتر</string>
+    <string name="widget_a_unblocker">آنبلاکر</string>
     <string name="widget_a_ipv6">IPv6</string>
-    <string name="widget_a_apps">App-based routing</string>
-    <string name="widget_a_lan">Connection sharing</string>
-    <string name="widget_a_killswitch">Kill switch</string>
-    <string name="widget_a_mode">Proxy mode</string>
-    <string name="widget_c_title">Widget settings</string>
-    <string name="widget_c_buttons">Buttons</string>
-    <string name="widget_c_buttons_hint">Shown in a row under the widget</string>
-    <string name="widget_c_save">Save</string>
-    <string name="widget_c_no_profiles">Open Hiddify once to list your profiles here.</string>
+    <string name="widget_a_apps">مسیریابی بر اساس اپ</string>
+    <string name="widget_a_lan">اشتراک اتصال</string>
+    <string name="widget_a_killswitch">کیل‌سوییچ</string>
+    <string name="widget_a_mode">حالت پروکسی</string>
+    <string name="widget_c_title">تنظیمات ویجت</string>
+    <string name="widget_c_buttons">دکمه‌ها</string>
+    <string name="widget_c_buttons_hint">در یک ردیف زیر ویجت نشان داده می‌شوند</string>
+    <string name="widget_c_save">ذخیره</string>
+    <string name="widget_c_no_profiles">یک بار پناه‌گذر را باز کنید تا پروفایل‌ها اینجا بیایند.</string>
 </resources>

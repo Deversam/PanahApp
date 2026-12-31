@@ -16,7 +16,7 @@ const minimumWindowSize = Size(368, 568);
 const defaultWindowSize = Size(868, 668);
 
 /// The title of the window of an app that is quitting: any but the one windows/runner looks for.
-const exitingTitle = 'Hiddify (closing)';
+const exitingTitle = 'PanahGozar (closing)';
 
 @Riverpod(keepAlive: true)
 class WindowNotifier extends _$WindowNotifier with AppLogger {

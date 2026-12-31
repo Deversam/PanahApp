@@ -1,15 +1,15 @@
-display_name: Hiddify
-url: https://github.com/hiddify/hiddify-app
+display_name: PanahGozar
+url: https://github.com/Deversam/PanahApp
 license: GPL-3.0-only
-summary: A multi-platform proxy client based on Sing-box universal proxy tool-chain.
+summary: PanahGozar, a simple Persian VPN client (based on Hiddify, GPL-3.0).
 
-packager: hiddify
-packagerEmail: linux@hiddify.com
+packager: PanahGozar
+packagerEmail: linux@panahgozar.cc.cd
 
 icon: assets/images/source/ic_launcher_border.png
 
 keywords:
-  - Hiddify
+  - PanahGozar
   - Proxy
   - VPN
   - V2ray
@@ -18,7 +18,7 @@ keywords:
   - Psiphon
   - OpenVPN
 
-generic_name: Hiddify
+generic_name: PanahGozar
 
 # The libraries the bundle links (the tray icon's libayatana-appindicator3.so.1 among them) are
 # not listed here: rpmbuild adds them itself as soname requirements, which every distribution
@@ -44,11 +44,11 @@ startup_notify: true
 #   They are dropped; every other user file is left alone.
 postinstall_scripts:
   - |
-    desktop=/usr/share/applications/hiddify.desktop
+    desktop=/usr/share/applications/panahgozar.desktop
     if [ -f "$desktop" ] && ! grep -q '^StartupWMClass=' "$desktop"; then
-      sed -i '/^StartupNotify=/a StartupWMClass=app.hiddify.com' "$desktop"
+      sed -i '/^StartupNotify=/a StartupWMClass=cc.cd.panahgozar.app' "$desktop"
     fi
-    for user_desktop in /home/*/.local/share/applications/hiddify.desktop /root/.local/share/applications/hiddify.desktop; do
+    for user_desktop in /home/*/.local/share/applications/panahgozar.desktop /root/.local/share/applications/panahgozar.desktop; do
       if [ -f "$user_desktop" ] && grep -qE '^X-AppImage-Name=|^Exec=.*\.AppImage' "$user_desktop"; then
         rm -f "$user_desktop"
       fi
@@ -73,7 +73,7 @@ postuninstall_scripts:
 # app_links setup for Linux
 # https://github.com/llfbandit/app_links/blob/master/doc/README_linux.md
 supported_mime_type:
-  - x-scheme-handler/hiddify
+  - x-scheme-handler/panahgozar
   - x-scheme-handler/v2ray
   - x-scheme-handler/v2rayn
   - x-scheme-handler/v2rayng

@@ -137,9 +137,9 @@ class AppImageService {
 
   // Password dialogs that print the password, as sudo -A wants (hiddify-core admin_bgservice_elevate_linux.go)
   static const _askpassDialogs = [
-    ('zenity', '--password --title="Hiddify: administrator password for VPN mode"'),
+    ('zenity', '--password --title="PanahGozar: administrator password for VPN mode"'),
     ('kdialog', '--title=Hiddify --password="Administrator password for VPN mode"'),
-    ('qarma', '--password --title="Hiddify: administrator password for VPN mode"'),
+    ('qarma', '--password --title="PanahGozar: administrator password for VPN mode"'),
     ('ksshaskpass', r'"$@"'),
     ('lxqt-openssh-askpass', r'"$@"'),
     ('ssh-askpass', r'"$@"'),

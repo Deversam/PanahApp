@@ -61,7 +61,7 @@ echo "Replacing AppRun"
 cp -- "$script_dir/AppRun" "$app_dir/AppRun"
 chmod -R a+rX "$app_dir"
 chmod a+rx "$app_dir/AppRun"
-desktop="$app_dir/hiddify.desktop"
+desktop="$app_dir/panahgozar.desktop"
 # The X-AppImage-* keys let AppImage managers name the image and find its updates. The version is
 # the app's, without the build number, as in the release tag.
 sed "/^\[Desktop Entry\]/a\\
@@ -71,8 +71,8 @@ X-AppImage-Version=${version%%+*}\\
 X-AppImage-Arch=$machine\\
 X-AppImage-Homepage=https://github.com/hiddify/hiddify-app\\
 X-AppImage-UpdateURL=https://github.com/hiddify/hiddify-app
-" "$desktop" > "$stage/hiddify.desktop"
-mv -f -- "$stage/hiddify.desktop" "$desktop"
+" "$desktop" > "$stage/panahgozar.desktop"
+mv -f -- "$stage/panahgozar.desktop" "$desktop"
 # The host's libstdc++, for Arch Linux compatibility.
 find "$app_dir/usr/lib" -name 'libstdc++.so.6' -delete
 

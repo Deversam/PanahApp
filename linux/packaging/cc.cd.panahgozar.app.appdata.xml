@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PanahGozar AppStream Metadata
+  Place this file at: linux/packaging/myappid.appdata.xml
+-->
+<component type="desktop-application">
+  <id>cc.cd.panahgozar.app</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+
+  <name>PanahGozar</name>
+  <summary>Modern Proxy and VPN Manager for Linux</summary>
+
+  <developer_name>PanahGozar</developer_name>
+  <update_contact>linux@panahgozar.cc.cd</update_contact>
+
+  <description>
+    <p>
+      PanahGozar is a simple Persian VPN client: sign in, services update automatically, best server is picked for you. 
+      It supports multiple backend protocols including V2Ray, Xray, Clash, and Sing-box, 
+      providing flexibility and performance for all kinds of network configurations.
+    </p>
+    <p>
+      Based on Hiddify (GPL-3.0), PanahGozar helps users connect securely and 
+      manage complex proxy configurations through a clean graphical interface.
+    </p>
+  </description>
+
+  <screenshots>
+    <screenshot type="default">
+      
+      <caption>Main Interface of PanahGozar</caption>
+    </screenshot>
+  </screenshots>
+
+  <launchable type="desktop-id">panahgozar.desktop</launchable>
+
+  <icon type="stock">panahgozar</icon>
+
+  <categories>
+    <category>Network</category>
+  </categories>
+
+  <keywords>
+    <keyword>PanahGozar</keyword>
+    <keyword>Proxy</keyword>
+    <keyword>VPN</keyword>
+    <keyword>V2Ray</keyword>
+    <keyword>Nekoray</keyword>
+    <keyword>Xray</keyword>
+    <keyword>Psiphon</keyword>
+    <keyword>OpenVPN</keyword>
+  </keywords>
+
+  <mime-types>
+    <mime-type>x-scheme-handler/panahgozar</mime-type>
+    <mime-type>x-scheme-handler/v2ray</mime-type>
+    <mime-type>x-scheme-handler/v2rayn</mime-type>
+    <mime-type>x-scheme-handler/v2rayng</mime-type>
+    <mime-type>x-scheme-handler/clash</mime-type>
+    <mime-type>x-scheme-handler/clashmeta</mime-type>
+    <mime-type>x-scheme-handler/sing-box</mime-type>
+  </mime-types>
+
+  <url type="homepage">https://github.com/Deversam/PanahApp</url>
+  <url type="bugtracker">https://github.com/Deversam/PanahApp/issues</url>
+  <url type="help">https://docs.hiddify.com</url>
+
+  <provides>
+    <binary>hiddify</binary>
+  </provides>
+
+  <releases>
+    <release version="1.0.0" date="2025-10-25">
+      <description>
+        <p>Initial Linux release of Hiddify with multi-protocol support and modern UI.</p>
+      </description>
+    </release>
+  </releases>
+
+  <translation type="gettext">hiddify</translation>
+
+  <custom>
+    <value key="PackageName">hiddify</value>
+    <value key="Priority">optional</value>
+    <value key="Section">x11</value>
+    <value key="InstalledSize">6604</value>
+    <value key="Essential">false</value>
+  </custom>
+</component>

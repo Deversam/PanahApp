@@ -54,165 +54,195 @@ class PanahgozarLoginPage extends HookConsumerWidget {
     }
 
     Future<void> login() => run(() async {
-          final u = username.text.trim();
-          final p = password.text;
-          if (u.isEmpty || p.isEmpty) throw Exception('نام کاربری و رمز عبور را وارد کنید.');
-          final dio = Dio(BaseOptions(
-            connectTimeout: const Duration(seconds: 15),
-            receiveTimeout: const Duration(seconds: 20),
-            headers: {'Content-Type': 'application/json'},
-          ));
-          Response<dynamic> res;
-          try {
-            res = await dio.post<dynamic>(
-              '$panahgozarApiBase/login',
-              data: jsonEncode({'username': u, 'password': p}),
-            );
-          } on DioException catch (e) {
-            if (e.response?.statusCode == 401 || e.response?.statusCode == 403) {
-              throw Exception('نام کاربری یا رمز عبور اشتباه است.');
-            }
-            throw Exception(
-              'سرویس ورود در دسترس نیست. اتصال اینترنت را بررسی کنید، '
-              'یا با لینک اشتراک / QR وارد شوید.',
-            );
-          }
-          final data = res.data;
-          if (data is! Map) throw Exception('پاسخ سرویس ورود معتبر نیست.');
-          final token = data['token']?.toString();
-          final sub = (data['subscription_url'] ?? data['subscriptionUrl'])?.toString();
-          if (sub == null || sub.isEmpty) {
-            throw Exception('اشتراکی برای این حساب پیدا نشد. با پشتیبانی در تماس باشید.');
-          }
-          if (token != null && token.isNotEmpty) {
-            await const FlutterSecureStorage().write(key: 'panahgozar_token', value: token);
-          }
-          await _importAndEnter(ref, sub);
-        });
+      final u = username.text.trim();
+      final p = password.text;
+      if (u.isEmpty || p.isEmpty) throw Exception('نام کاربری و رمز عبور را وارد کنید.');
+      final dio = Dio(
+        BaseOptions(
+          connectTimeout: const Duration(seconds: 15),
+          receiveTimeout: const Duration(seconds: 20),
+          headers: {'Content-Type': 'application/json'},
+        ),
+      );
+      Response<dynamic> res;
+      try {
+        res = await dio.post<dynamic>('$panahgozarApiBase/login', data: jsonEncode({'username': u, 'password': p}));
+      } on DioException catch (e) {
+        if (e.response?.statusCode == 401 || e.response?.statusCode == 403) {
+          throw Exception('نام کاربری یا رمز عبور اشتباه است.');
+        }
+        throw Exception(
+          'سرویس ورود در دسترس نیست. اتصال اینترنت را بررسی کنید، '
+          'یا با لینک اشتراک / QR وارد شوید.',
+        );
+      }
+      final data = res.data;
+      if (data is! Map) throw Exception('پاسخ سرویس ورود معتبر نیست.');
+      final token = data['token']?.toString();
+      final sub = (data['subscription_url'] ?? data['subscriptionUrl'])?.toString();
+      if (sub == null || sub.isEmpty) {
+        throw Exception('اشتراکی برای این حساب پیدا نشد. با پشتیبانی در تماس باشید.');
+      }
+      if (token != null && token.isNotEmpty) {
+        await const FlutterSecureStorage().write(key: 'panahgozar_token', value: token);
+      }
+      await _importAndEnter(ref, sub);
+    });
 
+    final isDark = theme.brightness == Brightness.dark;
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        body: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Image.asset('assets/images/panahgozar_logo.png', height: 96),
-                    const SizedBox(height: 8),
-                    Text(
-                      'پناه‌گذر',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.displaySmall?.copyWith(fontFamily: 'Lalezar'),
-                    ),
-                    Text(
-                      'با نام کاربری و رمز عبور وارد شوید؛ سرویس‌ها خودکار به‌روز می‌شوند.',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: 24),
-                    TextField(
-                      controller: username,
-                      textDirection: TextDirection.ltr,
-                      autofillHints: const [AutofillHints.username],
-                      decoration: const InputDecoration(
-                        labelText: 'نام کاربری',
-                        prefixIcon: Icon(Icons.person_outline),
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: password,
-                      obscureText: obscure.value,
-                      textDirection: TextDirection.ltr,
-                      autofillHints: const [AutofillHints.password],
-                      onSubmitted: (_) => login(),
-                      decoration: InputDecoration(
-                        labelText: 'رمز عبور',
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        border: const OutlineInputBorder(),
-                        suffixIcon: IconButton(
-                          icon: Icon(obscure.value ? Icons.visibility_off : Icons.visibility),
-                          onPressed: () => obscure.value = !obscure.value,
-                        ),
-                      ),
-                    ),
-                    if (error.value != null) ...[
-                      const SizedBox(height: 12),
-                      Text(error.value!, style: TextStyle(color: theme.colorScheme.error)),
-                    ],
-                    const SizedBox(height: 16),
-                    FilledButton(
-                      onPressed: busy.value ? null : login,
-                      style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-                      child: busy.value
-                          ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
-                          : const Text('ورود'),
-                    ),
-                    const SizedBox(height: 8),
-                    TextButton(
-                      onPressed: () => showFallback.value = !showFallback.value,
-                      child: const Text('ورود با لینک اشتراک یا QR'),
-                    ),
-                    if (showFallback.value) ...[
-                      TextField(
-                        controller: link,
-                        textDirection: TextDirection.ltr,
-                        minLines: 1,
-                        maxLines: 3,
-                        decoration: const InputDecoration(
-                          labelText: 'لینک اشتراک',
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      Row(
+        body: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: isDark
+                  ? const [Color(0xFF0B3D2C), Color(0xFF06231A), Color(0xFF03150F)]
+                  : const [Color(0xFFE7F8F0), Color(0xFFCDEEDD), Color(0xFFA9DFC6)],
+            ),
+          ),
+          child: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 420),
+                  child: Card(
+                    elevation: 0,
+                    color: theme.colorScheme.surface.withValues(alpha: .92),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              icon: const Icon(Icons.link),
-                              label: const Text('ثبت لینک'),
-                              onPressed: busy.value
-                                  ? null
-                                  : () => run(() async {
-                                        if (link.text.trim().isEmpty) {
-                                          throw Exception('لینک اشتراک را وارد کنید.');
-                                        }
-                                        await _importAndEnter(ref, link.text);
-                                      }),
+                          Image.asset('assets/images/panahgozar_logo.png', height: 120),
+                          const SizedBox(height: 8),
+                          Text(
+                            'پناه‌گذر',
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.displaySmall?.copyWith(fontFamily: 'Lalezar'),
+                          ),
+                          Text(
+                            'با نام کاربری و رمز عبور وارد شوید؛ سرویس‌ها خودکار به‌روز می‌شوند.',
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                          const SizedBox(height: 24),
+                          TextField(
+                            controller: username,
+                            textDirection: TextDirection.ltr,
+                            autofillHints: const [AutofillHints.username],
+                            decoration: const InputDecoration(
+                              labelText: 'نام کاربری',
+                              prefixIcon: Icon(Icons.person_outline),
+                              filled: true,
+                              border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
                             ),
                           ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              icon: const Icon(Icons.qr_code_scanner),
-                              label: const Text('اسکن QR'),
-                              onPressed: busy.value
-                                  ? null
-                                  : () => run(() async {
-                                        final code =
-                                            await ref.read(dialogNotifierProvider.notifier).showQrScanner();
-                                        if (code == null || code.isEmpty) return;
-                                        await _importAndEnter(ref, code);
-                                      }),
+                          const SizedBox(height: 12),
+                          TextField(
+                            controller: password,
+                            obscureText: obscure.value,
+                            textDirection: TextDirection.ltr,
+                            autofillHints: const [AutofillHints.password],
+                            onSubmitted: (_) => login(),
+                            decoration: InputDecoration(
+                              labelText: 'رمز عبور',
+                              prefixIcon: const Icon(Icons.lock_outline),
+                              filled: true,
+                              border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
+                              suffixIcon: IconButton(
+                                icon: Icon(obscure.value ? Icons.visibility_off : Icons.visibility),
+                                onPressed: () => obscure.value = !obscure.value,
+                              ),
                             ),
+                          ),
+                          if (error.value != null) ...[
+                            const SizedBox(height: 12),
+                            Text(error.value!, style: TextStyle(color: theme.colorScheme.error)),
+                          ],
+                          const SizedBox(height: 16),
+                          FilledButton(
+                            onPressed: busy.value ? null : login,
+                            style: FilledButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                            ),
+                            child: busy.value
+                                ? const SizedBox(
+                                    width: 22,
+                                    height: 22,
+                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                  )
+                                : const Text('ورود'),
+                          ),
+                          const SizedBox(height: 8),
+                          TextButton(
+                            onPressed: () => showFallback.value = !showFallback.value,
+                            child: const Text('ورود با لینک اشتراک یا QR'),
+                          ),
+                          if (showFallback.value) ...[
+                            TextField(
+                              controller: link,
+                              textDirection: TextDirection.ltr,
+                              minLines: 1,
+                              maxLines: 3,
+                              decoration: const InputDecoration(
+                                labelText: 'لینک اشتراک',
+                                filled: true,
+                                border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: OutlinedButton.icon(
+                                    icon: const Icon(Icons.link),
+                                    label: const Text('ثبت لینک'),
+                                    onPressed: busy.value
+                                        ? null
+                                        : () => run(() async {
+                                            if (link.text.trim().isEmpty) {
+                                              throw Exception('لینک اشتراک را وارد کنید.');
+                                            }
+                                            await _importAndEnter(ref, link.text);
+                                          }),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: OutlinedButton.icon(
+                                    icon: const Icon(Icons.qr_code_scanner),
+                                    label: const Text('اسکن QR'),
+                                    onPressed: busy.value
+                                        ? null
+                                        : () => run(() async {
+                                            final code = await ref
+                                                .read(dialogNotifierProvider.notifier)
+                                                .showQrScanner();
+                                            if (code == null || code.isEmpty) return;
+                                            await _importAndEnter(ref, code);
+                                          }),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                          const SizedBox(height: 24),
+                          Text(
+                            'پناه‌گذر بر پایه هیدیفای (GPL-3.0) ساخته شده است.',
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodySmall,
                           ),
                         ],
                       ),
-                    ],
-                    const SizedBox(height: 24),
-                    Text(
-                      'پناه‌گذر بر پایه هیدیفای (GPL-3.0) ساخته شده است.',
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall,
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),

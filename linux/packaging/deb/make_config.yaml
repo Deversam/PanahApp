@@ -1,8 +1,8 @@
-display_name: Hiddify
-package_name: hiddify
+display_name: PanahGozar
+package_name: panahgozar
 maintainer:
-  name: hiddify
-  email: linux@hiddify.com
+  name: PanahGozar
+  email: linux@panahgozar.cc.cd
 
 priority: optional
 section: x11
@@ -29,9 +29,9 @@ dependencies:
 icon: assets/images/source/ic_launcher_border.png
 
 # Matches the GTK application id (linux/CMakeLists.txt), so the window gets the launcher's icon
-startup_wm_class: app.hiddify.com
+startup_wm_class: cc.cd.panahgozar.app
 
-# fastforge puts its own /usr/bin/hiddify symlink lines before these, outside any case.
+# fastforge puts its own /usr/bin/panahgozar symlink lines before these, outside any case.
 # dpkg runs postinst on every configure (install, upgrade, dpkg-reconfigure), so this only does
 # what is safe to repeat: it drops the per-user launchers an AppImage wrote (marked
 # X-AppImage-Name, or an older one's unmarked launcher whose Exec runs an .AppImage), which would
@@ -40,7 +40,7 @@ postinstall_scripts:
   - |
     case "$1" in
       configure)
-        for desktop in /home/*/.local/share/applications/hiddify.desktop /root/.local/share/applications/hiddify.desktop; do
+        for desktop in /home/*/.local/share/applications/panahgozar.desktop /root/.local/share/applications/panahgozar.desktop; do
           if [ -f "$desktop" ] && grep -qE '^X-AppImage-Name=|^Exec=.*\.AppImage' "$desktop"; then
             rm -f "$desktop"
           fi
@@ -81,7 +81,7 @@ postuninstall_scripts:
     esac
 
 keywords:
-  - Hiddify
+  - PanahGozar
   - Proxy
   - VPN
   - V2ray
@@ -90,7 +90,7 @@ keywords:
   - Psiphon
   - OpenVPN
 
-generic_name: Hiddify
+generic_name: PanahGozar
 
 categories:
   - Network
@@ -99,7 +99,7 @@ startup_notify: true
 # app_links setup for Linux
 # https://github.com/llfbandit/app_links/blob/master/doc/README_linux.md
 supported_mime_type:
-  - x-scheme-handler/hiddify
+  - x-scheme-handler/panahgozar
   - x-scheme-handler/v2ray
   - x-scheme-handler/v2rayn
   - x-scheme-handler/v2rayng
@@ -107,4 +107,4 @@ supported_mime_type:
   - x-scheme-handler/clashmeta
   - x-scheme-handler/sing-box
 
-metainfo: linux/packaging/app.hiddify.com.appdata.xml
+metainfo: linux/packaging/cc.cd.panahgozar.app.appdata.xml

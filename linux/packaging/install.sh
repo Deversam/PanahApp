@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Hiddify installer for Linux and macOS, made for one release (@TAG@):
+# PanahGozar installer for Linux and macOS, made for one release (@TAG@):
 #
-#   bash <(curl -fsSL https://github.com/hiddify/hiddify-app/releases/download/@TAG@/install.sh)
+#   bash <(curl -fsSL https://github.com/Deversam/PanahApp/releases/download/@TAG@/install.sh)
 #
 # Downloads the build for this system from the release, checks its SHA-256 against the one
 # written here when the release was made, and installs it. Steps that need root run through sudo
 # (or directly, when the script runs as root).
-#   macOS                           Hiddify.app from the disk image into /Applications, without the
+#   macOS                           PanahGozar.app from the disk image into /Applications, without the
 #                                   quarantine flag, so it opens without the "downloaded from the
 #                                   Internet" prompt
 #   Linux, per CPU (x64 or arm64), asks which one when the system has more than one:
@@ -16,22 +16,22 @@
 #   Before any Linux format, the package manager installs what the app takes from the system and a
 #   bare system (a server, a container, a Linux in the browser) lacks: GTK 3, the tray library, the
 #   GL libraries, fontconfig and a font, D-Bus, pkexec, CA certificates, and FUSE for the AppImage.
-#   Without FUSE (no /dev/fuse) the AppImage is unpacked into ~/.local/share/hiddify-appimage and started by
-#   ~/.local/bin/hiddify. Hiddify is started after installing when a desktop session is there.
+#   Without FUSE (no /dev/fuse) the AppImage is unpacked into ~/.local/share/panahgozar-appimage and started by
+#   ~/.local/bin/panahgozar. PanahGozar is started after installing when a desktop session is there.
 # Only the formats the release has are offered; a single one is installed without asking, and
 # without a terminal to ask on, the first (recommended) one is.
 #
 # Options (after the command: bash <(curl ...) --appimage):
-#   --macos                         macOS: Hiddify.app from the disk image
+#   --macos                         macOS: PanahGozar.app from the disk image
 #   --appimage | --deb | --rpm      Linux: install that format without asking
-#   --no-start                      do not start Hiddify after installing
+#   --no-start                      do not start PanahGozar after installing
 #   -h | --help                     a short help
 #
 # CI fills this file in (.github/scripts/make_installer.sh): the release tag and the SHA-256 of
 # each file of that release the installer can use. Do not run the template itself.
 set -euo pipefail
 
-REPO=hiddify/hiddify-app
+REPO=Deversam/PanahApp
 TAG=@TAG@
 # "<sha256>  <file name>", one line per release file the installer can use
 SUMS='
@@ -53,13 +53,13 @@ for arg in "$@"; do
     --appimage | --deb | --rpm) mode=$arg ;;
     --no-start) start=0 ;;
     -h | --help)
-      say "Installs Hiddify $TAG for this system, after checking the download's SHA-256."
+      say "Installs PanahGozar $TAG for this system, after checking the download's SHA-256."
       say "  (no option)                finds the system, and asks which format to install when it has"
       say "                             more than one (Debian/Ubuntu: .deb or AppImage, Fedora/RHEL/"
       say "                             openSUSE: .rpm or AppImage); a single one is installed directly"
-      say "  --macos                    macOS: Hiddify.app from the disk image"
+      say "  --macos                    macOS: PanahGozar.app from the disk image"
       say "  --appimage | --deb | --rpm Linux: that format"
-      say "  --no-start                 do not start Hiddify after installing"
+      say "  --no-start                 do not start PanahGozar after installing"
       exit 0 ;;
     *) die "unknown option $arg (see --help)" ;;
   esac
@@ -75,21 +75,21 @@ case "$(uname -s)" in
   Darwin)
     # one universal app for Apple silicon and Intel
     cpu=universal
-    offer --macos Hiddify-MacOS.dmg "Hiddify.app in /Applications" ;;
+    offer --macos PanahGozar-MacOS.dmg "PanahGozar.app in /Applications" ;;
   Linux)
     case "$(uname -m)" in
       x86_64 | amd64) cpu=x64 ;;
       aarch64 | arm64) cpu=arm64 ;;
-      *) die "Hiddify has no build for this CPU ($(uname -m)); builds exist for x64 and arm64" ;;
+      *) die "PanahGozar has no build for this CPU ($(uname -m)); builds exist for x64 and arm64" ;;
     esac
     # deb and rpm install the VPN service; the AppImage asks for the password at each VPN start
     if has dpkg && has apt-get; then
-      offer --deb "Hiddify-Debian-$cpu.deb" "Debian package (.deb), installed for all users with its VPN service"
+      offer --deb "PanahGozar-Debian-$cpu.deb" "Debian package (.deb), installed for all users with its VPN service"
     fi
     if has dnf || has yum || has zypper; then
-      offer --rpm "Hiddify-rpm-$cpu.rpm" "RPM package (.rpm), installed for all users with its VPN service"
+      offer --rpm "PanahGozar-rpm-$cpu.rpm" "RPM package (.rpm), installed for all users with its VPN service"
     fi
-    offer --appimage "Hiddify-Linux-$cpu.AppImage" "AppImage in ~/.local/bin, for this user only" ;;
+    offer --appimage "PanahGozar-Linux-$cpu.AppImage" "AppImage in ~/.local/bin, for this user only" ;;
   *) die "this installer is for Linux and macOS; other systems: https://github.com/$REPO/releases/tag/$TAG" ;;
 esac
 options=${options%$'\n'}
@@ -102,7 +102,7 @@ if [ "$mode" != auto ]; then
 elif [ "$(wc -l <<<"$options")" -eq 1 ]; then
   line=$options
 else
-  say "Hiddify $TAG can be installed here as:"
+  say "PanahGozar $TAG can be installed here as:"
   awk '{ n++; d = $0; sub(/^[^ ]+ [^ ]+ /, "", d); printf "  %d) %s%s\n", n, d, n == 1 ? " (recommended)" : "" }' <<<"$options"
   count=$(wc -l <<<"$options" | tr -d ' ')
   choice=1
@@ -169,7 +169,7 @@ pkg_install() {
     # shellcheck disable=SC2086
     root $cmd "$p" >/dev/null 2>&1 || failed+=("$p")
   done
-  [ ${#failed[@]} -eq 0 ] || say "    Could not install: ${failed[*]}; Hiddify may not start without them."
+  [ ${#failed[@]} -eq 0 ] || say "    Could not install: ${failed[*]}; PanahGozar may not start without them."
 }
 
 has_fuse() { [ -e /dev/fuse ] && { has fusermount3 || has fusermount; }; }
@@ -196,7 +196,7 @@ linux_deps() {
   deps_present && return
   local fuse=""
   [ "$mode" != --appimage ] || [ ! -e /dev/fuse ] || fuse=1
-  step "Installing what Hiddify needs from the system (GTK 3, GL, fonts, D-Bus, pkexec${fuse:+, FUSE})"
+  step "Installing what PanahGozar needs from the system (GTK 3, GL, fonts, D-Bus, pkexec${fuse:+, FUSE})"
   if has apt-get; then
     root apt-get update -qq || true
     local pkgs=() p
@@ -232,12 +232,12 @@ linux_deps() {
   fi
 }
 
-# Starts Hiddify when the user ran the installer from a desktop session (not as root: sudo drops
+# Starts PanahGozar when the user ran the installer from a desktop session (not as root: sudo drops
 # the session's environment). A system without a session bus (a bare window manager, a Linux in
 # the browser) gets one of its own for the app.
 start_app() {
   [ "$start" = 1 ] && [ "$(id -u)" != 0 ] && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] || return 0
-  step "Starting Hiddify"
+  step "Starting PanahGozar"
   if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && [ ! -S "${XDG_RUNTIME_DIR:-/nonexistent}/bus" ] && has dbus-run-session; then
     set -- dbus-run-session -- "$@"
   fi
@@ -265,7 +265,7 @@ need_admin() {
   local lines=("Administrator password needed" "" "Why:" "  $why" "" "What runs as administrator:")
   local l w=0 b='' r='' d='' y=''
   for l in "$@"; do lines+=("  - $l"); done
-  lines+=("" "macOS asks for the password itself; it never reaches Hiddify.")
+  lines+=("" "macOS asks for the password itself; it never reaches PanahGozar.")
   for l in "${lines[@]}"; do [ ${#l} -gt "$w" ] && w=${#l}; done
   [ -t 1 ] && { b=$'\033[1m' r=$'\033[0m' d=$'\033[33m' y=$'\033[1;33m'; }
   local bar; bar=$(printf '%*s' $((w + 2)) '' | sed 's/ /─/g')
@@ -290,13 +290,13 @@ need_admin() {
 }
 
 install_macos() {
-  local app dest=/Applications/Hiddify.app i
+  local app dest=/Applications/PanahGozar.app i
   step "Opening the disk image"
   mkdir "$mnt"
   hdiutil attach -quiet -nobrowse -readonly -noautoopen -mountpoint "$mnt" "$work/$file" \
     || die "could not open $file"
-  app="$mnt/Hiddify.app"
-  [ -d "$app" ] || die "$file has no Hiddify.app"
+  app="$mnt/PanahGozar.app"
+  [ -d "$app" ] || die "$file has no PanahGozar.app"
   codesign --verify --deep --strict "$app" 2>/dev/null \
     || say "    Note: the app's code signature does not verify; macOS may ask before opening it."
 
@@ -309,28 +309,28 @@ install_macos() {
     priv=
   elif [ ! -w /Applications ]; then
     need_admin "This account can not write to /Applications." \
-      "copy Hiddify.app into /Applications" "give the app to $user, so its own updates need no password"
+      "copy PanahGozar.app into /Applications" "give the app to $user, so its own updates need no password"
   elif [ "$(id -u)" != 0 ]; then
     local owner
     owner=$(stat -f %Su "$(find "$dest" ! -user "$(id -un)" -print -quit 2>/dev/null)" 2>/dev/null) || owner="another user"
-    need_admin "The installed Hiddify.app belongs to $owner, not to $(id -un)." \
-      "replace $dest with Hiddify $TAG" "give the app to $user, so later updates need no password"
+    need_admin "The installed PanahGozar.app belongs to $owner, not to $(id -un)." \
+      "replace $dest with PanahGozar $TAG" "give the app to $user, so later updates need no password"
   fi
 
-  # The app and its core (also named Hiddify) are replaced while they are not running: asked to
+  # The app and its core (also named PanahGozar) are replaced while they are not running: asked to
   # quit first, so the core turns off the system proxy and the VPN on its way out.
-  if pgrep -x Hiddify >/dev/null 2>&1; then
-    step "Quitting the running Hiddify"
-    as_user osascript -e 'quit app "Hiddify"' >/dev/null 2>&1 || true
-    for i in 1 2 3 4 5 6 7 8 9 10; do pgrep -x Hiddify >/dev/null 2>&1 || break; sleep 1; done
+  if pgrep -x PanahGozar >/dev/null 2>&1; then
+    step "Quitting the running PanahGozar"
+    as_user osascript -e 'quit app "PanahGozar"' >/dev/null 2>&1 || true
+    for i in 1 2 3 4 5 6 7 8 9 10; do pgrep -x PanahGozar >/dev/null 2>&1 || break; sleep 1; done
     # one left running is stopped: the user's own without sudo, root's (the VPN service) with it
-    if pgrep -x Hiddify >/dev/null 2>&1; then
-      pkill -x -U "$(id -u)" Hiddify 2>/dev/null || true
+    if pgrep -x PanahGozar >/dev/null 2>&1; then
+      pkill -x -U "$(id -u)" PanahGozar 2>/dev/null || true
       sleep 1
-      if pgrep -x Hiddify >/dev/null 2>&1; then
-        need_admin "Hiddify's VPN service runs as root and did not quit; it is stopped before the update." \
-          "stop the running Hiddify processes"
-        root pkill -x Hiddify || true
+      if pgrep -x PanahGozar >/dev/null 2>&1; then
+        need_admin "PanahGozar's VPN service runs as root and did not quit; it is stopped before the update." \
+          "stop the running PanahGozar processes"
+        root pkill -x PanahGozar || true
       fi
     fi
   fi
@@ -350,9 +350,9 @@ install_macos() {
   # Launch Services learns the hiddify:// and other links the app opens
   /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
     -f "$dest" >/dev/null 2>&1 || true
-  say "Done. Hiddify is in Applications."
+  say "Done. PanahGozar is in Applications."
   if [ "$start" = 1 ]; then
-    step "Starting Hiddify"
+    step "Starting PanahGozar"
     as_user open "$dest" || true
   fi
 }
@@ -364,7 +364,7 @@ case "$mode" in
     linux_deps
     step "Installing the Debian package"
     root env DEBIAN_FRONTEND=noninteractive apt-get install -y "$work/$file"
-    say "Done. Start Hiddify from the app menu."
+    say "Done. Start PanahGozar from the app menu."
     start_app hiddify
     ;;
   --rpm)
@@ -374,7 +374,7 @@ case "$mode" in
     elif has zypper; then root zypper --non-interactive install --allow-unsigned-rpm "$work/$file"
     elif has yum; then root yum install -y "$work/$file"
     else die "needs dnf, zypper or yum to install the .rpm (or use --appimage)"; fi
-    say "Done. Start Hiddify from the app menu."
+    say "Done. Start PanahGozar from the app menu."
     start_app hiddify
     ;;
   --appimage)
@@ -385,17 +385,17 @@ case "$mode" in
     bin=${XDG_BIN_HOME:-$home/.local/bin}
     mkdir -p "$bin"
     if has_fuse; then
-      step "Installing $bin/Hiddify.AppImage"
-      # a new file renamed over the old one: a running Hiddify keeps its own copy
-      cp "$work/$file" "$bin/.Hiddify.AppImage.new"
-      chmod 755 "$bin/.Hiddify.AppImage.new"
-      mv -f "$bin/.Hiddify.AppImage.new" "$bin/Hiddify.AppImage"
-      [ "$user" = "$(id -un)" ] || chown "$user:" "$bin" "$bin/Hiddify.AppImage"
-      say "Done. Start Hiddify with $bin/Hiddify.AppImage; its first start adds it to the app menu."
-      run=$bin/Hiddify.AppImage
+      step "Installing $bin/PanahGozar.AppImage"
+      # a new file renamed over the old one: a running PanahGozar keeps its own copy
+      cp "$work/$file" "$bin/.PanahGozar.AppImage.new"
+      chmod 755 "$bin/.PanahGozar.AppImage.new"
+      mv -f "$bin/.PanahGozar.AppImage.new" "$bin/PanahGozar.AppImage"
+      [ "$user" = "$(id -un)" ] || chown "$user:" "$bin" "$bin/PanahGozar.AppImage"
+      say "Done. Start PanahGozar with $bin/PanahGozar.AppImage; its first start adds it to the app menu."
+      run=$bin/PanahGozar.AppImage
     else
       # No FUSE to mount the AppImage (a container, a kernel without it): its files unpacked once,
-      # and a launcher that runs them. Hiddify runs from them like from an installed package.
+      # and a launcher that runs them. PanahGozar runs from them like from an installed package.
       # Not ~/.local/share/hiddify: that is the app's own data folder (profiles, settings) when an
       # older version made it first (path_provider's fallback), and the steps below replace $dir.
       # An unpacked app an earlier install.sh left there is not touched either: the app may have
@@ -412,7 +412,7 @@ case "$mode" in
       printf '#!/bin/sh\nexec "%s/AppRun" "$@"\n' "$dir" >"$bin/hiddify"
       chmod 755 "$bin/hiddify"
       [ "$user" = "$(id -un)" ] || chown -R "$user:" "$bin" "$bin/hiddify" "$dir"
-      say "Done. Start Hiddify with $bin/hiddify."
+      say "Done. Start PanahGozar with $bin/hiddify."
       run=$bin/hiddify
     fi
     start_app "$run"

@@ -23,7 +23,7 @@ struct _MyApplication
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
 // The icon the .deb, the .rpm and the AppImage (AppRun) install in the hicolor theme. A file
 // path would be read from the working directory, where it is not.
-#define ICON_NAME "hiddify"
+#define ICON_NAME "panahgozar"
 
 // True when the session is GNOME, where a client-side header bar is the native
 // style. XDG_CURRENT_DESKTOP is a colon-separated list such as "ubuntu:GNOME".

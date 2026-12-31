@@ -321,9 +321,9 @@ windows-release: windows-zip-release windows-exe-release windows-msix-release
 windows-validate:
 	flutter build windows --release --target $(TARGET) $(BUILD_ARGS)
 
-# The portable zip unpacks to Hiddify\Hiddify.exe (windows/launcher) and Hiddify\app\ (the
-# Release tree); the app keeps its data in Hiddify\data, so a new release replaces only app\.
-WINDOWS_PORTABLE_LAUNCHER=build/windows/x64/launcher/Release/HiddifyPortableLauncher.exe
+# The portable zip unpacks to PanahGozar\PanahGozar.exe (windows/launcher) and PanahGozar\app\ (the
+# Release tree); the app keeps its data in PanahGozar\data, so a new release replaces only app\.
+WINDOWS_PORTABLE_LAUNCHER=build/windows/x64/launcher/Release/PanahGozarPortableLauncher.exe
 
 windows-zip-release:
 	fastforge package \
@@ -346,16 +346,16 @@ windows-zip-release:
 	$(YELLOW)Post-processing Windows portable$(DONE); \
 	cd "$$ZIP_DIR"; \
 	$(BLUE)Extracting and Repacking...$(DONE); \
-	mkdir -p Hiddify/app; \
-	unzip -q "$$ZIP_FILE" -d Hiddify/app/; \
+	mkdir -p PanahGozar/app; \
+	unzip -q "$$ZIP_FILE" -d PanahGozar/app/; \
 	rm "$$ZIP_FILE"; \
-	cp "$$LAUNCHER" Hiddify/Hiddify.exe; \
+	cp "$$LAUNCHER" PanahGozar/PanahGozar.exe; \
 	if command -v 7z > /dev/null 2>&1; then \
-	  7z a -tzip -bso0 -bsp0 "$$FILE_NAME.zip" Hiddify; \
+	  7z a -tzip -bso0 -bsp0 "$$FILE_NAME.zip" PanahGozar; \
 	else \
-	  pwsh -NoProfile -Command "Compress-Archive -Path Hiddify -DestinationPath '$$FILE_NAME.zip' -Force"; \
+	  pwsh -NoProfile -Command "Compress-Archive -Path PanahGozar -DestinationPath '$$FILE_NAME.zip' -Force"; \
 	fi; \
-	rm -rf Hiddify; \
+	rm -rf PanahGozar; \
 	$(GREEN)Successful$(DONE)
 
 windows-exe-release:

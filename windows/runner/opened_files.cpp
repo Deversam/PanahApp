@@ -11,7 +11,7 @@
 namespace {
 
 constexpr wchar_t kWindowClass[] = L"FLUTTER_RUNNER_WIN32_WINDOW";
-constexpr wchar_t kWindowTitle[] = L"Hiddify";
+constexpr wchar_t kWindowTitle[] = L"PanahGozar";
 // A copy that started a moment before has the mutex but no window yet.
 constexpr int kWaitForWindowMs = 10000;
 
@@ -41,7 +41,7 @@ HWND FindAppWindow() {
   }
   for (int waited = 0; waited < kWaitForWindowMs && !hwnd; waited += 100) {
     // looked for each time: that copy may be quitting
-    HANDLE running = ::OpenMutexW(SYNCHRONIZE, FALSE, L"HiddifyMutex");
+    HANDLE running = ::OpenMutexW(SYNCHRONIZE, FALSE, L"PanahGozarMutex");
     if (!running) {
       return nullptr;
     }

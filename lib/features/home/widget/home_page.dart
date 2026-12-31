@@ -80,28 +80,20 @@ class HomePage extends HookConsumerWidget {
                 // A sky behind the connect button, as at an eclipse: in dark mode a touch lighter round
                 // the button, fading to the theme's own dark; in light mode brightest there, a touch
                 // darker towards the edges. Both barely there, centred on where the button sits.
+                // PanahGozar night road: deep emerald at the edges, a soft green
+                // glow where the connect button sits.
                 gradient: theme.brightness == Brightness.dark
-                    ? RadialGradient(
-                        center: const Alignment(0, -.15),
-                        radius: .85,
-                        colors: [
-                          Colors.white.withValues(alpha: .045),
-                          Colors.white.withValues(alpha: .015),
-                          Colors.white.withValues(alpha: 0),
-                        ],
-                        stops: const [0, .45, 1],
-                      )
-                    // one smooth fall from the centre: the dark band that followed the light one drew a
-                    // visible ring round the button, sharpest where the renderer does not dither
-                    : RadialGradient(
-                        center: const Alignment(0, -.15),
+                    ? const RadialGradient(
+                        center: Alignment(0, -.15),
                         radius: 1.1,
-                        colors: [
-                          Colors.white.withValues(alpha: .4),
-                          Colors.white.withValues(alpha: .12),
-                          Colors.white.withValues(alpha: 0),
-                        ],
-                        stops: const [0, .45, 1],
+                        colors: [Color(0xFF0B3D2C), Color(0xFF06231A), Color(0xFF03150F)],
+                        stops: [0, .55, 1],
+                      )
+                    : const RadialGradient(
+                        center: Alignment(0, -.15),
+                        radius: 1.1,
+                        colors: [Color(0xFFE7F8F0), Color(0xFFCDEEDD), Color(0xFFA9DFC6)],
+                        stops: [0, .55, 1],
                       ),
                 image: DecorationImage(
                   image: const AssetImage('assets/images/world_map.png'), // Replace with your image path
@@ -166,6 +158,8 @@ class HomePage extends HookConsumerWidget {
                                         children: [ConnectionButton(), ActiveProxyDelayIndicator()],
                                       ),
                                     ),
+                                    _AutoBestServerChip(),
+                                    Gap(10),
                                     ActiveProxyFooter(),
                                     Gap(32),
                                   ],
@@ -256,7 +250,7 @@ class HomeTitle extends ConsumerWidget {
           WidgetSpan(
             alignment: PlaceholderAlignment.aboveBaseline,
             baseline: TextBaseline.alphabetic,
-            child: Image.asset('assets/images/panahgozar_logo.png', width: 32, height: 24),
+            child: Image.asset('assets/images/panahgozar_logo.png', width: 44, height: 33),
           ),
           textScaler: TextScaler.noScaling,
         ),
@@ -264,7 +258,10 @@ class HomeTitle extends ConsumerWidget {
         Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: t.common.appTitle, style: const TextStyle(fontFamily: 'Lalezar', fontSize: 20)),
+              TextSpan(
+                text: t.common.appTitle,
+                style: const TextStyle(fontFamily: 'Lalezar', fontSize: 26),
+              ),
               const TextSpan(text: " "),
               const WidgetSpan(child: AppVersionLabel(), alignment: PlaceholderAlignment.middle),
             ],
@@ -297,6 +294,35 @@ class AppVersionLabel extends HookConsumerWidget {
           textDirection: TextDirection.ltr,
           style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSecondaryContainer),
         ),
+      ),
+    );
+  }
+}
+
+/// PanahGozar: tells the user the fastest server is picked automatically.
+class _AutoBestServerChip extends StatelessWidget {
+  const _AutoBestServerChip();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isFa = Localizations.localeOf(context).languageCode == 'fa';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.primaryContainer.withValues(alpha: .85),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.bolt_rounded, size: 16, color: theme.colorScheme.onPrimaryContainer),
+          const Gap(6),
+          Text(
+            isFa ? 'بهترین سرور خودکار انتخاب می‌شود' : 'Best server is picked automatically',
+            style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onPrimaryContainer),
+          ),
+        ],
       ),
     );
   }
