@@ -114,7 +114,7 @@ jobs:
   macos:
     if: github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'macos'
     # Same runner as upstream build-macos.yml (AppIcon.icon needs Xcode 26+).
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -191,7 +191,7 @@ jobs:
 
   release:
     needs: [android, windows, macos, linux]
-    if: github.event_name == 'push'
+    if: always() && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -205,4 +205,4 @@ jobs:
           cd artifacts
           for d in */; do (cd "$d" && zip -qr "../${d%/}.zip" .); done
           ls -la
-          gh release create "test-${{ github.run_number }}"             --repo "${{ github.repository }}"             --title "پناه‌گذر — نسخه تست ${{ github.run_number }}"             --notes "نسخه تستی پناه‌گذر برای اندروید، ویندوز، مک و لینوکس. هنوز امضای رسمی نداره؛ موقع نصب ممکنه هشدار امنیتی ببینی."             --prerelease             PanahGozar-Android.zip PanahGozar-Windows.zip PanahGozar-MacOS.zip PanahGozar-Linux.zip
+          gh release create "test-${{ github.run_number }}"             --repo "${{ github.repository }}"             --title "پناه‌گذر — نسخه تست ${{ github.run_number }}"             --notes "نسخه تستی پناه‌گذر برای اندروید، ویندوز، مک و لینوکس. هنوز امضای رسمی نداره؛ موقع نصب ممکنه هشدار امنیتی ببینی."             --prerelease             PanahGozar-*.zip
