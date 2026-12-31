@@ -40,11 +40,12 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import base64, glob, pathlib
+          import base64, glob, os, pathlib
           for f in glob.glob('**/*.b64', recursive=True):
               out = pathlib.Path(f[:-4])
               out.parent.mkdir(parents=True, exist_ok=True)
               out.write_bytes(base64.b64decode(pathlib.Path(f).read_text()))
+              os.remove(f)
               print('decoded', out)
           PY
       - uses: actions/setup-java@v6
@@ -83,11 +84,12 @@ jobs:
         run: |
           PY=python3; command -v python3 >/dev/null 2>&1 || PY=python
           "$PY" - <<'PY'
-          import base64, glob, pathlib
+          import base64, glob, os, pathlib
           for f in glob.glob('**/*.b64', recursive=True):
               out = pathlib.Path(f[:-4])
               out.parent.mkdir(parents=True, exist_ok=True)
               out.write_bytes(base64.b64decode(pathlib.Path(f).read_text()))
+              os.remove(f)
               print('decoded', out)
           PY
       - uses: ./.github/actions/setup-flutter
@@ -119,11 +121,12 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import base64, glob, pathlib
+          import base64, glob, os, pathlib
           for f in glob.glob('**/*.b64', recursive=True):
               out = pathlib.Path(f[:-4])
               out.parent.mkdir(parents=True, exist_ok=True)
               out.write_bytes(base64.b64decode(pathlib.Path(f).read_text()))
+              os.remove(f)
               print('decoded', out)
           PY
       - name: Unsigned signing config
@@ -158,11 +161,12 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import base64, glob, pathlib
+          import base64, glob, os, pathlib
           for f in glob.glob('**/*.b64', recursive=True):
               out = pathlib.Path(f[:-4])
               out.parent.mkdir(parents=True, exist_ok=True)
               out.write_bytes(base64.b64decode(pathlib.Path(f).read_text()))
+              os.remove(f)
               print('decoded', out)
           PY
       - uses: ./.github/actions/setup-flutter
