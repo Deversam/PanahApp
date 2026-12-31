@@ -1,0 +1,185 @@
+# PanahGozar test builds (modified from Hiddify, GPL-3.0).
+# No secrets needed: Android APK is debug-signed, Windows/macOS unsigned,
+# sentry_dsn is empty. Artifacts are uploaded to the workflow run.
+#
+# Binary assets (fonts, icons, logo) are stored in the repo as base64 text
+# (<path>.b64) because the push path is text-only; the decode step below
+# restores the real files before building, on every platform.
+name: PanahGozar Build
+
+on:
+  push:
+    branches: [panahgozar, main]
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which platform to build
+        type: choice
+        default: all
+        options: [all, android, windows, macos, linux]
+
+env:
+  CHANNEL: prod
+  SENTRY_DSN: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: panahgozar-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  android:
+    if: github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'android'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Decode base64 binary assets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, glob, pathlib
+          for f in glob.glob('**/*.b64', recursive=True):
+              out = pathlib.Path(f[:-4])
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_bytes(base64.b64decode(pathlib.Path(f).read_text()))
+              print('decoded', out)
+          PY
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 21
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platform-tools
+      - uses: ./.github/actions/setup-flutter
+        with:
+          platform: android-apk
+      - name: Build APKs (debug-signed)
+        run: make android-apk-release
+      - name: Collect
+        run: |
+          mkdir -p out
+          for f in dist/*/*.apk; do cp "$f" "out/PanahGozar-$(basename "$f")"; done
+          ls -lh out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PanahGozar-Android
+          path: out
+          if-no-files-found: error
+
+  windows:
+    if: github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'windows'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      IS_GITHUB_ACTIONS: 1
+    steps:
+      - uses: actions/checkout@v7
+      - name: Decode base64 binary assets
+        shell: bash
+        run: |
+          PY=python3; command -v python3 >/dev/null 2>&1 || PY=python
+          "$PY" - <<'PY'
+          import base64, glob, pathlib
+          for f in glob.glob('**/*.b64', recursive=True):
+              out = pathlib.Path(f[:-4])
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_bytes(base64.b64decode(pathlib.Path(f).read_text()))
+              print('decoded', out)
+          PY
+      - uses: ./.github/actions/setup-flutter
+        with:
+          platform: windows
+      - name: Build portable zip (unsigned)
+        shell: pwsh
+        run: make windows-zip-release
+      - name: Collect
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Get-ChildItem -Recurse dist -Filter *.zip | Select-Object -First 1 | ForEach-Object { Copy-Item $_.FullName "out/PanahGozar-Windows-x64.zip" }
+          Get-ChildItem out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PanahGozar-Windows
+          path: out
+          if-no-files-found: error
+
+  macos:
+    if: github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'macos'
+    # Same runner as upstream build-macos.yml (AppIcon.icon needs Xcode 26+).
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Decode base64 binary assets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, glob, pathlib
+          for f in glob.glob('**/*.b64', recursive=True):
+              out = pathlib.Path(f[:-4])
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_bytes(base64.b64decode(pathlib.Path(f).read_text()))
+              print('decoded', out)
+          PY
+      - name: Unsigned signing config
+        run: |
+          cp macos/Runner/Configs/Unsigned.xcconfig "$RUNNER_TEMP/panahgozar-macos-signing.xcconfig"
+          echo "XCODE_XCCONFIG_FILE=$RUNNER_TEMP/panahgozar-macos-signing.xcconfig" >> "$GITHUB_ENV"
+          echo "MACOS_DEVELOPER_ID=false" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-flutter
+        with:
+          platform: macos
+      - name: Build dmg/pkg (unsigned, ad hoc)
+        run: make macos-release
+      - name: Collect
+        run: |
+          mkdir -p out
+          for f in dist/*/*.dmg; do cp "$f" out/PanahGozar-MacOS.dmg; done
+          for f in dist/*/*.pkg; do cp "$f" out/PanahGozar-MacOS-Installer.pkg; done
+          ls -lh out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PanahGozar-MacOS
+          path: out
+          if-no-files-found: error
+
+  linux:
+    if: github.event_name == 'push' || inputs.platform == 'all' || inputs.platform == 'linux'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Decode base64 binary assets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, glob, pathlib
+          for f in glob.glob('**/*.b64', recursive=True):
+              out = pathlib.Path(f[:-4])
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_bytes(base64.b64decode(pathlib.Path(f).read_text()))
+              print('decoded', out)
+          PY
+      - uses: ./.github/actions/setup-flutter
+        with:
+          platform: linux
+      - name: Build AppImage + deb
+        run: |
+          make linux-appimage-release
+          make linux-deb-release
+      - name: Collect
+        run: |
+          mkdir -p out
+          for f in dist/*/*.AppImage; do cp "$f" out/PanahGozar-Linux-x64.AppImage; done
+          for f in dist/*/*.deb; do cp "$f" out/PanahGozar-Linux-x64.deb; done
+          ls -lh out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PanahGozar-Linux
+          path: out
+          if-no-files-found: error
