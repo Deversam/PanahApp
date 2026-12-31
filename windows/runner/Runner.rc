@@ -99,7 +99,7 @@ BEGIN
             VALUE "FileDescription", "PanahGozar" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "PanahGozar" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 PanahGozar. Based on Hiddify (GPL-3.0)." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 PanahGozar (GPL-3.0)." "\0"
             VALUE "OriginalFilename", "PanahGozar.exe" "\0"
             VALUE "ProductName", "PanahGozar" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"

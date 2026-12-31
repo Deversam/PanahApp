@@ -1,5 +1,5 @@
 name: hiddify
-description: PanahGozar VPN client (modified from Hiddify, GPL-3.0).
+description: PanahGozar VPN client (GPL-3.0).
 publish_to: "none"
 version: 6.2.2+60202
 environment:
