@@ -68,7 +68,7 @@ class TelegramChannelDialog extends HookConsumerWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   textStyle: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
                 ),
-                icon: const Icon(Icons.telegram, size: 22),
+                icon: const Icon(Icons.telegram_rounded, size: 22),
                 label: Text(text.join),
                 onPressed: () async {
                   context.pop();
@@ -129,7 +129,7 @@ class _Header extends StatelessWidget {
                 for (final s in _sparkles)
                   Align(
                     alignment: Alignment(s.$1, s.$2 + math.sin(phase + s.$3) * 0.05),
-                    child: Icon(Icons.auto_awesome, size: s.$4, color: Colors.white.withValues(alpha: 0.55)),
+                    child: Icon(Icons.auto_awesome_rounded, size: s.$4, color: Colors.white.withValues(alpha: 0.55)),
                   ),
                 Column(
                   mainAxisSize: MainAxisSize.min,
@@ -152,7 +152,7 @@ class _Header extends StatelessWidget {
                               ),
                             ],
                           ),
-                          child: const Icon(Icons.telegram, size: 84, color: TelegramChannelDialog._telegramBlue),
+                          child: const Icon(Icons.telegram_rounded, size: 84, color: TelegramChannelDialog._telegramBlue),
                         ),
                       ),
                     ),

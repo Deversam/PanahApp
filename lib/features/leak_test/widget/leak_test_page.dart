@@ -1257,7 +1257,7 @@ class _TorrentCard extends ConsumerWidget {
     final magnet = state.magnet;
 
     return _CheckCard(
-      icon: Icons.swap_vert_circle_outlined,
+      icon: Icons.swap_vert_circle_rounded,
       title: tr.title,
       verdict: started ? verdict : LeakVerdict.safe,
       // not started, it is an offer, not a check
@@ -1368,7 +1368,7 @@ class _ServicesCard extends ConsumerWidget {
       ].join(' · '),
     };
     return _CheckCard(
-      icon: Icons.fact_check_outlined,
+      icon: Icons.fact_check_rounded,
       title: sv.title,
       // advice, not a pass or a fail: the rows show their own progress, and the card stays open
       verdict: LeakVerdict.safe,
@@ -1468,7 +1468,7 @@ class _MoreCard extends ConsumerWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.location_off_outlined, size: 18, color: theme.colorScheme.primary),
+              Icon(Icons.location_off_rounded, size: 18, color: theme.colorScheme.primary),
               const Gap(10),
               Expanded(child: Text(m.tipLocation, style: theme.textTheme.bodyMedium)),
             ],
@@ -1496,9 +1496,9 @@ class _BrowserCard extends HookConsumerWidget {
     final b = ref.watch(translationsProvider).requireValue.pages.leakTest.browser;
     final theme = Theme.of(context);
     final browsers = [
-      (b.mullvad, b.uniform, _mullvadBrowserUrl, Icons.shield_outlined),
-      (b.tor, b.uniform, _torBrowserUrl, Icons.hub_outlined),
-      (b.librewolf, b.uniform, _libreWolfUrl, Icons.pets_outlined),
+      (b.mullvad, b.uniform, _mullvadBrowserUrl, Icons.shield_rounded),
+      (b.tor, b.uniform, _torBrowserUrl, Icons.hub_rounded),
+      (b.librewolf, b.uniform, _libreWolfUrl, Icons.pets_rounded),
       (b.brave, b.randomized, _braveUrl, Icons.shuffle_rounded),
     ];
     // a new order each time the page opens, so none comes first as if it were the pick
@@ -1522,8 +1522,8 @@ class _BrowserCard extends HookConsumerWidget {
       summary: b.verdict,
       about: b.about,
       children: [
-        tip(Icons.privacy_tip_outlined, b.tipPrivate),
-        tip(Icons.cookie_outlined, b.tipCookies),
+        tip(Icons.privacy_tip_rounded, b.tipPrivate),
+        tip(Icons.cookie_rounded, b.tipCookies),
         _SubHeading(b.browsers),
         Text(b.browsersAbout, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         const Gap(4),
@@ -1541,7 +1541,7 @@ class _BrowserCard extends HookConsumerWidget {
         ),
         for (final browser in [for (final i in order) browsers[i]])
           _BrowserTile(text: browser.$1, approach: browser.$2, url: browser.$3, icon: browser.$4),
-        _Fix(text: b.extensions, color: theme.colorScheme.error, icon: Icons.extension_outlined),
+        _Fix(text: b.extensions, color: theme.colorScheme.error, icon: Icons.extension_rounded),
         tip(Icons.travel_explore_rounded, b.tipTest),
         const Gap(10),
         Align(

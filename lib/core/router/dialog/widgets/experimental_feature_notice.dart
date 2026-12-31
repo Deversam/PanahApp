@@ -36,14 +36,14 @@ class ExperimentalFeatureNoticeDialog extends HookConsumerWidget {
               CheckboxListTile(
                 value: disableNotice,
                 title: Text(t.dialogs.experimentalNotice.disable),
-                secondary: const Icon(Icons.visibility_off_outlined),
+                secondary: const Icon(Icons.visibility_off_rounded),
                 onChanged: (value) async =>
                     await ref.read(disableExperimentalFeatureNoticeProvider.notifier).update(value ?? false),
                 dense: true,
               ),
               ListTile(
                 title: Text(t.pages.settings.title),
-                leading: const Icon(Icons.inventory_2_outlined),
+                leading: const Icon(Icons.inventory_2_rounded),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () {
                   context.pop(false);

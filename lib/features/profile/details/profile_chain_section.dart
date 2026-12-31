@@ -67,7 +67,7 @@ class ProfileChainSection extends ConsumerWidget {
       ],
       builder: (context, toggleVisibility, _) => ListTile(
         leading: chain.status.isOff()
-            ? const Icon(Icons.shield_outlined)
+            ? const Icon(Icons.shield_rounded)
             : ChainTypeIcon(
                 type: chain.status.isUnblocker() ? ChainType.unblocker : ChainType.extraSecurity,
                 mode: chain.hopMode,

@@ -93,7 +93,7 @@ class FixBtns extends ConsumerWidget {
             key: const ValueKey('add_from_clipboard_button'),
             height: height,
             title: t.common.clipboard,
-            icon: Icons.content_paste,
+            icon: Icons.content_paste_rounded,
             tooltip: isDesktop ? t.pages.profiles.addFrom.clipboardTip(shortcut: pasteShortcut) : null,
             onTap: () => addFromClipboard(ref),
           ),
@@ -102,7 +102,7 @@ class FixBtns extends ConsumerWidget {
             key: const ValueKey('add_from_file_button'),
             height: height,
             title: t.common.file,
-            icon: Icons.insert_drive_file,
+            icon: Icons.insert_drive_file_rounded,
             tooltip: isDesktop ? t.pages.profiles.addFrom.fileTip : null,
             onTap: () async {
               final picked = await pickProfileFiles();
@@ -132,7 +132,7 @@ class FixBtns extends ConsumerWidget {
               height: height,
               // a desktop has no camera: it reads a code on its screen
               title: isDesktop ? t.pages.profiles.qrImage.button : t.common.qrCode,
-              icon: Icons.qr_code_scanner,
+              icon: Icons.qr_code_scanner_rounded,
               tooltip: isDesktop ? t.pages.profiles.addFrom.screenTip : null,
               onTap: () async {
                 if (isDesktop) return _addQrCodes(ref, await ref.read(qrImageNotifierProvider.notifier).screen());
@@ -163,7 +163,7 @@ class FixBtns extends ConsumerWidget {
             key: const ValueKey('add_manually_button'),
             height: height,
             title: t.common.manually,
-            icon: Icons.add,
+            icon: Icons.add_rounded,
             onTap: () {
               ref.read(addProfilePageNotifierProvider.notifier).goManual();
             },

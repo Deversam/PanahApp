@@ -289,7 +289,7 @@ class ProxyTile extends HookConsumerWidget with PresLogger {
             else if (delay >= ConnectionConst.maxDelay)
               Opacity(opacity: .55, child: Icon(Icons.close_rounded, size: 16, color: colors.red)),
             const Gap(6),
-            Icon(Icons.bedtime_outlined, size: 16, color: colors.wait),
+            Icon(Icons.bedtime_rounded, size: 16, color: colors.wait),
           ],
         ),
       ),

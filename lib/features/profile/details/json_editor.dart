@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 const _space = 18.0;
 const _codeFont = 'monospace';
 const _textStyle = TextStyle(fontFamily: _codeFont, fontSize: 16);
-const _options = Icon(Icons.more_horiz, size: 16);
+const _options = Icon(Icons.more_horiz_rounded, size: 16);
 const _expandIconWidth = 10.0;
 const _rowHeight = 30.0;
 const _popupMenuHeight = 30.0;
@@ -958,7 +958,7 @@ class _JsonEditorState extends State<JsonEditor> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(_editor == Editors.tree ? labels.tree : labels.text, style: const TextStyle(fontSize: 16)),
-                      const Icon(Icons.arrow_drop_down, size: 20),
+                      const Icon(Icons.arrow_drop_down_rounded, size: 20),
                     ],
                   ),
                 ),
@@ -978,7 +978,7 @@ class _JsonEditorState extends State<JsonEditor> {
               expandAllObjects(_data, ["config"]);
               setState(() {});
             },
-            child: Tooltip(message: labels.expandAll, child: const Icon(Icons.expand, size: 20)),
+            child: Tooltip(message: labels.expandAll, child: const Icon(Icons.expand_rounded, size: 20)),
           ),
           const SizedBox(width: 20),
           InkWell(
@@ -986,19 +986,19 @@ class _JsonEditorState extends State<JsonEditor> {
               _expandedObjects.clear();
               setState(() {});
             },
-            child: Tooltip(message: labels.collapseAll, child: const Icon(Icons.compress, size: 20)),
+            child: Tooltip(message: labels.collapseAll, child: const Icon(Icons.compress_rounded, size: 20)),
           ),
         ] else
           InkWell(
             onTap: () {
               _controller.text = _stringifyData(_data, 0, true);
             },
-            child: Tooltip(message: labels.format, child: const Icon(Icons.format_align_left, size: 20)),
+            child: Tooltip(message: labels.format, child: const Icon(Icons.format_align_left_rounded, size: 20)),
           ),
         const SizedBox(width: 20),
         InkWell(
           onTap: copyData,
-          child: Tooltip(message: labels.copy, child: const Icon(Icons.copy, size: 20)),
+          child: Tooltip(message: labels.copy, child: const Icon(Icons.copy_rounded, size: 20)),
         ),
         if (widget.actions.isNotEmpty) const SizedBox(width: 20),
         ...widget.actions,
@@ -1541,7 +1541,7 @@ class _ReplaceTextWithFieldState extends State<_ReplaceTextWithField> {
             child: DropdownButton<String>(
               hint: Text(labels.select(widget.keyPath.replaceAll("config.outbounds", ""))),
               value: _text,
-              icon: const Icon(Icons.arrow_downward),
+              icon: const Icon(Icons.arrow_downward_rounded),
               iconSize: 24,
               elevation: 16,
               underline: Container(height: 2),
@@ -1643,7 +1643,7 @@ class _Options<T> extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const SizedBox(width: 5),
-                  const Icon(Icons.add),
+                  const Icon(Icons.add_rounded),
                   const SizedBox(width: 10),
                   Text(labels.insert, style: const TextStyle(fontSize: 14)),
                 ],
@@ -1655,7 +1655,7 @@ class _Options<T> extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const SizedBox(width: 5),
-                  const Icon(Icons.add),
+                  const Icon(Icons.add_rounded),
                   const SizedBox(width: 10),
                   Text(labels.append, style: const TextStyle(fontSize: 14)),
                 ],
@@ -1671,7 +1671,7 @@ class _Options<T> extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.data_object),
+                      const Icon(Icons.data_object_rounded),
                       const SizedBox(width: 10),
                       Text(key, style: const TextStyle(fontFamily: _codeFont, fontSize: 14)),
                     ],
@@ -1691,7 +1691,7 @@ class _Options<T> extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.data_object),
+                          const Icon(Icons.data_object_rounded),
                           const SizedBox(width: 10),
                           Text(key2, style: const TextStyle(fontFamily: _codeFont, fontSize: 14)),
                         ],
@@ -1710,7 +1710,7 @@ class _Options<T> extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.abc),
+                    const Icon(Icons.abc_rounded),
                     const SizedBox(width: 10),
                     Text(labels.string, style: const TextStyle(fontSize: 14)),
                   ],
@@ -1723,7 +1723,7 @@ class _Options<T> extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.onetwothree),
+                    const Icon(Icons.onetwothree_rounded),
                     const SizedBox(width: 10),
                     Text(labels.number, style: const TextStyle(fontSize: 14)),
                   ],
@@ -1749,7 +1749,7 @@ class _Options<T> extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.data_object),
+                    const Icon(Icons.data_object_rounded),
                     const SizedBox(width: 10),
                     Text(labels.object, style: const TextStyle(fontSize: 14)),
                   ],
@@ -1762,7 +1762,7 @@ class _Options<T> extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.data_array),
+                    const Icon(Icons.data_array_rounded),
                     const SizedBox(width: 10),
                     Text(labels.list, style: const TextStyle(fontSize: 14)),
                   ],
@@ -1779,7 +1779,7 @@ class _Options<T> extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.delete),
+                  const Icon(Icons.delete_rounded),
                   const SizedBox(width: 10),
                   Text(labels.delete, style: const TextStyle(fontSize: 14)),
                 ],
@@ -1832,7 +1832,7 @@ class _SearchField extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(width: 2),
-          const Icon(Icons.search, size: 20),
+          const Icon(Icons.search_rounded, size: 20),
           const SizedBox(width: 5),
           Flexible(
             child: TextField(

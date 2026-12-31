@@ -247,7 +247,7 @@ class _ProxySecretTile extends HookConsumerWidget {
           ? null
           : IconButton(
               tooltip: revealed.value ? t.dialogs.qrCode.hidePassword : t.dialogs.qrCode.showPassword,
-              icon: Icon(revealed.value ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+              icon: Icon(revealed.value ? Icons.visibility_off_rounded : Icons.visibility_rounded),
               onPressed: () => revealed.value = !revealed.value,
             ),
       onTap: () => editProxySecret(ref),

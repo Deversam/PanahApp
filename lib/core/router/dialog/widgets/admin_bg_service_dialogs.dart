@@ -41,13 +41,13 @@ class VpnAdminBgServiceDialog extends ConsumerWidget {
 
     if (waiting) {
       final (platformIcon, step) = PlatformUtils.isWindows
-          ? (Icons.desktop_windows_outlined, d.waitingWindows)
+          ? (Icons.desktop_windows_rounded, d.waitingWindows)
           : PlatformUtils.isMacOS
-          ? (Icons.laptop_mac_outlined, d.waitingMac)
-          : (Icons.computer_outlined, d.waitingLinux);
+          ? (Icons.laptop_mac_rounded, d.waitingMac)
+          : (Icons.computer_rounded, d.waitingLinux);
       final theme = Theme.of(context);
       return AlertDialog(
-        icon: const Icon(Icons.admin_panel_settings_outlined),
+        icon: const Icon(Icons.admin_panel_settings_rounded),
         title: Text(d.waitingTitle),
         content: ConstrainedBox(
           constraints: AlertDialogConst.boxConstraints,
@@ -82,7 +82,7 @@ class VpnAdminBgServiceDialog extends ConsumerWidget {
     final wide = router && systemProxy;
     return AlertDialog(
       constraints: wide ? const BoxConstraints(minWidth: AlertDialogConst.minWidth, maxWidth: 860) : null,
-      icon: const Icon(Icons.shield_outlined),
+      icon: const Icon(Icons.shield_rounded),
       title: Text(d.title),
       content: ConstrainedBox(
         constraints: wide
@@ -95,7 +95,7 @@ class VpnAdminBgServiceDialog extends ConsumerWidget {
               title: d.vpnMode,
               covers: d.allApps,
               requirement: _isAppImage ? d.needsAdminAppImage : d.needsAdmin,
-              requirementIcon: Icons.admin_panel_settings_outlined,
+              requirementIcon: Icons.admin_panel_settings_rounded,
               action: d.useVpn,
               badge: d.recommended,
               help: _ModeHelp(
@@ -115,7 +115,7 @@ class VpnAdminBgServiceDialog extends ConsumerWidget {
                 title: d.routerMode,
                 covers: d.routerCovers,
                 requirement: _isAppImage ? d.needsAdminAppImage : d.needsAdmin,
-                requirementIcon: Icons.admin_panel_settings_outlined,
+                requirementIcon: Icons.admin_panel_settings_rounded,
                 action: d.useRouter,
                 help: _ModeHelp(
                   what: d.helpRouter.what,
@@ -135,7 +135,7 @@ class VpnAdminBgServiceDialog extends ConsumerWidget {
                 covers: d.someApps,
                 footnote: d.someAppsExcept,
                 requirement: d.noAdmin,
-                requirementIcon: Icons.check_circle_outline,
+                requirementIcon: Icons.check_circle_outline_rounded,
                 action: d.useSystemProxy,
                 help: _ModeHelp(
                   what: d.helpSystemProxy.what,
@@ -444,7 +444,7 @@ class _ModeHelpDialog extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Icon(Icons.circle, size: 6, color: s.onSurfaceVariant),
+                  child: Icon(Icons.circle_rounded, size: 6, color: s.onSurfaceVariant),
                 ),
                 const Gap(12),
                 Expanded(child: Text(point, style: theme.textTheme.bodyMedium)),
@@ -480,7 +480,7 @@ class _ModeHelpDialog extends StatelessWidget {
                 ),
               ),
               const Gap(20),
-              section(Icons.thumb_up_alt_outlined, s.primary, help.prosTitle, help.pros),
+              section(Icons.thumb_up_alt_rounded, s.primary, help.prosTitle, help.pros),
               const Gap(8),
               section(Icons.info_outline_rounded, s.tertiary, help.consTitle, help.cons),
             ],

@@ -158,7 +158,7 @@ class ConnectionsPage extends HookConsumerWidget {
                   ),
                   // a search with no match offers its route test above instead
                   if (shown.isEmpty && query.isEmpty)
-                    _message(context, c.empty, Icons.inbox_outlined)
+                    _message(context, c.empty, Icons.inbox_rounded)
                   else
                     SliverList.builder(
                       itemCount: shown.length,

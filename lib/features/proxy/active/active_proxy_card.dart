@@ -365,7 +365,7 @@ class _ProxyRow extends ConsumerWidget {
                     switch (group) {
                       lowestGroupTag => Icons.bolt_rounded,
                       balanceGroupTag => Icons.call_split_rounded,
-                      _ => Icons.layers_outlined,
+                      _ => Icons.layers_rounded,
                     },
                     size: 13,
                     color: s.primary,

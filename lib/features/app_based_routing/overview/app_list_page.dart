@@ -221,7 +221,7 @@ class AppListPage extends HookConsumerWidget with PresLogger {
                   searchQuery.value = "";
                   isSearching.value = false;
                 },
-                icon: const Icon(Icons.close),
+                icon: const Icon(Icons.close_rounded),
                 tooltip: localizations.cancelButtonLabel,
               ),
               bottom: chips,

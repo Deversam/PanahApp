@@ -103,7 +103,7 @@ class _LogsPageState extends ConsumerState<LogsPage> with PresLogger {
               _toNewest();
               notifier.clear();
             },
-            icon: const Icon(Icons.delete_sweep_outlined),
+            icon: const Icon(Icons.delete_sweep_rounded),
             tooltip: t.common.clear,
             iconSize: 20,
           ),

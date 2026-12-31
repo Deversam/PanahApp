@@ -23,44 +23,44 @@ ServiceBrand serviceBrand(Translations t, String id) {
   return switch (id) {
     'chatgpt' => (name: 'ChatGPT', icon: Icons.chat_bubble_outline_rounded, color: const Color(0xFF10A37F)),
     'claude' => (name: 'Claude', icon: Icons.auto_awesome_rounded, color: const Color(0xFFD97757)),
-    'gemini' => (name: 'Gemini', icon: Icons.auto_awesome_outlined, color: const Color(0xFF4285F4)),
+    'gemini' => (name: 'Gemini', icon: Icons.auto_awesome_rounded, color: const Color(0xFF4285F4)),
     'grok' => (name: 'Grok', icon: Icons.bolt_rounded, color: const Color(0xFF8E8E93)),
-    'copilot' => (name: 'Copilot', icon: Icons.assistant_outlined, color: const Color(0xFF7B61FF)),
-    'antigravity' => (name: 'Antigravity', icon: Icons.rocket_launch_outlined, color: const Color(0xFF34A853)),
+    'copilot' => (name: 'Copilot', icon: Icons.assistant_rounded, color: const Color(0xFF7B61FF)),
+    'antigravity' => (name: 'Antigravity', icon: Icons.rocket_launch_rounded, color: const Color(0xFF34A853)),
     'notebooklm' => (
       name: 'Gemini Notebook (NotebookLM)',
-      icon: Icons.menu_book_outlined,
+      icon: Icons.menu_book_rounded,
       color: const Color(0xFF4285F4),
     ),
-    'qwen' => (name: 'Qwen', icon: Icons.forum_outlined, color: const Color(0xFF615CED)),
+    'qwen' => (name: 'Qwen', icon: Icons.forum_rounded, color: const Color(0xFF615CED)),
     'meta_ai' => (name: 'Meta AI (Muse)', icon: Icons.all_inclusive_rounded, color: const Color(0xFF0668E1)),
     'perplexity' => (name: 'Perplexity', icon: Icons.travel_explore_rounded, color: const Color(0xFF20808D)),
-    'netflix' => (name: 'Netflix', icon: Icons.movie_outlined, color: const Color(0xFFE50914)),
-    'youtube_premium' => (name: 'YouTube Premium', icon: Icons.smart_display_outlined, color: const Color(0xFFFF0000)),
+    'netflix' => (name: 'Netflix', icon: Icons.movie_rounded, color: const Color(0xFFE50914)),
+    'youtube_premium' => (name: 'YouTube Premium', icon: Icons.smart_display_rounded, color: const Color(0xFFFF0000)),
     'youtube_music' => (
       name: 'YouTube Music Premium',
-      icon: Icons.library_music_outlined,
+      icon: Icons.library_music_rounded,
       color: const Color(0xFFFF0000),
     ),
     'spotify' => (name: 'Spotify', icon: Icons.music_note_rounded, color: const Color(0xFF1DB954)),
     'prime_video' => (name: 'Prime Video', icon: Icons.live_tv_rounded, color: const Color(0xFF00A8E1)),
-    'tiktok' => (name: 'TikTok', icon: Icons.music_video_outlined, color: const Color(0xFF25F4EE)),
-    'discord' => (name: 'Discord', icon: Icons.headset_mic_outlined, color: const Color(0xFF5865F2)),
-    'telegram' => (name: 'Telegram', icon: Icons.telegram, color: const Color(0xFF26A5E4)),
+    'tiktok' => (name: 'TikTok', icon: Icons.music_video_rounded, color: const Color(0xFF25F4EE)),
+    'discord' => (name: 'Discord', icon: Icons.headset_mic_rounded, color: const Color(0xFF5865F2)),
+    'telegram' => (name: 'Telegram', icon: Icons.telegram_rounded, color: const Color(0xFF26A5E4)),
     'google_search' => (name: names.googleSearch, icon: Icons.search_rounded, color: const Color(0xFF4285F4)),
     'wikipedia_editing' => (
       name: names.wikipediaEditing,
       icon: Icons.edit_note_rounded,
       color: const Color(0xFF9E9E9E),
     ),
-    'steam' => (name: names.steam, icon: Icons.sports_esports_outlined, color: const Color(0xFF66C0F4)),
+    'steam' => (name: names.steam, icon: Icons.sports_esports_rounded, color: const Color(0xFF66C0F4)),
     'playstation' => (
       name: 'PlayStation Network',
-      icon: Icons.videogame_asset_outlined,
+      icon: Icons.videogame_asset_rounded,
       color: const Color(0xFF0070D1),
     ),
-    'aws' => (name: 'Amazon Web Services (AWS)', icon: Icons.cloud_outlined, color: const Color(0xFFFF9900)),
-    'ip_type' => (name: names.ipType, icon: Icons.dns_outlined, color: const Color(0xFF9E9E9E)),
+    'aws' => (name: 'Amazon Web Services (AWS)', icon: Icons.cloud_rounded, color: const Color(0xFFFF9900)),
+    'ip_type' => (name: names.ipType, icon: Icons.dns_rounded, color: const Color(0xFF9E9E9E)),
     _ => (name: id, icon: Icons.public_rounded, color: const Color(0xFF9E9E9E)),
   };
 }
@@ -444,7 +444,7 @@ class ServiceCheckDetails extends ConsumerWidget {
                 copy();
                 await openServiceRequestBot(ref, service: result.id);
               },
-              icon: const Icon(Icons.flag_outlined, size: 18),
+              icon: const Icon(Icons.flag_rounded, size: 18),
               label: Text(sheet.report),
             ),
           ],
@@ -626,13 +626,13 @@ class ServiceRequestButton extends ConsumerWidget {
         tooltip: t.dialogs.serviceCheck.request,
         visualDensity: VisualDensity.compact,
         onPressed: () => openServiceRequestBot(ref),
-        icon: const Icon(Icons.add_comment_outlined, size: 20),
+        icon: const Icon(Icons.add_comment_rounded, size: 20),
       );
     }
     return TextButton.icon(
       style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
       onPressed: () => openServiceRequestBot(ref),
-      icon: const Icon(Icons.add_comment_outlined, size: 18),
+      icon: const Icon(Icons.add_comment_rounded, size: 18),
       label: Text(t.dialogs.serviceCheck.request),
     );
   }

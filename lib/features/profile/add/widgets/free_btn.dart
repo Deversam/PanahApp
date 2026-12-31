@@ -52,11 +52,11 @@ class FreeBtn extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           if (freeProfile.neededFeatures!.contains('warp_over_proxies'))
-                            Feature(title: t.common.warp, icon: Icons.add_moderator),
+                            Feature(title: t.common.warp, icon: Icons.add_moderator_rounded),
                           if (freeProfile.neededFeatures!.contains('psiphon_over_proxies'))
-                            Feature(title: t.common.psiphon, icon: Icons.add_moderator),
+                            Feature(title: t.common.psiphon, icon: Icons.add_moderator_rounded),
                           if (freeProfile.neededFeatures!.contains('fragment'))
-                            Feature(title: t.common.fragment, icon: Icons.content_cut),
+                            Feature(title: t.common.fragment, icon: Icons.content_cut_rounded),
                         ],
                       ),
                   ],

@@ -420,7 +420,7 @@ class _FilterNote extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.filter_alt_outlined, size: 16, color: color),
+          Icon(Icons.filter_alt_rounded, size: 16, color: color),
           const Gap(8),
           Expanded(child: Text(text, style: theme.textTheme.bodySmall?.copyWith(color: color))),
         ],
@@ -572,7 +572,7 @@ class _ItemCard extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 4),
                             child: Row(
                               children: [
-                                Icon(Icons.filter_alt_outlined, size: 14, color: scheme.onSurfaceVariant),
+                                Icon(Icons.filter_alt_rounded, size: 14, color: scheme.onSurfaceVariant),
                                 const Gap(4),
                                 Flexible(
                                   child: Text(
@@ -594,7 +594,7 @@ class _ItemCard extends StatelessWidget {
                     itemBuilder: (_) => [
                       PopupMenuItem(
                         value: onTap,
-                        child: ListTile(leading: const Icon(Icons.edit_outlined), title: Text(t.common.edit)),
+                        child: ListTile(leading: const Icon(Icons.edit_rounded), title: Text(t.common.edit)),
                       ),
                       PopupMenuItem(
                         value: onDuplicate,
@@ -702,7 +702,7 @@ class _EmptyState extends StatelessWidget {
                   color: theme.colorScheme.primaryContainer,
                   borderRadius: BorderRadius.circular(24),
                 ),
-                child: Icon(Icons.hub_outlined, size: 36, color: theme.colorScheme.onPrimaryContainer),
+                child: Icon(Icons.hub_rounded, size: 36, color: theme.colorScheme.onPrimaryContainer),
               ),
               const Gap(16),
               Text(s.emptyTitle, style: theme.textTheme.titleLarge, textAlign: TextAlign.center),

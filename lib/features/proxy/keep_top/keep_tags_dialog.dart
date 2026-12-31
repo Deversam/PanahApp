@@ -508,7 +508,7 @@ class KeepTagsDialog extends HookConsumerWidget {
                       ),
                       for (final (status, label, icon) in [
                         if (connected) (_Status.answering, text.statusAnswering, Icons.signal_cellular_alt_rounded),
-                        if (pausedCount > 0) (_Status.paused, text.statusPaused, Icons.bedtime_outlined),
+                        if (pausedCount > 0) (_Status.paused, text.statusPaused, Icons.bedtime_rounded),
                       ])
                         _Chip(
                           label: Text('$label · ${statusCounts[status]}'),
@@ -520,7 +520,7 @@ class KeepTagsDialog extends HookConsumerWidget {
                         _FacetButton(
                           label: text.protocol,
                           any: text.anyProtocol,
-                          icon: Icons.lan_outlined,
+                          icon: Icons.lan_rounded,
                           options: [for (final (protocol, count) in protocolCounts) (protocol, protocol, count)],
                           selected: protocolFilter.value,
                           onChanged: (value) => protocolFilter.value = value,
@@ -592,11 +592,11 @@ class KeepTagsDialog extends HookConsumerWidget {
                     if (active || hop == null) _ConnectCard(compact: narrow, switchTo: active ? null : profile.id),
                   ] else if (pausedCount > 0 && !woke.value)
                     _Banner(
-                      icon: Icons.bedtime_outlined,
+                      icon: Icons.bedtime_rounded,
                       text: text.paused(n: pausedCount),
                       action: TextButton.icon(
                         onPressed: wake,
-                        icon: const Icon(Icons.wb_sunny_outlined, size: 18),
+                        icon: const Icon(Icons.wb_sunny_rounded, size: 18),
                         label: Text(text.wake),
                       ),
                     ),

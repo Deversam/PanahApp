@@ -267,7 +267,7 @@ class SpeedTestDialog extends HookConsumerWidget {
                   cleared.value = true;
                 },
           color: s.error,
-          icon: Icon(cleared.value ? Icons.check_rounded : Icons.delete_sweep_outlined),
+          icon: Icon(cleared.value ? Icons.check_rounded : Icons.delete_sweep_rounded),
         ),
         TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(t.common.cancel)),
         FilledButton.icon(

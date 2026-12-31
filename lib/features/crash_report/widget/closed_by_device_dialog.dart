@@ -42,7 +42,7 @@ class ClosedByDeviceDialog extends HookConsumerWidget {
       if (state == AppLifecycleState.resumed) ref.invalidate(batteryOptimizationNotifierProvider);
     });
     return AlertDialog(
-      icon: const Icon(Icons.power_off_outlined),
+      icon: const Icon(Icons.power_off_rounded),
       title: Text(t.dialogs.crashReport.closedByDeviceTitle, textAlign: TextAlign.center),
       content: SizedBox(
         width: 480,
@@ -56,7 +56,7 @@ class ClosedByDeviceDialog extends HookConsumerWidget {
                 style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 18),
-              _Step(icon: Icons.swipe_up_outlined, title: s.recents, msg: s.recentsMsg),
+              _Step(icon: Icons.swipe_up_rounded, title: s.recents, msg: s.recentsMsg),
               _Step(
                 icon: Icons.battery_saver_rounded,
                 title: s.battery,

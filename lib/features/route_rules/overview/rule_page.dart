@@ -79,7 +79,7 @@ class RulePage extends HookConsumerWidget {
                       if (context.mounted) context.pop();
                     }
                   : null,
-              icon: const Icon(Icons.check),
+              icon: const Icon(Icons.check_rounded),
             ),
           const Gap(8),
         ],

@@ -184,7 +184,7 @@ class KeepTopFooter extends HookConsumerWidget {
           _Fact(icon: Icons.speed_rounded, label: pingLimitText(profile.keepTopMaxPing), onTap: onTap),
         if (profile.keepsKinds)
           _Fact(
-            icon: Icons.lan_outlined,
+            icon: Icons.lan_rounded,
             label: [
               ...protocols.map(protocolName),
               ...transports.map(transportName),

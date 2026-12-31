@@ -235,7 +235,7 @@ class AddProfileManual extends HookConsumerWidget {
                 children: [
                   Expanded(child: Text(t.common.manually, style: theme.textTheme.headlineMedium)),
                   IconButton(
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(Icons.close_rounded),
                     onPressed: () => ref.read(addProfilePageNotifierProvider.notifier).goOptions(),
                   ),
                 ],

@@ -88,7 +88,7 @@ class _CrashReportDialogState extends ConsumerState<CrashReportDialog> {
     if (byDevice && !_report) return ClosedByDeviceDialog(onReport: () => setState(() => _report = true));
     final forMemory = crash != null && endedForMemory(workingDir, crash);
     return _ReportDialog(
-      icon: byDevice ? Icons.power_off_outlined : Icons.bug_report_outlined,
+      icon: byDevice ? Icons.power_off_rounded : Icons.bug_report_rounded,
       title: switch ((byDevice, forMemory)) {
         (true, _) => t.dialogs.crashReport.closedByDeviceTitle,
         (_, true) => t.dialogs.crashReport.outOfMemoryTitle,
@@ -118,7 +118,7 @@ class ReportProblemDialog extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
     return _ReportDialog(
-      icon: Icons.feedback_outlined,
+      icon: Icons.feedback_rounded,
       title: t.dialogs.crashReport.problemTitle,
       msg: t.dialogs.crashReport.problemMsg,
       dismiss: t.common.cancel,
@@ -491,7 +491,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
           options: [
             (channel: ReportChannel.telegram, icon: Icons.send_rounded, label: 'Telegram'),
             if (DiagnosticsSender.available)
-              (channel: ReportChannel.hiddify, icon: Icons.cloud_upload_outlined, label: 'Hiddify'),
+              (channel: ReportChannel.hiddify, icon: Icons.cloud_upload_rounded, label: 'PanahGozar'),
             (channel: ReportChannel.email, icon: Icons.mail_outline_rounded, label: r.email),
             (channel: ReportChannel.github, icon: Icons.code_rounded, label: 'GitHub'),
             (channel: ReportChannel.local, icon: Icons.devices_rounded, label: r.localOnly),
@@ -551,7 +551,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
         : CircleAvatar(
             radius: 22,
             backgroundColor: colors.primary,
-            child: Icon(Icons.folder_zip_outlined, color: colors.onPrimary),
+            child: Icon(Icons.folder_zip_rounded, color: colors.onPrimary),
           );
 
     return AnimatedContainer(
@@ -624,7 +624,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
       ReportChannel.telegram => _Hint(icon: Icons.lock_outline_rounded, text: s.telegramPrivate),
       ReportChannel.hiddify => _Hint(icon: Icons.lock_outline_rounded, text: r.sendHiddifyMsg),
       ReportChannel.email => _Hint(icon: Icons.lock_outline_rounded, text: s.emailPrivate),
-      ReportChannel.local => _Hint(icon: Icons.verified_user_outlined, text: r.localOnlyMsg),
+      ReportChannel.local => _Hint(icon: Icons.verified_user_rounded, text: r.localOnlyMsg),
       ReportChannel.github => null,
     };
   }
@@ -731,7 +731,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
           onPressed: _report == null || uploading ? null : _uploadToHiddify,
           icon: uploading
               ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-              : const Icon(Icons.cloud_upload_outlined, size: 20),
+              : const Icon(Icons.cloud_upload_rounded, size: 20),
           label: Text(uploading ? r.steps.uploading : r.sendHiddify),
         ),
       ],
@@ -1167,7 +1167,7 @@ class _ScrubStep extends StatelessWidget {
         size: 16,
         color: _warning(theme),
       ),
-      _ => Icon(Icons.circle_outlined, key: const ValueKey('waiting'), size: 16, color: colors.outline),
+      _ => Icon(Icons.circle_rounded, key: const ValueKey('waiting'), size: 16, color: colors.outline),
     };
     return AnimatedOpacity(
       duration: _motion,
@@ -1275,12 +1275,12 @@ class _StepTile extends StatelessWidget {
       _StepState.done => CircleAvatar(
         radius: 14,
         backgroundColor: colors.primary,
-        child: Icon(Icons.check, size: 16, color: colors.onPrimary),
+        child: Icon(Icons.check_rounded, size: 16, color: colors.onPrimary),
       ),
       _StepState.failed => CircleAvatar(
         radius: 14,
         backgroundColor: colors.error,
-        child: Icon(Icons.close, size: 16, color: colors.onError),
+        child: Icon(Icons.close_rounded, size: 16, color: colors.onError),
       ),
       _ => CircleAvatar(
         radius: 14,
@@ -1401,7 +1401,7 @@ class _FileChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.folder_zip_outlined, size: 14, color: colors.onSurfaceVariant),
+          Icon(Icons.folder_zip_rounded, size: 14, color: colors.onSurfaceVariant),
           const SizedBox(width: 5),
           Flexible(
             child: Text(
@@ -1527,7 +1527,7 @@ Uri githubIssueUrl({
       if (text.isNotEmpty)
         'problem': text.length > 1500 ? '${text.substring(0, 1500)}…' : text
       else if (crash != null)
-        'problem': closedByDevice ? crash.headline : 'Hiddify crashed: ${crash.headline}',
+        'problem': closedByDevice ? crash.headline : 'PanahGozar crashed: ${crash.headline}',
       if (crash != null) 'logs': crash.text,
       'additional': 'Diagnostics report:\n',
     },

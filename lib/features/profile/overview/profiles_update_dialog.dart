@@ -276,7 +276,7 @@ class _StepIcon extends StatelessWidget {
       child: child,
     ),
     child: switch (step) {
-      ProfileUpdateStep.waiting => Icon(Icons.circle_outlined, key: const ValueKey(0), size: 14, color: color),
+      ProfileUpdateStep.waiting => Icon(Icons.circle_rounded, key: const ValueKey(0), size: 14, color: color),
       ProfileUpdateStep.updating => SizedBox.square(
         key: const ValueKey(1),
         dimension: 18,

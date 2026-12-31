@@ -189,7 +189,7 @@ class ProxyInfoDialog extends ConsumerWidget with PresLogger {
                   tag: proxy.tag,
                   name: proxy.isGroup ? groupDisplayName(proxy.tagDisplay, t) : proxy.tagDisplay,
                 ),
-                icon: const Icon(Icons.fact_check_outlined),
+                icon: const Icon(Icons.fact_check_rounded),
                 tooltip: t.dialogs.proxyInfo.services,
               ),
             if (canShare) ...[
@@ -393,18 +393,18 @@ class OutboundInfoWidget extends ConsumerWidget {
     final server = proxy.host.isEmpty ? '' : (proxy.port == 0 ? proxy.host : '${proxy.host}:${proxy.port}');
     final rows = [
       if (ip.ip.isNotEmpty) (Icons.public_rounded, info.ip, ip.ip),
-      if (serverCountry.isNotEmpty) (Icons.flag_outlined, t.pages.proxies.ipInfo.serverCountry, serverCountry),
+      if (serverCountry.isNotEmpty) (Icons.flag_rounded, t.pages.proxies.ipInfo.serverCountry, serverCountry),
       if (ip.countryCode.isNotEmpty)
         (
-          Icons.flag_outlined,
+          Icons.flag_rounded,
           serverCountry.isEmpty ? info.country : t.pages.proxies.ipInfo.exitCountry,
           ip.countryCode,
         ),
-      if (ip.org.isNotEmpty) (Icons.business_outlined, info.organization, ip.org),
-      if (server.isNotEmpty) (Icons.dns_outlined, info.server, server),
+      if (ip.org.isNotEmpty) (Icons.business_rounded, info.organization, ip.org),
+      if (server.isNotEmpty) (Icons.dns_rounded, info.server, server),
       if (proxy.hasTransferCheck())
         (Icons.speed_rounded, t.pages.proxies.speedCheck.title, transferCheckText(context, t, proxy.transferCheck)),
-      if (proxy.tag != proxy.tagDisplay) (Icons.sell_outlined, info.fullTag, proxy.tag),
+      if (proxy.tag != proxy.tagDisplay) (Icons.sell_rounded, info.fullTag, proxy.tag),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

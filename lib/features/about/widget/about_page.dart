@@ -138,7 +138,7 @@ class AboutPage extends HookConsumerWidget {
               ListTile(
                 title: Text(t.pages.about.reportProblem),
                 subtitle: Text(t.pages.about.reportProblemMsg),
-                trailing: const Icon(Icons.feedback_outlined),
+                trailing: const Icon(Icons.feedback_rounded),
                 onTap: () async {
                   await ref.read(dialogNotifierProvider.notifier).showReportProblem();
                 },
@@ -163,7 +163,7 @@ class AboutPage extends HookConsumerWidget {
               const ListTile(
                 title: Text('مجوز و منبع'),
                 subtitle: Text(
-                  'پناه‌گذر نسخه تغییریافته هیدیفای است (تغییرات: ۲۰۲۶-۱۲-۳۱) و تحت مجوز GPL-3.0 منتشر می‌شود. '
+                  'پناه‌گذر تحت مجوز GPL-3.0 منتشر می‌شود. '
                   'کد منبع از لینک «کد منبع» در دسترس است. فونت‌های وزیرمتن و لاله‌زار تحت OFL 1.1 هستند.',
                 ),
               ),

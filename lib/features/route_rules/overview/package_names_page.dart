@@ -106,7 +106,7 @@ class PackageNamesPage extends HookConsumerWidget {
                   searchQuery.value = '';
                   isSearching.value = false;
                 },
-                icon: const Icon(Icons.close),
+                icon: const Icon(Icons.close_rounded),
                 tooltip: localizations.cancelButtonLabel,
               ),
               bottom: chips,
@@ -155,7 +155,7 @@ class PackageNamesPage extends HookConsumerWidget {
                         const Gap(4),
                         Tooltip(
                           message: appBasedRouting.outsideVpn,
-                          child: Icon(Icons.remove_moderator_outlined, size: 16, color: markColor),
+                          child: Icon(Icons.remove_moderator_rounded, size: 16, color: markColor),
                         ),
                       ],
                     ],

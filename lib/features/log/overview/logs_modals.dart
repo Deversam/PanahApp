@@ -67,7 +67,7 @@ class LogsShareModal extends ConsumerWidget {
           ),
           for (final (title, subtitle, file) in files)
             ListTile(
-              leading: const Icon(Icons.description_outlined),
+              leading: const Icon(Icons.description_rounded),
               title: Text(title),
               subtitle: Text(subtitle),
               onTap: () async {
@@ -78,7 +78,7 @@ class LogsShareModal extends ConsumerWidget {
           // everything at once, as the crash dialog sends it: reports, logs, goroutines, the app's
           // state and the config without servers or secrets, sent to the developers or saved
           ListTile(
-            leading: const Icon(Icons.folder_zip_outlined),
+            leading: const Icon(Icons.folder_zip_rounded),
             title: Text(t.pages.logs.diagnostics),
             subtitle: Text(t.pages.logs.diagnosticsMsg),
             onTap: () async {

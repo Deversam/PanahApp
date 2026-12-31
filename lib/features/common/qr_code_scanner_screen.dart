@@ -233,7 +233,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 //             ),
 //         actions: [
 //           IconButton(
-//             icon: const Icon(Icons.bolt_outlined),
+//             icon: const Icon(Icons.bolt_rounded),
 //             tooltip: t.profile.add.qrScanner.torchSemanticLabel,
 //             onPressed: () => controller.toggleTorch(),
 //           ),
@@ -249,7 +249,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 //           //           );
 //           //         case TorchState.on:
 //           //           return const Icon(
-//           //             Icons.bolt_outlined,
+//           //             Icons.bolt_rounded,
 //           //             color: Colors.yellow,
 //           //           );
 //           //       }
@@ -259,7 +259,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 //           //   onPressed: () => controller.toggleTorch(),
 //           // ),
 //           IconButton(
-//             icon: const Icon(Icons.cameraswitch_outlined),
+//             icon: const Icon(Icons.cameraswitch_rounded),
 //             tooltip: t.profile.add.qrScanner.facingSemanticLabel,
 //             onPressed: () => controller.switchCamera(),
 //           ),
@@ -503,7 +503,7 @@ class QrCodeScannerDialog extends HookConsumerWidget {
                 margin: const EdgeInsets.all(8),
                 child: IconButton(
                   onPressed: () => context.pop(),
-                  icon: Icon(Icons.close, color: Theme.of(context).colorScheme.onPrimaryContainer),
+                  icon: Icon(Icons.close_rounded, color: Theme.of(context).colorScheme.onPrimaryContainer),
                   splashRadius: 24,
                 ),
               ),
@@ -518,7 +518,7 @@ class QrCodeScannerDialog extends HookConsumerWidget {
                 margin: const EdgeInsets.all(8),
                 child: IconButton(
                   onPressed: scanImage,
-                  icon: Icon(Icons.image_outlined, color: Theme.of(context).colorScheme.onPrimaryContainer),
+                  icon: Icon(Icons.image_rounded, color: Theme.of(context).colorScheme.onPrimaryContainer),
                   splashRadius: 24,
                 ),
               ),

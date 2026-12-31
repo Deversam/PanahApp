@@ -715,7 +715,7 @@ class _ChainBadge extends StatelessWidget {
   IconData get _glyph => switch ((_type, card.hopStatus!)) {
     (ChainType.extraSecurity, StepStatus.connected) => Icons.gpp_good_rounded,
     (ChainType.extraSecurity, StepStatus.failed) => Icons.gpp_bad_rounded,
-    (ChainType.extraSecurity, _) => Icons.shield_outlined,
+    (ChainType.extraSecurity, _) => Icons.shield_rounded,
     // a door, not a lock: the unblocker gets the proxy through, it does not secure it. Drawn by
     // PassingDoor; these only tell its running state from its shut one, to switch between them
     (ChainType.unblocker, StepStatus.connected || StepStatus.connecting || StepStatus.slow) =>
@@ -736,7 +736,7 @@ class _ChainBadge extends StatelessWidget {
 
   /// The solid shape under the glyph: the white seal that strokes it and fills its cut-outs. The
   /// door sits on a disc, smaller to stay inside it.
-  IconData get _seal => _type == ChainType.extraSecurity ? Icons.shield_rounded : Icons.circle;
+  IconData get _seal => _type == ChainType.extraSecurity ? Icons.shield_rounded : Icons.circle_rounded;
   double get _glyphSize => _type == ChainType.extraSecurity ? 40 : 30;
 
   @override

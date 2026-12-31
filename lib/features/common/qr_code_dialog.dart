@@ -582,9 +582,9 @@ class _StealthShare extends HookConsumerWidget {
                             _Badge(Icons.text_fields_rounded, mode.chars(n: text.runes.length)),
                             // invisible characters do not survive SMS: the count would mislead
                             if (o.method == 'zwc')
-                              _Badge(Icons.sms_outlined, mode.sms(n: smsParts(text)), struck: mode.smsUnsupported)
+                              _Badge(Icons.sms_rounded, mode.sms(n: smsParts(text)), struck: mode.smsUnsupported)
                             else
-                              _Badge(Icons.sms_outlined, mode.sms(n: smsParts(text))),
+                              _Badge(Icons.sms_rounded, mode.sms(n: smsParts(text))),
                           ],
                         ),
                         if (qrData == null) ...[
@@ -719,7 +719,7 @@ class _Badge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(struck == null ? icon : Icons.sms_failed_outlined, size: 13, color: color),
+          Icon(struck == null ? icon : Icons.sms_failed_rounded, size: 13, color: color),
           const Gap(4),
           Text(
             text,
@@ -1276,7 +1276,7 @@ class _CopyLinkButton extends HookConsumerWidget {
       menuChildren: [
         if (links != null) ...[
           MenuItemButton(
-            leadingIcon: const Icon(Icons.telegram, color: _telegramBlue),
+            leadingIcon: const Icon(Icons.telegram_rounded, color: _telegramBlue),
             onPressed: () => copy(links.telegram),
             child: Text(text.telegramLink),
           ),
@@ -1358,7 +1358,7 @@ class _ProxyFields extends HookConsumerWidget {
         _ => null,
       },
     );
-    Widget edit(_Field field) => _TileIcon(text.edit, Icons.edit_outlined, () => editing.value = field);
+    Widget edit(_Field field) => _TileIcon(text.edit, Icons.edit_rounded, () => editing.value = field);
 
     return AnimatedSize(
       duration: const Duration(milliseconds: 220),

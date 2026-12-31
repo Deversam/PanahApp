@@ -447,9 +447,9 @@ class _Path extends ConsumerWidget {
       (Icons.smartphone_rounded, labels.device),
       (Icons.public_rounded, labels.internet),
       if (ofSubscription)
-        (Icons.confirmation_number_outlined, t.errors.download.side.subscription)
+        (Icons.confirmation_number_rounded, t.errors.download.side.subscription)
       else
-        (Icons.dns_outlined, labels.provider),
+        (Icons.dns_rounded, labels.provider),
     ];
     Color colorOf(int stop) => failed == null
         ? idle

@@ -75,7 +75,7 @@ class AppPickerDialog extends HookConsumerWidget {
                                 ? Tooltip(
                                     message: t.pages.settings.routing.appBasedRouting.outsideVpn,
                                     child: Icon(
-                                      Icons.remove_moderator_outlined,
+                                      Icons.remove_moderator_rounded,
                                       size: 16,
                                       color: theme.colorScheme.onSurfaceVariant,
                                     ),

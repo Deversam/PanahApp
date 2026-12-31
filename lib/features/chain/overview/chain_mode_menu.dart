@@ -28,7 +28,7 @@ class ChainModeMenu extends HookConsumerWidget {
 
     final menuItems = [
       AdaptiveMenuItem(
-        leadingIcon: const Icon(Icons.block, size: 16),
+        leadingIcon: const Icon(Icons.block_rounded, size: 16),
         title: t.common.disable,
         trailingIcon: on ? null : check,
         onTap: () async {
@@ -50,7 +50,7 @@ class ChainModeMenu extends HookConsumerWidget {
       if (showConfiguration)
         AdaptiveMenuItem(
           title: t.common.configuration,
-          trailingIcon: const Icon(Icons.arrow_right, size: 16),
+          trailingIcon: const Icon(Icons.arrow_right_rounded, size: 16),
           onTap: () {
             context.pop();
             context.goNamed('chainOptions');

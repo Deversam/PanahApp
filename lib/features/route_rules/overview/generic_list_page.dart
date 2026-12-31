@@ -45,7 +45,7 @@ class GenericListPage extends HookConsumerWidget {
                         );
                     if (result == true) ref.read(provider.notifier).reset();
                   },
-            icon: const Icon(Icons.clear_all),
+            icon: const Icon(Icons.clear_all_rounded),
           ),
           const Gap(8),
         ],
@@ -96,7 +96,7 @@ class GenericListTile extends ConsumerWidget {
         pauseOnBounce: const Duration(seconds: 2),
         pauseBetween: const Duration(seconds: 2),
       ),
-      trailing: IconButton(onPressed: onRemove, icon: const Icon(Icons.remove)),
+      trailing: IconButton(onPressed: onRemove, icon: const Icon(Icons.remove_rounded)),
     );
   }
 }

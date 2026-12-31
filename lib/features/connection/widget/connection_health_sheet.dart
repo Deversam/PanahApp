@@ -158,7 +158,7 @@ class ConnectionHealthSheet extends ConsumerWidget {
           icon: switch (group) {
             null => Icons.touch_app_rounded,
             balanceGroupTag => Icons.call_split_rounded,
-            _ => Icons.layers_outlined,
+            _ => Icons.layers_rounded,
           },
           title: group == null ? h.yourServer : groupDisplayName(group, t),
           detail: switch (health.pick) {
@@ -216,7 +216,7 @@ class ConnectionHealthSheet extends ConsumerWidget {
                       Navigator.of(context).pop();
                       context.goNamed('leakTest');
                     },
-                    icon: const Icon(Icons.water_drop_outlined, size: 18),
+                    icon: const Icon(Icons.water_drop_rounded, size: 18),
                     label: Text(t.pages.leakTest.entry),
                   )
                 else

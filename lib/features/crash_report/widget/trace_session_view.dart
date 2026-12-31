@@ -125,7 +125,7 @@ class TraceSessionView extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             children: [
-              Icon(Icons.verified_user_outlined, size: 16, color: colors.onSurfaceVariant),
+              Icon(Icons.verified_user_rounded, size: 16, color: colors.onSurfaceVariant),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

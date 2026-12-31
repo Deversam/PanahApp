@@ -223,7 +223,7 @@ class ProfileTile extends HookConsumerWidget {
     final Widget? trailing = isMain
         ? const Icon(Icons.arrow_drop_down_rounded)
         : profile.pinned
-        ? Icon(Icons.push_pin, size: 16, color: theme.colorScheme.onSurfaceVariant)
+        ? Icon(Icons.push_pin_rounded, size: 16, color: theme.colorScheme.onSurfaceVariant)
         : null;
 
     // a server the active profile uses needs an upgrade before a compatibility path it takes is
@@ -415,7 +415,7 @@ class ProfileActionsMenu extends HookConsumerWidget {
     final menuItems = [
       AdaptiveMenuItem(
         title: profile.pinned ? t.common.unpin : t.common.pin,
-        leadingIcon: Icon(profile.pinned ? Icons.push_pin : Icons.push_pin_outlined),
+        leadingIcon: Icon(profile.pinned ? Icons.push_pin_rounded : Icons.push_pin_outlined),
         onTap: () => ref.read(profilesNotifierProvider.notifier).togglePin(profile),
       ),
       if (profile case RemoteProfileEntity())
@@ -466,7 +466,7 @@ class ProfileActionsMenu extends HookConsumerWidget {
         ),
       // which of its proxies run, without opening or choosing the profile
       AdaptiveMenuItem(
-        leadingIcon: const Icon(Icons.filter_alt_outlined),
+        leadingIcon: const Icon(Icons.filter_alt_rounded),
         title: t.pages.proxies.filter.title,
         onTap: () {
           final keepTop = ref.read(keepTopNotifierProvider.notifier);

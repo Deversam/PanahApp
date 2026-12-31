@@ -159,7 +159,7 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                             autofillHints: const [AutofillHints.username],
                             decoration: const InputDecoration(
                               labelText: 'نام کاربری',
-                              prefixIcon: Icon(Icons.person_outline),
+                              prefixIcon: Icon(Icons.person_outline_rounded),
                               filled: true,
                               border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
                             ),
@@ -173,11 +173,11 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                             onSubmitted: (_) => login(),
                             decoration: InputDecoration(
                               labelText: 'رمز عبور',
-                              prefixIcon: const Icon(Icons.lock_outline),
+                              prefixIcon: const Icon(Icons.lock_outline_rounded),
                               filled: true,
                               border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
                               suffixIcon: IconButton(
-                                icon: Icon(obscure.value ? Icons.visibility_off : Icons.visibility),
+                                icon: Icon(obscure.value ? Icons.visibility_off_rounded : Icons.visibility_rounded),
                                 onPressed: () => obscure.value = !obscure.value,
                               ),
                             ),
@@ -223,7 +223,7 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                               children: [
                                 Expanded(
                                   child: OutlinedButton.icon(
-                                    icon: const Icon(Icons.link),
+                                    icon: const Icon(Icons.link_rounded),
                                     label: const Text('ثبت لینک'),
                                     onPressed: busy.value
                                         ? null
@@ -238,7 +238,7 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: OutlinedButton.icon(
-                                    icon: const Icon(Icons.qr_code_scanner),
+                                    icon: const Icon(Icons.qr_code_scanner_rounded),
                                     label: const Text('اسکن QR'),
                                     onPressed: busy.value
                                         ? null
@@ -256,7 +256,7 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                           ],
                           const SizedBox(height: 24),
                           Text(
-                            'پناه‌گذر بر پایه هیدیفای (GPL-3.0) ساخته شده است.',
+                            'پناه‌گذر — متن‌باز تحت مجوز GPL-3.0',
                             textAlign: TextAlign.center,
                             style: theme.textTheme.bodySmall,
                           ),

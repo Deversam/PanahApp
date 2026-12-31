@@ -258,7 +258,7 @@ class ProxyWizardPage extends HookConsumerWidget {
         ),
         if (realityProtocols.contains(type))
           WizardChoice(
-            icon: Icons.theater_comedy_outlined,
+            icon: Icons.theater_comedy_rounded,
             title: w.securityReality,
             subtitle: w.securityRealityHint,
             selected: security == _Security.reality,

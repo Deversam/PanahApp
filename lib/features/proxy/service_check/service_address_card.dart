@@ -165,13 +165,13 @@ class ServiceAddressCard extends ConsumerWidget {
             children: [
               head,
               const Gap(6),
-              if (address.network.isNotEmpty) fact(Icons.hub_outlined, a.network, address.network),
+              if (address.network.isNotEmpty) fact(Icons.hub_rounded, a.network, address.network),
               if (address.isp.isNotEmpty && address.isp != address.org)
-                fact(Icons.business_outlined, a.isp, address.isp),
+                fact(Icons.business_rounded, a.isp, address.isp),
               if (address.timezone.isNotEmpty) fact(Icons.schedule_rounded, a.timeZone, address.timezone),
               if (address.latitude != 0 || address.longitude != 0)
                 fact(
-                  Icons.place_outlined,
+                  Icons.place_rounded,
                   a.coordinates,
                   '${address.latitude.toStringAsFixed(4)}, ${address.longitude.toStringAsFixed(4)}',
                 ),
@@ -182,7 +182,7 @@ class ServiceAddressCard extends ConsumerWidget {
                   runSpacing: 6,
                   children: [
                     if (!address.flagged && !address.mobile)
-                      _Pill(text: a.kinds.residential, color: accent, icon: Icons.home_outlined),
+                      _Pill(text: a.kinds.residential, color: accent, icon: Icons.home_rounded),
                     for (final kind in AddressKind.values)
                       _Pill(
                         text: _kindName(t, kind),
@@ -278,7 +278,7 @@ class _RiskMeter extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Icon(Icons.shield_outlined, size: 18, color: color),
+            Icon(Icons.shield_rounded, size: 18, color: color),
             const Gap(10),
             Text(a.risk, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             const Spacer(),

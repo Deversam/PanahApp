@@ -119,7 +119,7 @@ class AetherWizardPage extends HookConsumerWidget {
           const Gap(8),
           for (final protocol in AetherProtocol.values)
             WizardChoice(
-              icon: protocol.twoHops ? Icons.layers_outlined : Icons.shield_outlined,
+              icon: protocol.twoHops ? Icons.layers_rounded : Icons.shield_rounded,
               title: protocol.title,
               subtitle: switch (protocol) {
                 AetherProtocol.wireGuard => a.wireGuardHint,

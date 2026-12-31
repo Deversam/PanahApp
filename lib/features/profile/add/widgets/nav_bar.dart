@@ -34,7 +34,7 @@ class NavBar extends ConsumerWidget {
           ActionChip(
             key: const ValueKey("help"),
             label: Text(t.common.help, style: theme.textTheme.labelLarge!.copyWith(color: textColor)),
-            avatar: Icon(Icons.help_outline, color: theme.colorScheme.onSurfaceVariant),
+            avatar: Icon(Icons.help_outline_rounded, color: theme.colorScheme.onSurfaceVariant),
             onPressed: () async => await ref.read(dialogNotifierProvider.notifier).showNoActiveProfile(),
           ),
         ],

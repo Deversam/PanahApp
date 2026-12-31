@@ -149,11 +149,11 @@ abstract class KeyboardConst {
 
 abstract class ChainConst {
   static IconData iconByPlatform() {
-    if (PlatformUtils.isAndroid) return Icons.phone_android;
-    if (PlatformUtils.isIOS) return Icons.phone_iphone;
-    if (PlatformUtils.isWeb) return Icons.web;
+    if (PlatformUtils.isAndroid) return Icons.phone_android_rounded;
+    if (PlatformUtils.isIOS) return Icons.phone_iphone_rounded;
+    if (PlatformUtils.isWeb) return Icons.web_rounded;
     // Desktops
-    return Icons.laptop;
+    return Icons.laptop_rounded;
   }
 
   static Color finalIpColor(ThemeData theme) =>

@@ -1051,7 +1051,7 @@ class _OptionPicker extends HookWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: TextField(
               autofocus: options.length > 8,
-              decoration: fieldDecoration(context, hint: searchHint).copyWith(prefixIcon: const Icon(Icons.search)),
+              decoration: fieldDecoration(context, hint: searchHint).copyWith(prefixIcon: const Icon(Icons.search_rounded)),
               onChanged: (v) => query.value = v,
             ),
           ),

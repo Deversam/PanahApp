@@ -173,7 +173,7 @@ class IntroPage extends HookConsumerWidget with PresLogger {
                       onPressed: () async {
                         await UriUtils.tryLaunch(Uri.parse(Constants.privacyPolicyUrl));
                       },
-                      icon: const Icon(Icons.privacy_tip_outlined),
+                      icon: const Icon(Icons.privacy_tip_rounded),
                       label: Text(t.pages.about.privacyPolicy),
                     ),
                   ),
@@ -231,7 +231,7 @@ class IntroPage extends HookConsumerWidget with PresLogger {
             child: FloatingActionButton.extended(
               icon: isStarting.value
                   ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator())
-                  : const Icon(Icons.rocket_launch),
+                  : const Icon(Icons.rocket_launch_rounded),
               label: Text(t.common.start, style: theme.textTheme.titleMedium),
               onPressed: () async {
                 if (isStarting.value) return;

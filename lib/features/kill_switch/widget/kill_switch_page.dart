@@ -165,7 +165,7 @@ class KillSwitchPage extends ConsumerWidget {
             ),
           const Divider(indent: 16, endIndent: 16),
           ListTile(
-            leading: Icon(Icons.water_drop_outlined, color: theme.colorScheme.primary),
+            leading: Icon(Icons.water_drop_rounded, color: theme.colorScheme.primary),
             title: Text(k.leakTest),
             subtitle: Text(k.leakTestSubtitle),
             trailing: const Icon(Icons.chevron_right_rounded),
@@ -260,7 +260,7 @@ class _FirewallCheck extends ConsumerWidget {
       KillSwitchFirewallState.inactive => (
         k.firewallInactive,
         theme.colorScheme.onSurfaceVariant,
-        Icons.shield_outlined,
+        Icons.shield_rounded,
       ),
       _ => (k.firewallUnknown, theme.colorScheme.onSurfaceVariant, Icons.help_outline_rounded),
     };

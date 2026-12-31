@@ -153,7 +153,7 @@ class _SuggestionCard extends ConsumerWidget {
         NetworkCheckStatus.NETWORK_CHECK_STATUS_PARTIAL,
       ),
       NetworkSuggestion.NETWORK_SUGGESTION_DNS_TUNNEL => (
-        Icons.dns_outlined,
+        Icons.dns_rounded,
         s.dnsTunnel.title,
         s.dnsTunnel.text,
         NetworkCheckStatus.NETWORK_CHECK_STATUS_PARTIAL,

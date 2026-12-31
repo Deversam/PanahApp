@@ -104,7 +104,7 @@ void showAppSnackBar(
                           constraints: const BoxConstraints(),
                           color: Theme.of(context).colorScheme.onInverseSurface,
                           onPressed: messenger.hideCurrentSnackBar,
-                          icon: Icon(Icons.close, semanticLabel: MaterialLocalizations.of(context).closeButtonTooltip),
+                          icon: Icon(Icons.close_rounded, semanticLabel: MaterialLocalizations.of(context).closeButtonTooltip),
                         ),
                       ),
                   ],
@@ -166,7 +166,7 @@ class SnackBarHost extends StatelessWidget {
 extension NotificationTypeX on NotificationType {
   IconData get _icon => switch (this) {
     NotificationType.success => Icons.check_circle_outline_rounded,
-    NotificationType.error => Icons.cancel_outlined,
+    NotificationType.error => Icons.cancel_rounded,
     NotificationType.info => Icons.info_outline_rounded,
   };
 

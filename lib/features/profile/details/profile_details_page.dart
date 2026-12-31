@@ -83,7 +83,7 @@ class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
                             final success = await ref.read(provider.notifier).save();
                             if (success && context.mounted) context.pop();
                           },
-                    icon: const Icon(Icons.check),
+                    icon: const Icon(Icons.check_rounded),
                     label: Text(t.common.save),
                   ),
                   const Gap(8),
@@ -305,7 +305,7 @@ class ProfileDetailsPage extends HookConsumerWidget with PresLogger {
                                             TextSpan(
                                               children: [
                                                 _buildSubProp(
-                                                  Icons.timer_off_outlined,
+                                                  Icons.timer_off_rounded,
                                                   subInfo.hasNoExpiry
                                                       ? t.components.subscriptionInfo.remainingUnlimited
                                                       : subInfo.expire.format(),

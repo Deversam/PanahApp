@@ -35,7 +35,7 @@ class LocalProxyHint extends ConsumerWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.back_hand_outlined, size: 13, color: colors.error),
+                  Icon(Icons.back_hand_rounded, size: 13, color: colors.error),
                   const SizedBox(width: 4),
                   Flexible(
                     child: Text(
