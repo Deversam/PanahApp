@@ -75,7 +75,7 @@ class ShortcutActivity : Activity(), ServiceConnection.Callback {
                     .setIcon(
                         IconCompat.createWithResource(
                             this,
-                            R.mipmap.ic_launcher
+                            R.mipmap.ic_launcher_panah
                         )
                     )
                     .setShortLabel(getString(R.string.quick_toggle))

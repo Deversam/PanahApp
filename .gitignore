@@ -96,3 +96,31 @@ firebase_app_id_file.json
 
 # os-lab test report and its screenshots (kept next to the code, never committed)
 /lab-report/
+
+# PanahGozar binary assets are stored as .b64 text (text-only push) and decoded by CI;
+# the decoded files themselves are never committed.
+/android/app/src/main/res/drawable-hdpi/ic_launcher_foreground.png
+/android/app/src/main/res/mipmap-hdpi/ic_launcher_panah.png
+/android/app/src/main/res/mipmap-hdpi/ic_launcher_panah_round.png
+/android/app/src/main/res/drawable-mdpi/ic_launcher_foreground.png
+/android/app/src/main/res/mipmap-mdpi/ic_launcher_panah.png
+/android/app/src/main/res/mipmap-mdpi/ic_launcher_panah_round.png
+/android/app/src/main/res/drawable-xhdpi/ic_launcher_foreground.png
+/android/app/src/main/res/mipmap-xhdpi/ic_launcher_panah.png
+/android/app/src/main/res/mipmap-xhdpi/ic_launcher_panah_round.png
+/android/app/src/main/res/drawable-xxhdpi/ic_launcher_foreground.png
+/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_panah.png
+/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_panah_round.png
+/android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png
+/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_panah.png
+/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_panah_round.png
+/assets/fonts/Lalezar-Regular.ttf
+/assets/fonts/Vazirmatn-Bold.ttf
+/assets/fonts/Vazirmatn-ExtraBold.ttf
+/assets/fonts/Vazirmatn-Medium.ttf
+/assets/fonts/Vazirmatn-Regular.ttf
+/assets/fonts/Vazirmatn-SemiBold.ttf
+/assets/images/panahgozar_logo.png
+/assets/images/source/ic_launcher_foreground.png
+/assets/images/source/ic_launcher_splash.png
+/assets/images/source/panahgozar_icon_512.png
