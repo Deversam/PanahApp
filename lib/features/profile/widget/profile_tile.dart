@@ -733,10 +733,16 @@ class ProfileSubscriptionInfo extends HookConsumerWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Directionality(
-          textDirection: TextDirection.ltr,
-          child: Flexible(
-            child: Text(
+        Flexible(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.data_usage_rounded, size: 16, color: theme.colorScheme.primary),
+              const Gap(5),
+              Flexible(
+                child: Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(
               subInfo.total >
                       10 *
                           1099511627776 //10TB
@@ -746,16 +752,32 @@ class ProfileSubscriptionInfo extends HookConsumerWidget {
                 consumed: subInfo.consumption.sizeGB(),
                 total: subInfo.total.sizeGB(),
               ),
-              style: theme.textTheme.bodySmall,
-              overflow: TextOverflow.ellipsis,
-            ),
+                    style: theme.textTheme.bodySmall,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
         Flexible(
-          child: Text(
-            remaining.$1,
-            style: theme.textTheme.bodySmall?.copyWith(color: remaining.$2),
-            overflow: TextOverflow.ellipsis,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.event_rounded,
+                size: 16,
+                color: remaining.$2 ?? theme.colorScheme.primary,
+              ),
+              const Gap(5),
+              Flexible(
+                child: Text(
+                  remaining.$1,
+                  style: theme.textTheme.bodySmall?.copyWith(color: remaining.$2),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
           ),
         ),
       ],

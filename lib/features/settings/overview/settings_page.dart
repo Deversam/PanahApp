@@ -147,12 +147,8 @@ class SettingsPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      body: Stack(
-        children: [
-          // One shared blur behind the whole list: every translucent
-          // card above it is real glass, no per-row filter cost.
-          const Positioned.fill(child: PanahGlassBackdrop()),
-          ListView(
+      // Content layer: standard-material cards, no glass (Apple HIG).
+      body: ListView(
             padding: const EdgeInsets.only(bottom: 24),
         children: [
           Card(
@@ -262,8 +258,6 @@ class SettingsPage extends HookConsumerWidget {
             ),
           ],
             ],
-          ),
-        ],
       ),
     );
   }
@@ -317,19 +311,9 @@ class SettingsSection extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     return Card(
       child: ListTile(
-        leading: Container(
-          width: 44,
-          height: 44,
-          decoration: PanahGlassSurface.rowDecoration(
-            context,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(22), bottom: Radius.circular(14)),
-            selected: true,
-          ),
-          child: Icon(icon, color: theme.colorScheme.primary),
-        ),
+        leading: PanahIconBadge(icon, accent: true),
         title: Text(title),
         subtitle: subtitle,
         trailing: trailing ?? const Icon(Icons.chevron_right_rounded),

@@ -105,7 +105,7 @@ class HomePage extends HookConsumerWidget {
                             children: [
                               // const Gap(100),
                               switch (activeProfile) {
-                                AsyncData(value: final profile?) => PanahGlassSurface(
+                                AsyncData(value: final profile?) => PanahStandardSurface(
                                   margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                                   child: ProfileTile(profile: profile, isMain: true),
                                 ),
@@ -127,7 +127,7 @@ class HomePage extends HookConsumerWidget {
                                     ),
                                     _AutoBestServerChip(),
                                     Gap(10),
-                                    PanahGlassSurface(
+                                    PanahStandardSurface(
                                       margin: const EdgeInsets.symmetric(horizontal: 16),
                                       child: ActiveProxyFooter(),
                                     ),
@@ -179,6 +179,8 @@ class HomePage extends HookConsumerWidget {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
+                                  const Icon(Icons.tune_rounded, size: 16),
+                                  const Gap(6),
                                   Text(t.pages.home.quickSettings),
                                   const Gap(4),
                                   const Icon(Icons.arrow_drop_up_rounded, size: 16),
@@ -214,7 +216,7 @@ class HomeTitle extends ConsumerWidget {
         // given size. With the height alone that box had no width, so the title moved right when
         // the logo arrived (#2789).
         // In a text of its own: only a text has a baseline for the row to align.
-        PanahGlassSurface(
+        PanahStandardSurface(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(23), bottom: Radius.circular(14)),
           padding: const EdgeInsets.all(5),
           child: SizedBox(
@@ -282,7 +284,7 @@ class _AutoBestServerChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.route_rounded, size: 17, color: Color(0xFF4FB6C8)),
+          Icon(Icons.route_rounded, size: 17, color: theme.colorScheme.onSurface),
           const Gap(6),
           Text(
             isFa ? 'بهترین سرور خودکار انتخاب می‌شود' : 'Best server is picked automatically',

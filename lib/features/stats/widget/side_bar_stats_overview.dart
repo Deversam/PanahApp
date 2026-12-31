@@ -79,12 +79,12 @@ class SideBarStatsOverview extends HookConsumerWidget {
                   title: t.components.stats.trafficLive,
                   stats: [
                     (
-                      label: const Text("↑", style: TextStyle(color: Color(0xFF2F5FD0))),
+                      label: const Icon(Icons.arrow_upward_rounded, size: 17, color: Color(0xFF2F5FD0)),
                       data: Text(uplink.speed()),
                       semanticLabel: t.components.stats.uplink,
                     ),
                     (
-                      label: Text("↓", style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                      label: Icon(Icons.arrow_downward_rounded, size: 17, color: Theme.of(context).colorScheme.tertiary),
                       data: Text(downlink.speed()),
                       semanticLabel: t.components.stats.downlink,
                     ),
@@ -95,12 +95,12 @@ class SideBarStatsOverview extends HookConsumerWidget {
                   title: t.components.stats.trafficTotal,
                   stats: [
                     (
-                      label: const Text("↑", style: TextStyle(color: Color(0xFF2F5FD0))),
+                      label: const Icon(Icons.arrow_upward_rounded, size: 17, color: Color(0xFF2F5FD0)),
                       data: Text(uplinkTotal.size()),
                       semanticLabel: t.components.stats.uplink,
                     ),
                     (
-                      label: Text("↓", style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                      label: Icon(Icons.arrow_downward_rounded, size: 17, color: Theme.of(context).colorScheme.tertiary),
                       data: Text(downlinkTotal.size()),
                       semanticLabel: t.components.stats.downlink,
                     ),

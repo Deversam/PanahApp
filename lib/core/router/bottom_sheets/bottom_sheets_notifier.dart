@@ -32,12 +32,13 @@ class BottomSheetsNotifier extends _$BottomSheetsNotifier {
       useRootNavigator: true,
       constraints: BottomSheetConst.boxConstraints,
       isScrollControlled: isScrollControlled,
-      // Liquid Glass sheet: transparent host, real backdrop blur in the
-      // glass surface (one static surface, cheap on weak phones).
+      // Large Liquid Glass sheet (functional layer): transparent host,
+      // real backdrop blur, frostier than small glass per Apple HIG.
       backgroundColor: Colors.transparent,
       barrierColor: Colors.black.withValues(alpha: .35),
       builder: (context) => PanahGlassSurface(
         blur: true,
+        large: true,
         borderRadius: BottomSheetConst.borderRadius,
         child: Material(
           type: MaterialType.transparency,

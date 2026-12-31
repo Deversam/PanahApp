@@ -11,6 +11,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
+import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:hiddify/core/widget/panah_background.dart';
 import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/features/panahgozar_login/subscription_mirrors.dart';
@@ -212,9 +213,9 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                 padding: const EdgeInsets.all(24),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 420),
-                  child: PanahGlassSurface(
-                    // Static surface: real backdrop blur over the night road.
-                    blur: true,
+                  child: PanahStandardSurface(
+                    // Content layer: standard material card (Apple HIG).
+                    // Only the primary ورود button below is glass.
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(120),
                       bottom: Radius.circular(32),
@@ -267,24 +268,48 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                           ),
                           if (error.value != null) ...[
                             const SizedBox(height: 12),
-                            Text(error.value!, style: TextStyle(color: theme.colorScheme.error)),
+                            Row(
+                              children: [
+                                Icon(Icons.error_rounded, size: 19, color: theme.colorScheme.error),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(error.value!, style: TextStyle(color: theme.colorScheme.error)),
+                                ),
+                              ],
+                            ),
                           ],
                           const SizedBox(height: 16),
-                          FilledButton(
-                            onPressed: busy.value ? null : login,
-                            style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 17)),
-                            child: busy.value
-                                ? const SizedBox(
-                                    width: 22,
-                                    height: 22,
-                                    child: CircularProgressIndicator(strokeWidth: 2),
-                                  )
-                                : const Text('ورود'),
+                          // The one primary action: blue-tinted Liquid
+                          // Glass (HIG tint sparingly, on the background;
+                          // glyph/text monochromatic white).
+                          PanahInteractiveGlass(
+                            borderRadius: BorderRadius.circular(999),
+                            child: PanahGlassSurface(
+                              tint: PanahTokens.blue,
+                              borderRadius: BorderRadius.circular(999),
+                              child: TextButton.icon(
+                                onPressed: busy.value ? null : login,
+                                style: TextButton.styleFrom(
+                                  foregroundColor: Colors.white,
+                                  minimumSize: const Size.fromHeight(56),
+                                  textStyle: theme.textTheme.titleMedium?.copyWith(color: Colors.white),
+                                ),
+                                icon: busy.value
+                                    ? const SizedBox(
+                                        width: 22,
+                                        height: 22,
+                                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                      )
+                                    : const Icon(Icons.login_rounded),
+                                label: const Text('ورود'),
+                              ),
+                            ),
                           ),
                           const SizedBox(height: 8),
-                          TextButton(
+                          TextButton.icon(
                             onPressed: () => showFallback.value = !showFallback.value,
-                            child: const Text('ورود با لینک اشتراک یا QR'),
+                            icon: const Icon(Icons.link_rounded),
+                            label: const Text('ورود با لینک اشتراک یا QR'),
                           ),
                           if (showFallback.value) ...[
                             TextField(

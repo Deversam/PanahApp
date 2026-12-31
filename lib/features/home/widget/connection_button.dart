@@ -519,10 +519,10 @@ class _ConnectionButton extends HookWidget {
                                     colors: [
                                       Colors.white.withValues(alpha: .20),
                                       Colors.white.withValues(alpha: .04),
-                                      (theme.brightness == Brightness.dark
-                                              ? PanahTokens.cyan
-                                              : PanahTokens.blue)
-                                          .withValues(alpha: .10),
+                                      // Neutral glass: no brand tint in the
+                                      // rim (HIG tint sparingly); the state
+                                      // colour lives in the arcs/logo.
+                                      Colors.white.withValues(alpha: .08),
                                     ],
                                     stops: const [0, .5, 1],
                                   ),
@@ -639,6 +639,17 @@ class _ConnectionButton extends HookWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  Icon(
+                    switch (look) {
+                      _Look.connected => Icons.check_circle_rounded,
+                      _Look.loading => Icons.sync_rounded,
+                      _Look.failed => Icons.error_rounded,
+                      _ => Icons.power_settings_new_rounded,
+                    },
+                    size: 19,
+                    color: theme.colorScheme.onSurface,
+                  ),
+                  const Gap(8),
                   Container(
                     width: 9,
                     height: 9,

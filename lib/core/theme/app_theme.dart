@@ -55,11 +55,12 @@ class AppTheme {
       labelLarge: base.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
     );
     const pill = StadiumBorder();
-    // Liquid Glass: cards are translucent with a bright rim; the gradient
-    // highlight lives in PanahGlassSurface where a surface needs it most.
+    // Content layer = standard materials (Apple HIG): solid navy cards
+    // with a hairline separator. Liquid Glass is only for the floating
+    // functional layer (nav, sheets, dialogs, connect button).
     final cardShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(PanahTokens.radiusCard),
-      side: BorderSide(color: dark ? PanahTokens.glassRimDark : PanahTokens.glassRimLight),
+      side: BorderSide(color: scheme.outlineVariant),
     );
     return base.copyWith(
       // Transparent: the shell paints the night-road backdrop behind every
@@ -77,7 +78,7 @@ class AppTheme {
         iconTheme: IconThemeData(color: scheme.primary),
       ),
       cardTheme: CardThemeData(
-        color: scheme.surfaceContainer.withValues(alpha: dark ? .52 : .60),
+        color: dark ? PanahTokens.nightCard : PanahTokens.paperCard,
         elevation: 0,
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         shape: cardShape,
@@ -126,7 +127,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: scheme.surfaceContainerHigh.withValues(alpha: dark ? .66 : .72),
+        fillColor: scheme.surfaceContainerHigh,
         contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(PanahTokens.radiusInput),
@@ -149,7 +150,7 @@ class AppTheme {
         suffixIconColor: scheme.onSurfaceVariant,
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: scheme.surfaceContainerHigh.withValues(alpha: dark ? .50 : .58),
+        backgroundColor: scheme.surfaceContainerHigh,
         selectedColor: scheme.primaryContainer.withValues(alpha: .88),
         checkmarkColor: scheme.onPrimaryContainer,
         labelStyle: text.labelLarge?.copyWith(color: scheme.onSurface),
@@ -168,12 +169,12 @@ class AppTheme {
         contentTextStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        // Transparent: the sheet host wraps content in PanahGlassSurface
-        // with real backdrop blur.
+        // Transparent: the sheet host wraps content in large Liquid
+        // Glass (PanahGlassSurface) with real backdrop blur.
         backgroundColor: Colors.transparent,
         elevation: 0,
         showDragHandle: true,
-        dragHandleColor: scheme.primary.withValues(alpha: .55),
+        dragHandleColor: scheme.onSurfaceVariant.withValues(alpha: .6),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(PanahTokens.radiusSheet)),
         ),

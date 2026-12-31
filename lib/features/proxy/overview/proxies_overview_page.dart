@@ -7,7 +7,6 @@ import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/widget/adaptive_icon.dart';
-import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/proxy/keep_top/keep_top_dialog.dart';
 import 'package:hiddify/features/proxy/keep_top/keep_top_widgets.dart';
@@ -126,12 +125,9 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                   final keepTop = SliverToBoxAdapter(
                     child: KeepTopFooter(listed: listed, picking: group.keepTopPicking, proxies: group.items),
                   );
-                  return Stack(
-                    children: [
-                      // One shared blur behind the whole server list:
-                      // translucent rows above it are real glass.
-                      const Positioned.fill(child: PanahGlassBackdrop()),
-                      CustomScrollView(
+                  // Content layer: standard-material rows over the road,
+                  // no glass, no shared blur (Apple HIG).
+                  return CustomScrollView(
                         slivers: [
                       // the main group and, beside it, the group of each routing rule's proxy filter
                       if (groups.length > 1)
@@ -172,9 +168,7 @@ class ProxiesOverviewPage extends HookConsumerWidget with PresLogger {
                           // room for the buttons over the list's end
                           const SliverPadding(padding: EdgeInsets.only(bottom: 140)),
                         ],
-                      ),
-                    ],
-                  );
+                      );
                 },
               )
             : Center(

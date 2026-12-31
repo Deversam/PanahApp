@@ -75,8 +75,9 @@ class DialogNotifier extends _$DialogNotifier {
           DialogRoute(
             context: context,
             barrierDismissible: barrierDismissible,
-            // Real liquid glass: the page behind the dialog is blurred
-            // and saturated; the dialog surface itself is translucent.
+            // Large Liquid Glass dialog (functional layer): the page
+            // behind is frosted; content inside uses standard fills,
+            // never a second glass layer.
             builder: (context) => Stack(
               fit: StackFit.expand,
               children: [const PanahGlassBackdrop(sigma: 12), child],

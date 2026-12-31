@@ -41,10 +41,9 @@ abstract final class PanahTokens {
   static const radiusInput = 18.0;
   static const radiusChip = 999.0;
 
-  // Liquid Glass layer (light, tasteful): translucent fills over the night
-  // road, a specular top highlight and a bright rim. Real backdrop blur is
-  // reserved for a few static surfaces (nav, sheets, login card); scrolling
-  // lists use the same gradient without blur so weak phones stay smooth.
+  // Liquid Glass (Apple HIG): the functional layer only — navigation,
+  // sheets, dialogs, the connect button. Content (rows, cards) uses
+  // standard navy materials. Regular variant only, tint sparingly.
   static const glassBlurSigma = 18.0;
   static const glassRimDark = Color(0x73FFFFFF); // white 45%
   static const glassRimLight = Color(0xB3FFFFFF); // white 70%
