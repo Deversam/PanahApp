@@ -15,10 +15,68 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Configurable at build time: --dart-define=PANAHGOZAR_API_BASE=https://...
-const panahgozarApiBase = String.fromEnvironment(
-  'PANAHGOZAR_API_BASE',
-  defaultValue: 'https://panahgozar.cc.cd/app-api',
-);
+/// An override replaces the ordered fallback list with that single base.
+const _panahgozarApiBaseOverride = String.fromEnvironment('PANAHGOZAR_API_BASE');
+
+/// Ordered login API bases: ParsPack CDN first, direct Netherlands HTTPS
+/// second. The CDN can answer with an HTML upstream-error page (even with a
+/// 401 status), so a base is only trusted when it returns real JSON.
+const panahgozarApiBases = _panahgozarApiBaseOverride != ''
+    ? <String>[_panahgozarApiBaseOverride]
+    : <String>['https://panahgozar.cc.cd/app-api', 'https://77-90-61-18.sslip.io/app-api'];
+
+/// First (preferred) API base, kept for any external reference.
+const panahgozarApiBase = 'https://panahgozar.cc.cd/app-api';
+
+/// POSTs credentials to each API base in order until one answers with real
+/// JSON. Network errors, timeouts, 5xx and non-JSON responses (e.g. a CDN
+/// HTML error page) fall through to the next base. Only a real JSON
+/// 401/403 means the credentials are wrong.
+Future<Map<dynamic, dynamic>> _panahgozarLogin(String username, String password) async {
+  final dio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 12),
+      receiveTimeout: const Duration(seconds: 15),
+      headers: {'Content-Type': 'application/json'},
+      responseType: ResponseType.plain,
+      validateStatus: (_) => true,
+    ),
+  );
+  for (final base in panahgozarApiBases) {
+    Response<dynamic> res;
+    try {
+      res = await dio.post<dynamic>('$base/login', data: jsonEncode({'username': username, 'password': password}));
+    } on DioException {
+      continue; // network error / timeout: try the next base
+    }
+    Map<dynamic, dynamic>? data;
+    final raw = res.data;
+    if (raw is Map) {
+      data = raw;
+    } else if (raw is String && raw.trim().isNotEmpty) {
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map) data = decoded;
+      } on FormatException {
+        data = null; // HTML / non-JSON body: not the real API, fall through
+      }
+    }
+    if (data == null) continue;
+    final status = res.statusCode ?? 0;
+    if (status == 401 || status == 403) {
+      throw Exception('نام کاربری یا رمز عبور اشتباه است.');
+    }
+    if (status == 429) {
+      throw Exception('تلاش‌های ورود زیاد شده است؛ کمی بعد دوباره امتحان کنید.');
+    }
+    if (status >= 200 && status < 300) return data;
+    // 5xx or any other JSON error: try the next base.
+  }
+  throw Exception(
+    'سرویس ورود در دسترس نیست. اتصال اینترنت را بررسی کنید، '
+    'یا با لینک اشتراک / QR وارد شوید.',
+  );
+}
 
 class PanahgozarLoginPage extends HookConsumerWidget {
   const PanahgozarLoginPage({super.key});
@@ -71,27 +129,7 @@ class PanahgozarLoginPage extends HookConsumerWidget {
       final u = username.text.trim();
       final p = password.text;
       if (u.isEmpty || p.isEmpty) throw Exception('نام کاربری و رمز عبور را وارد کنید.');
-      final dio = Dio(
-        BaseOptions(
-          connectTimeout: const Duration(seconds: 15),
-          receiveTimeout: const Duration(seconds: 20),
-          headers: {'Content-Type': 'application/json'},
-        ),
-      );
-      Response<dynamic> res;
-      try {
-        res = await dio.post<dynamic>('$panahgozarApiBase/login', data: jsonEncode({'username': u, 'password': p}));
-      } on DioException catch (e) {
-        if (e.response?.statusCode == 401 || e.response?.statusCode == 403) {
-          throw Exception('نام کاربری یا رمز عبور اشتباه است.');
-        }
-        throw Exception(
-          'سرویس ورود در دسترس نیست. اتصال اینترنت را بررسی کنید، '
-          'یا با لینک اشتراک / QR وارد شوید.',
-        );
-      }
-      final data = res.data;
-      if (data is! Map) throw Exception('پاسخ سرویس ورود معتبر نیست.');
+      final data = await _panahgozarLogin(u, p);
       final token = data['token']?.toString();
       final sub = (data['subscription_url'] ?? data['subscriptionUrl'])?.toString();
       // Ordered mirrors (Iran -> ParsPack -> Netherlands -> GitHub); the
