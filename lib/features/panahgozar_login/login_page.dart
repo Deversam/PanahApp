@@ -3,7 +3,9 @@
 // panahgozar-app folder). The backend does not exist yet: on any failure the
 // user gets a clear Persian error and can fall back to paste-link / QR import.
 import 'dart:convert';
+import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart' as crypto;
 import 'package:dio/dio.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -13,17 +15,24 @@ import 'package:hiddify/features/panahgozar_login/subscription_mirrors.dart';
 import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pointycastle/export.dart' as pc;
 
 /// Configurable at build time: --dart-define=PANAHGOZAR_API_BASE=https://...
 /// An override replaces the ordered fallback list with that single base.
 const _panahgozarApiBaseOverride = String.fromEnvironment('PANAHGOZAR_API_BASE');
 
-/// Ordered login API bases: ParsPack CDN first, direct Netherlands HTTPS
-/// second. The CDN can answer with an HTML upstream-error page (even with a
-/// 401 status), so a base is only trusted when it returns real JSON.
+/// Ordered login chain (امیر, 2026-12-31): 1) ParsPack CDN, 2) Iran server
+/// (EzHost, HTTPS on 9444 with its Let's Encrypt cert), 3) Netherlands
+/// direct HTTPS, 4) encrypted per-user blob on GitHub (see
+/// _panahgozarGithubLogin). A base is only trusted when it returns real
+/// JSON (the CDN can answer with an HTML upstream-error page).
 const panahgozarApiBases = _panahgozarApiBaseOverride != ''
     ? <String>[_panahgozarApiBaseOverride]
-    : <String>['https://panahgozar.cc.cd/app-api', 'https://77-90-61-18.sslip.io/app-api'];
+    : <String>[
+        'https://panahgozar.cc.cd/app-api',
+        'https://185-141-133-29.sslip.io:9444/app-api',
+        'https://77-90-61-18.sslip.io/app-api',
+      ];
 
 /// First (preferred) API base, kept for any external reference.
 const panahgozarApiBase = 'https://panahgozar.cc.cd/app-api';
@@ -72,10 +81,53 @@ Future<Map<dynamic, dynamic>> _panahgozarLogin(String username, String password)
     if (status >= 200 && status < 300) return data;
     // 5xx or any other JSON error: try the next base.
   }
+  // Last leg: encrypted per-user blob on GitHub.
+  final fromGithub = await _panahgozarGithubLogin(username, password);
+  if (fromGithub != null) return fromGithub;
   throw Exception(
     'سرویس ورود در دسترس نیست. اتصال اینترنت را بررسی کنید، '
     'یا با لینک اشتراک / QR وارد شوید.',
   );
+}
+
+/// GitHub fallback: fetches docs/login/SHA256.json from the public repo
+/// and decrypts it locally (AES-256-GCM, PBKDF2-HMAC-SHA256 600k, key from
+/// the password). The blob holds only subscription URLs — no token, no
+/// plaintext configs. Returns null when the blob is missing/unreachable
+/// or the password does not decrypt it.
+Future<Map<dynamic, dynamic>?> _panahgozarGithubLogin(String username, String password) async {
+  final name = crypto.sha256.convert(utf8.encode('panahgozar-login-v1:${username.trim().toLowerCase()}'));
+  try {
+    final res = await Dio(
+      BaseOptions(
+        connectTimeout: const Duration(seconds: 12),
+        receiveTimeout: const Duration(seconds: 15),
+        responseType: ResponseType.plain,
+        validateStatus: (_) => true,
+      ),
+    ).get<dynamic>('https://raw.githubusercontent.com/Deversam/PanahApp/main/docs/login/$name.json');
+    if (res.statusCode != 200 || res.data is! String) return null;
+    final blob = jsonDecode(res.data as String) as Map<dynamic, dynamic>;
+    final salt = base64Decode(blob['salt'] as String);
+    final nonce = base64Decode(blob['nonce'] as String);
+    final ct = base64Decode(blob['ct'] as String);
+    final iter = (blob['iter'] as num?)?.toInt() ?? 600000;
+    final derivator = pc.PBKDF2KeyDerivator(pc.HMac(pc.SHA256Digest(), 64))
+      ..init(pc.Pbkdf2Parameters(Uint8List.fromList(salt), iter, 32));
+    final key = derivator.process(Uint8List.fromList(utf8.encode(password)));
+    final cipher = pc.GCMBlockCipher(pc.AESEngine())
+      ..init(
+        false,
+        pc.AEADParameters(pc.KeyParameter(key), 128, Uint8List.fromList(nonce), utf8.encode('panahgozar-login-v1')),
+      );
+    final plain = Uint8List(ct.length);
+    var len = cipher.processBytes(Uint8List.fromList(ct), 0, ct.length, plain, 0);
+    len += cipher.doFinal(plain, len);
+    final data = jsonDecode(utf8.decode(plain.sublist(0, len)));
+    return data is Map ? data : null;
+  } catch (_) {
+    return null; // missing blob, offline, or wrong password
+  }
 }
 
 class PanahgozarLoginPage extends HookConsumerWidget {
