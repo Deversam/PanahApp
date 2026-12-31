@@ -302,10 +302,11 @@ android-apk-release:
 	# app-release.apk (universal, all ABIs). Copy them where CI
 	# collects dist/*/*.apk so each ABI ships separately.
 	mkdir -p dist/panahgozar-abi
-	cp build/app/outputs/apk/release/app-arm64-v8a-release.apk dist/panahgozar-abi/PanahGozar-Android-arm64-v8a.apk
-	cp build/app/outputs/apk/release/app-armeabi-v7a-release.apk dist/panahgozar-abi/PanahGozar-Android-armeabi-v7a.apk
-	cp build/app/outputs/apk/release/app-x86_64-release.apk dist/panahgozar-abi/PanahGozar-Android-x86_64.apk
-	cp build/app/outputs/apk/release/app-release.apk dist/panahgozar-abi/PanahGozar-Android-universal.apk
+	find build/app/outputs -name '*.apk' -print
+	for f in $$(find build/app/outputs -name '*arm64-v8a*.apk' | head -n 1); do cp "$$f" dist/panahgozar-abi/PanahGozar-Android-arm64-v8a.apk; done
+	for f in $$(find build/app/outputs -name '*armeabi-v7a*.apk' | head -n 1); do cp "$$f" dist/panahgozar-abi/PanahGozar-Android-armeabi-v7a.apk; done
+	for f in $$(find build/app/outputs -name '*x86_64*.apk' | head -n 1); do cp "$$f" dist/panahgozar-abi/PanahGozar-Android-x86_64.apk; done
+	for f in $$(find build/app/outputs -name 'app-release.apk' | head -n 1); do cp "$$f" dist/panahgozar-abi/PanahGozar-Android-universal.apk; done
 	ls -lh dist/panahgozar-abi
 
 android-aab-release:
