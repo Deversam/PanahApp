@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/images/logo.svg" width="128" alt="پناه‌گذر" />
+<img src="docs/icon.svg" width="128" alt="پناه‌گذر" />
 
 # پناه‌گذر
 
