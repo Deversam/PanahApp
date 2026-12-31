@@ -1,5 +1,5 @@
 name: hiddify
-description: Cross Platform Multi Protocol Proxy Frontend.
+description: PanahGozar VPN client (modified from Hiddify, GPL-3.0).
 publish_to: "none"
 version: 6.2.2+60202
 environment:
@@ -40,6 +40,7 @@ dependencies:
   shared_preferences_platform_interface: ^2.4.1
   # shared_preferences_android: ^2.4.8
   dio: ^5.4.1
+  flutter_secure_storage: ^11.2.0
   crypto: ^3.0.6
   ffi: ^2.1.2
   path_provider: ^2.1.1
@@ -180,6 +181,7 @@ flutter:
     - assets/images/orgs/
     - assets/images/tray_icon.ico
     - assets/images/tray_icon.png
+    - assets/images/panahgozar_logo.png
     - assets/images/tray_icon_dark.ico
     - assets/images/tray_icon_dark.png
     - assets/images/tray_icon_connected.ico
@@ -219,6 +221,20 @@ flutter:
           weight: 700
     # the flags (Iran's as the lion and sun), the theme's fallback font (assets/fonts/emoji_source.txt):
     # EmojiApple on iOS and macOS, Emoji everywhere else
+    - family: Vazirmatn
+      fonts:
+        - asset: assets/fonts/Vazirmatn-Regular.ttf
+        - asset: assets/fonts/Vazirmatn-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Vazirmatn-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Vazirmatn-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Vazirmatn-ExtraBold.ttf
+          weight: 800
+    - family: Lalezar
+      fonts:
+        - asset: assets/fonts/Lalezar-Regular.ttf
     - family: Emoji
       fonts:
         - asset: assets/fonts/Emoji.ttf
@@ -234,13 +250,13 @@ flutter_gen:
 # Android: LaunchTheme and NormalTheme show res/drawable/splash_window.xml (the logo on
 # @color/splash_background) until Flutter's first frame; keep it there when regenerating.
 flutter_native_splash:
-  color: "#FBF8FF"
-  color_dark: "#121318"
+  color: "#0A0E18"
+  color_dark: "#0A0E18"
   image: assets/images/source/ic_launcher_splash.png
   android_gravity: center
   android_12:
-    color: "#FBF8FF"
-    color_dark: "#121318"
+    color: "#0A0E18"
+    color_dark: "#0A0E18"
     image: assets/images/source/ic_launcher_foreground.png
 
 ffigen:

@@ -12,7 +12,6 @@ import 'package:hiddify/core/widget/adaptive_icon.dart';
 import 'package:hiddify/features/about/widget/build_versions.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_state.dart';
-import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hiddify/utils/utils.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -108,7 +107,7 @@ class AboutPage extends HookConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Assets.images.logo.svg(width: 64, height: 64),
+                  Image.asset('assets/images/panahgozar_logo.png', width: 88, height: 64),
                   const Gap(16),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,19 +160,12 @@ class AboutPage extends HookConsumerWidget {
                   );
                 },
               ),
-              ListTile(
-                title: Text(t.pages.about.termsAndConditions),
-                trailing: const Icon(Icons.open_in_new_rounded),
-                onTap: () async {
-                  await UriUtils.tryLaunch(Uri.parse(Constants.termsAndConditionsUrl));
-                },
-              ),
-              ListTile(
-                title: Text(t.pages.about.privacyPolicy),
-                trailing: const Icon(Icons.open_in_new_rounded),
-                onTap: () async {
-                  await UriUtils.tryLaunch(Uri.parse(Constants.privacyPolicyUrl));
-                },
+              const ListTile(
+                title: Text('مجوز و منبع'),
+                subtitle: Text(
+                  'پناه‌گذر نسخه تغییریافته هیدیفای است (تغییرات: ۲۰۲۶-۱۲-۳۱) و تحت مجوز GPL-3.0 منتشر می‌شود. '
+                  'کد منبع از لینک «کد منبع» در دسترس است. فونت‌های وزیرمتن و لاله‌زار تحت OFL 1.1 هستند.',
+                ),
               ),
             ]),
           ),

@@ -13,11 +13,11 @@ import 'package:hiddify/features/connections/widget/connections_page.dart';
 import 'package:hiddify/features/filternet/widget/filternet_report_page.dart';
 import 'package:hiddify/features/home/widget/home_page.dart';
 import 'package:hiddify/features/home_widget/home_widget_links.dart';
-import 'package:hiddify/features/intro/widget/intro_page.dart';
 import 'package:hiddify/features/kill_switch/widget/kill_switch_page.dart';
 import 'package:hiddify/features/leak_test/widget/leak_test_page.dart';
 import 'package:hiddify/features/log/overview/logs_page.dart';
 import 'package:hiddify/features/network_check/widget/network_check_page.dart';
+import 'package:hiddify/features/panahgozar_login/login_page.dart';
 import 'package:hiddify/features/profile/details/profile_details_page.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/overview/profiles_page.dart';
@@ -27,11 +27,11 @@ import 'package:hiddify/features/route_rules/overview/generic_list_page.dart';
 import 'package:hiddify/features/route_rules/overview/package_names_page.dart';
 import 'package:hiddify/features/route_rules/overview/rule_page.dart';
 import 'package:hiddify/features/settings/overview/sections/advanced_page.dart';
+import 'package:hiddify/features/settings/overview/sections/auto_select_page.dart';
 import 'package:hiddify/features/settings/overview/sections/chain_options_page.dart';
 import 'package:hiddify/features/settings/overview/sections/dns_options_page.dart';
 import 'package:hiddify/features/settings/overview/sections/general_page.dart';
 import 'package:hiddify/features/settings/overview/sections/inbound_options_page.dart';
-import 'package:hiddify/features/settings/overview/sections/auto_select_page.dart';
 import 'package:hiddify/features/settings/overview/sections/routing_options_page.dart';
 import 'package:hiddify/features/settings/overview/sections/subscription_page.dart';
 import 'package:hiddify/features/settings/overview/sections/tls_tricks_page.dart';
@@ -453,7 +453,7 @@ class RoutingConfigNotifier extends _$RoutingConfigNotifier {
             _movedTo(from: '/profiles/profile-details/:id', to: '/home'),
           ],
         ],
-        GoRoute(name: 'intro', path: '/intro', builder: (_, _) => const IntroPage()),
+        GoRoute(name: 'intro', path: '/intro', builder: (_, _) => const PanahgozarLoginPage()),
       ],
     );
   }

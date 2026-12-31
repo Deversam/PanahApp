@@ -123,8 +123,9 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
             );
       }
 
-      final updateCheck = Timer(const Duration(seconds: 20), offerUpdate);
-      final updateChecks = Timer.periodic(const Duration(hours: 1), (_) => offerUpdate());
+      // PanahGozar: upstream update check disabled
+      final updateCheck = Timer(const Duration(days: 3650), offerUpdate);
+      final updateChecks = Timer.periodic(const Duration(days: 3650), (_) => offerUpdate());
       // the Telegram channel is offered a few days after the first use, then once a month,
       // some minutes into a run so it does not meet the update or crash report dialogs
       final telegramOffer = Timer(_telegramOfferDelay, () async {

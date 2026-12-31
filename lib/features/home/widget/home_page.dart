@@ -3,8 +3,8 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
 import 'package:hiddify/core/localization/translations.dart';
-import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
+import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/home/widget/connection_button.dart';
 import 'package:hiddify/features/home/widget/forwarding_card.dart';
@@ -14,7 +14,6 @@ import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/profile/widget/profile_tile.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_card.dart';
 import 'package:hiddify/features/proxy/active/active_proxy_delay_indicator.dart';
-import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sliver_tools/sliver_tools.dart';
@@ -59,11 +58,6 @@ class HomePage extends HookConsumerWidget {
               icon: const Icon(Icons.swap_vert_rounded),
               onPressed: () => context.goNamed('connections'),
             ),
-          IconButton(
-            tooltip: t.pages.leakTest.title,
-            icon: const Icon(Icons.water_drop_outlined),
-            onPressed: () => context.goNamed('leakTest'),
-          ),
           Semantics(
             key: const ValueKey("profile_add_button"),
             label: t.pages.profiles.add,
@@ -262,11 +256,7 @@ class HomeTitle extends ConsumerWidget {
           WidgetSpan(
             alignment: PlaceholderAlignment.aboveBaseline,
             baseline: TextBaseline.alphabetic,
-            child: Transform.translate(
-              // the drawing ends 1.6 of its 64 units above the bottom of its box
-              offset: const Offset(0, 24 * 1.6 / 64),
-              child: Assets.images.logo.svg(width: 24, height: 24),
-            ),
+            child: Image.asset('assets/images/panahgozar_logo.png', width: 32, height: 24),
           ),
           textScaler: TextScaler.noScaling,
         ),
@@ -274,7 +264,7 @@ class HomeTitle extends ConsumerWidget {
         Text.rich(
           TextSpan(
             children: [
-              TextSpan(text: t.common.appTitle),
+              TextSpan(text: t.common.appTitle, style: const TextStyle(fontFamily: 'Lalezar', fontSize: 20)),
               const TextSpan(text: " "),
               const WidgetSpan(child: AppVersionLabel(), alignment: PlaceholderAlignment.middle),
             ],

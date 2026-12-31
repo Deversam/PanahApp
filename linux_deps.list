@@ -34,3 +34,5 @@ make sudo wget grep sed ca-certificates
 
 # Unknown Purpose
 libcurl4-openssl-dev libglib2.0-dev file appstream
+# flutter_secure_storage (PanahGozar login token)
+libsecret-1-dev libjsoncpp-dev

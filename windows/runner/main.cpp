@@ -54,7 +54,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // find a copy that another of those entries already started. Showing that copy's window, as a
   // second launch by hand does, would undo a silent start, so this one just leaves.
   const bool autostart = wcsstr(command_line, L"--autostart") != nullptr;
-  if (autostart && ::FindWindow(L"FLUTTER_RUNNER_WIN32_WINDOW", L"Hiddify") != nullptr)
+  if (autostart && ::FindWindow(L"FLUTTER_RUNNER_WIN32_WINDOW", L"PanahGozar") != nullptr)
   {
     return EXIT_SUCCESS;
   }
@@ -73,15 +73,15 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
 
   // Replace "example" with the generated title found as parameter of `window.Create` in this file.
   // You may ignore the result if you need to create another window.
-  if (SendAppLinkToInstance(L"Hiddify"))
+  if (SendAppLinkToInstance(L"PanahGozar"))
   {
     return EXIT_SUCCESS;
   }
 
-  HANDLE hMutexInstance = CreateMutex(NULL, TRUE, L"HiddifyMutex");
+  HANDLE hMutexInstance = CreateMutex(NULL, TRUE, L"PanahGozarMutex");
   // read at once: any call after it may set another one
   bool other_copy = GetLastError() == ERROR_ALREADY_EXISTS;
-  HWND handle = FindWindowA(NULL, "Hiddify");
+  HWND handle = FindWindowA(NULL, "PanahGozar");
 
   // Another copy without a window of that title starts, and will have one, or quits: its window is gone at
   // once, the process a few seconds later (WindowNotifier.exit). Once it has ended, this copy takes its place.
@@ -93,7 +93,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
       other_copy = false;
       break;
     }
-    handle = FindWindowA(NULL, "Hiddify");
+    handle = FindWindowA(NULL, "PanahGozar");
   }
 
   // as above, for two of those entries at once: the other copy had no window yet when it was looked for
@@ -118,7 +118,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
     std::vector<std::string> command_line_arguments = GetCommandLineArguments();
     project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
     FlutterWindow window(project);
-    if (window.SendAppLinkToInstance(L"Hiddify"))
+    if (window.SendAppLinkToInstance(L"PanahGozar"))
     {
       return false;
     }
@@ -154,7 +154,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
-  if (!window.Create(L"Hiddify", origin, size))
+  if (!window.Create(L"PanahGozar", origin, size))
   {
     return EXIT_FAILURE;
   }

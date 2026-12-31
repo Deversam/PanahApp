@@ -23,6 +23,7 @@ class AppTheme {
   /// device draws as the other platforms do.
   @visibleForTesting
   static List<String> fontFamilyFallbackFor({required bool apple}) => [
+    'Vazirmatn',
     FontFamily.hiddify,
     if (apple) FontFamily.emojiApple else FontFamily.emoji,
   ];

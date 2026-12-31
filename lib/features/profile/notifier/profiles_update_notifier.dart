@@ -60,6 +60,17 @@ class ForegroundProfilesUpdateNotifier extends _$ForegroundProfilesUpdateNotifie
     if (ref.watch(Preferences.introCompleted)) {
       loggy.debug("intro done, starting");
       _scheduler?.start();
+      // PanahGozar: refresh every subscription on each app open, no user action.
+      if (!_refreshedOnOpen) {
+        _refreshedOnOpen = true;
+        Future<void>.delayed(const Duration(seconds: 2), () async {
+          try {
+            await _exclusive(() => updateProfiles(force: true));
+          } catch (e, st) {
+            loggy.error("refresh on open failed", e, st);
+          }
+        });
+      }
     } else {
       loggy.debug("intro in process, skipping");
     }
@@ -67,6 +78,8 @@ class ForegroundProfilesUpdateNotifier extends _$ForegroundProfilesUpdateNotifie
   }
 
   NeatPeriodicTaskScheduler? _scheduler;
+
+  static bool _refreshedOnOpen = false;
 
   /// The end of the last run queued: one run at a time, as they share one native core.
   Future<void> _last = Future.value();

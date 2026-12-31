@@ -1,0 +1,224 @@
+// PanahGozar login (added 2026-12-31, modified from Hiddify GPL-3.0).
+// Username+password against the PanahGozar app API (see APP_API.md in the
+// panahgozar-app folder). The backend does not exist yet: on any failure the
+// user gets a clear Persian error and can fall back to paste-link / QR import.
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:hiddify/core/preferences/general_preferences.dart';
+import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
+import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Configurable at build time: --dart-define=PANAHGOZAR_API_BASE=https://...
+const panahgozarApiBase = String.fromEnvironment(
+  'PANAHGOZAR_API_BASE',
+  defaultValue: 'https://ir.panahgozar.cc.cd/app-api',
+);
+
+class PanahgozarLoginPage extends HookConsumerWidget {
+  const PanahgozarLoginPage({super.key});
+
+  Future<void> _importAndEnter(WidgetRef ref, String subscriptionUrl) async {
+    await ref.read(addProfileNotifierProvider.notifier).addClipboard(subscriptionUrl.trim());
+    final state = ref.read(addProfileNotifierProvider);
+    if (state.hasError) throw state.error!;
+    await ref.read(Preferences.introCompleted.notifier).update(true);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final username = useTextEditingController();
+    final password = useTextEditingController();
+    final link = useTextEditingController();
+    final busy = useState(false);
+    final error = useState<String?>(null);
+    final showFallback = useState(false);
+    final obscure = useState(true);
+
+    Future<void> run(Future<void> Function() action) async {
+      if (busy.value) return;
+      busy.value = true;
+      error.value = null;
+      try {
+        await action();
+      } catch (e) {
+        error.value = e.toString().replaceFirst('Exception: ', '');
+      } finally {
+        busy.value = false;
+      }
+    }
+
+    Future<void> login() => run(() async {
+          final u = username.text.trim();
+          final p = password.text;
+          if (u.isEmpty || p.isEmpty) throw Exception('نام کاربری و رمز عبور را وارد کنید.');
+          final dio = Dio(BaseOptions(
+            connectTimeout: const Duration(seconds: 15),
+            receiveTimeout: const Duration(seconds: 20),
+            headers: {'Content-Type': 'application/json'},
+          ));
+          Response<dynamic> res;
+          try {
+            res = await dio.post<dynamic>(
+              '$panahgozarApiBase/login',
+              data: jsonEncode({'username': u, 'password': p}),
+            );
+          } on DioException catch (e) {
+            if (e.response?.statusCode == 401 || e.response?.statusCode == 403) {
+              throw Exception('نام کاربری یا رمز عبور اشتباه است.');
+            }
+            throw Exception(
+              'سرویس ورود در دسترس نیست. اتصال اینترنت را بررسی کنید، '
+              'یا با لینک اشتراک / QR وارد شوید.',
+            );
+          }
+          final data = res.data;
+          if (data is! Map) throw Exception('پاسخ سرویس ورود معتبر نیست.');
+          final token = data['token']?.toString();
+          final sub = (data['subscription_url'] ?? data['subscriptionUrl'])?.toString();
+          if (sub == null || sub.isEmpty) {
+            throw Exception('اشتراکی برای این حساب پیدا نشد. با پشتیبانی در تماس باشید.');
+          }
+          if (token != null && token.isNotEmpty) {
+            await const FlutterSecureStorage().write(key: 'panahgozar_token', value: token);
+          }
+          await _importAndEnter(ref, sub);
+        });
+
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Image.asset('assets/images/panahgozar_logo.png', height: 96),
+                    const SizedBox(height: 8),
+                    Text(
+                      'پناه‌گذر',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.displaySmall?.copyWith(fontFamily: 'Lalezar'),
+                    ),
+                    Text(
+                      'با نام کاربری و رمز عبور وارد شوید؛ سرویس‌ها خودکار به‌روز می‌شوند.',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 24),
+                    TextField(
+                      controller: username,
+                      textDirection: TextDirection.ltr,
+                      autofillHints: const [AutofillHints.username],
+                      decoration: const InputDecoration(
+                        labelText: 'نام کاربری',
+                        prefixIcon: Icon(Icons.person_outline),
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: password,
+                      obscureText: obscure.value,
+                      textDirection: TextDirection.ltr,
+                      autofillHints: const [AutofillHints.password],
+                      onSubmitted: (_) => login(),
+                      decoration: InputDecoration(
+                        labelText: 'رمز عبور',
+                        prefixIcon: const Icon(Icons.lock_outline),
+                        border: const OutlineInputBorder(),
+                        suffixIcon: IconButton(
+                          icon: Icon(obscure.value ? Icons.visibility_off : Icons.visibility),
+                          onPressed: () => obscure.value = !obscure.value,
+                        ),
+                      ),
+                    ),
+                    if (error.value != null) ...[
+                      const SizedBox(height: 12),
+                      Text(error.value!, style: TextStyle(color: theme.colorScheme.error)),
+                    ],
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: busy.value ? null : login,
+                      style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                      child: busy.value
+                          ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Text('ورود'),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => showFallback.value = !showFallback.value,
+                      child: const Text('ورود با لینک اشتراک یا QR'),
+                    ),
+                    if (showFallback.value) ...[
+                      TextField(
+                        controller: link,
+                        textDirection: TextDirection.ltr,
+                        minLines: 1,
+                        maxLines: 3,
+                        decoration: const InputDecoration(
+                          labelText: 'لینک اشتراک',
+                          border: OutlineInputBorder(),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              icon: const Icon(Icons.link),
+                              label: const Text('ثبت لینک'),
+                              onPressed: busy.value
+                                  ? null
+                                  : () => run(() async {
+                                        if (link.text.trim().isEmpty) {
+                                          throw Exception('لینک اشتراک را وارد کنید.');
+                                        }
+                                        await _importAndEnter(ref, link.text);
+                                      }),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              icon: const Icon(Icons.qr_code_scanner),
+                              label: const Text('اسکن QR'),
+                              onPressed: busy.value
+                                  ? null
+                                  : () => run(() async {
+                                        final code =
+                                            await ref.read(dialogNotifierProvider.notifier).showQrScanner();
+                                        if (code == null || code.isEmpty) return;
+                                        await _importAndEnter(ref, code);
+                                      }),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                    const SizedBox(height: 24),
+                    Text(
+                      'پناه‌گذر بر پایه هیدیفای (GPL-3.0) ساخته شده است.',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

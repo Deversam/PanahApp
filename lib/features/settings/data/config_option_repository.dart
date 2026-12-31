@@ -44,7 +44,7 @@ abstract class ConfigOptions {
 
   static final region = PreferencesNotifier.create<Region, String>(
     "region",
-    Region.other,
+    Region.ir, // PanahGozar default
     mapFrom: Region.values.byName,
     mapTo: (value) => value.name,
   );
