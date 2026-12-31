@@ -75,9 +75,7 @@ class DialogNotifier extends _$DialogNotifier {
           DialogRoute(
             context: context,
             barrierDismissible: barrierDismissible,
-            // Large Liquid Glass dialog (functional layer): the page
-            // behind is frosted; content inside uses standard fills,
-            // never a second glass layer.
+            // Chic glass dialog: the page behind is frosted.
             builder: (context) => Stack(
               fit: StackFit.expand,
               children: [const PanahGlassBackdrop(sigma: 12), child],

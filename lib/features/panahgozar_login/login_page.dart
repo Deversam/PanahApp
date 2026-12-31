@@ -213,9 +213,8 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                 padding: const EdgeInsets.all(24),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 420),
-                  child: PanahStandardSurface(
-                    // Content layer: standard material card (Apple HIG).
-                    // Only the primary ورود button below is glass.
+                  child: PanahGlassSurface(
+                    blur: true,
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(120),
                       bottom: Radius.circular(32),
@@ -279,31 +278,17 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                             ),
                           ],
                           const SizedBox(height: 16),
-                          // The one primary action: blue-tinted Liquid
-                          // Glass (HIG tint sparingly, on the background;
-                          // glyph/text monochromatic white).
-                          PanahInteractiveGlass(
-                            borderRadius: BorderRadius.circular(999),
-                            child: PanahGlassSurface(
-                              tint: PanahTokens.blue,
-                              borderRadius: BorderRadius.circular(999),
-                              child: TextButton.icon(
-                                onPressed: busy.value ? null : login,
-                                style: TextButton.styleFrom(
-                                  foregroundColor: Colors.white,
-                                  minimumSize: const Size.fromHeight(56),
-                                  textStyle: theme.textTheme.titleMedium?.copyWith(color: Colors.white),
-                                ),
-                                icon: busy.value
-                                    ? const SizedBox(
-                                        width: 22,
-                                        height: 22,
-                                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                                      )
-                                    : const Icon(Icons.login_rounded),
-                                label: const Text('ورود'),
-                              ),
-                            ),
+                          FilledButton.icon(
+                            onPressed: busy.value ? null : login,
+                            style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 17)),
+                            icon: busy.value
+                                ? const SizedBox(
+                                    width: 22,
+                                    height: 22,
+                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                  )
+                                : const Icon(Icons.login_rounded),
+                            label: const Text('ورود'),
                           ),
                           const SizedBox(height: 8),
                           TextButton.icon(

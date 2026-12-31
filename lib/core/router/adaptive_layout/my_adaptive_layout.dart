@@ -108,7 +108,6 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                       FocusScope(
                         node: navScopeNode,
                         child: PanahGlassSurface(
-                          large: true,
                           margin: const EdgeInsets.all(10),
                           borderRadius: BorderRadius.circular(28),
                           child: NavigationRail(
@@ -137,10 +136,6 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                       Expanded(child: Semantics(container: true, child: navigationShell)),
                         ],
                       ),
-                // Scroll edge effect: content dissolves under the
-                // floating navigation bar (Apple HIG).
-                if (isMobileBreakpoint)
-                  const Positioned(left: 0, right: 0, bottom: 0, child: PanahScrollEdge()),
               ],
             ),
             // Floating Liquid Glass bar: one static backdrop blur, the
@@ -150,9 +145,7 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                     node: navScopeNode,
                     child: SafeArea(
                       top: false,
-                      child: PanahInteractiveGlass(
-                        borderRadius: BorderRadius.circular(30),
-                        child: PanahGlassSurface(
+                      child: PanahGlassSurface(
                         blur: true,
                         margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
                         borderRadius: BorderRadius.circular(30),
@@ -162,7 +155,6 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                           selectedIndex: navigationShell.currentIndex <= 1 ? navigationShell.currentIndex : 0,
                           destinations: _navDests(_actions(t, showProfilesAction, isMobileBreakpoint)),
                           onDestinationSelected: (index) => _onTap(context, index),
-                        ),
                         ),
                       ),
                     ),

@@ -81,7 +81,7 @@ class ActiveProxyFooter extends HookConsumerWidget with InfraLogger {
     if (card == null) {
       return const SizedBox.shrink();
     }
-    // Hosted in a standard-material surface on the home page (content layer).
+    // Hosted in a PanahGlassSurface on the home page: frosted glass.
     return Card(margin: EdgeInsets.zero, color: Colors.transparent, elevation: 0, clipBehavior: Clip.antiAlias, child: _Steps(card));
   }
 }

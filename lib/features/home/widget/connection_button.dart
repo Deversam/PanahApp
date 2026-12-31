@@ -519,10 +519,10 @@ class _ConnectionButton extends HookWidget {
                                     colors: [
                                       Colors.white.withValues(alpha: .20),
                                       Colors.white.withValues(alpha: .04),
-                                      // Neutral glass: no brand tint in the
-                                      // rim (HIG tint sparingly); the state
-                                      // colour lives in the arcs/logo.
-                                      Colors.white.withValues(alpha: .08),
+                                      (theme.brightness == Brightness.dark
+                                              ? PanahTokens.cyan
+                                              : PanahTokens.blue)
+                                          .withValues(alpha: .10),
                                     ],
                                     stops: const [0, .5, 1],
                                   ),

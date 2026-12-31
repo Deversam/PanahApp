@@ -147,8 +147,10 @@ class SettingsPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      // Content layer: standard-material cards, no glass (Apple HIG).
-      body: ListView(
+      body: Stack(
+        children: [
+          const Positioned.fill(child: PanahGlassBackdrop()),
+          ListView(
             padding: const EdgeInsets.only(bottom: 24),
         children: [
           Card(
@@ -258,6 +260,8 @@ class SettingsPage extends HookConsumerWidget {
             ),
           ],
             ],
+          ),
+        ],
       ),
     );
   }

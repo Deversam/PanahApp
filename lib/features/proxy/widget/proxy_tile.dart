@@ -23,6 +23,7 @@ import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hiddify/core/theme/theme_extensions.dart';
 
 class ProxyTile extends HookConsumerWidget with PresLogger {
   const ProxyTile(
@@ -237,11 +238,17 @@ class ProxyTile extends HookConsumerWidget with PresLogger {
         ),
       ),
       selected: selected,
-      // Content layer: standard material row (Apple HIG — no glass in
-      // content). Selected takes the blue standard fill.
+      // Chic glass row: translucent over the list's shared backdrop.
       tileColor: Colors.transparent,
-      selectedTileColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      selectedTileColor: theme.colorScheme.primaryContainer.withValues(alpha: .82),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(
+          color: theme.brightness == Brightness.dark
+              ? PanahTokens.glassRimDark
+              : PanahTokens.glassRimLight,
+        ),
+      ),
       onTap: onTap,
       onLongPress: () async => await ref.read(dialogNotifierProvider.notifier).showProxyInfo(outboundInfo: proxy),
       horizontalTitleGap: 4,

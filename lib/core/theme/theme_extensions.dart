@@ -41,9 +41,8 @@ abstract final class PanahTokens {
   static const radiusInput = 18.0;
   static const radiusChip = 999.0;
 
-  // Liquid Glass (Apple HIG): the functional layer only — navigation,
-  // sheets, dialogs, the connect button. Content (rows, cards) uses
-  // standard navy materials. Regular variant only, tint sparingly.
+  // Classic chic glass: frosted translucent panels, bright rim, top
+  // sheen, real backdrop blur (shared per list for performance).
   static const glassBlurSigma = 18.0;
   static const glassRimDark = Color(0x73FFFFFF); // white 45%
   static const glassRimLight = Color(0xB3FFFFFF); // white 70%
