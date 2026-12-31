@@ -2011,7 +2011,7 @@ class _CopiedSwap extends ConsumerWidget {
     final t = ref.watch(translationsProvider).requireValue;
     final theme = Theme.of(context);
     // M3 has no success color role; these greens stay readable on light and dark surfaces.
-    final green = theme.brightness == Brightness.dark ? Colors.green.shade300 : Colors.green.shade800;
+    final green = theme.brightness == Brightness.dark ? const Color(0xFF8FD3DE) : const Color(0xFF2450B4);
     const duration = Duration(milliseconds: 200);
 
     // The hidden text is still laid out to hold the size, so keep it out of hit tests and semantics.

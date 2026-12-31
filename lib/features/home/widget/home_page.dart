@@ -105,10 +105,9 @@ class HomePage extends HookConsumerWidget {
                             children: [
                               // const Gap(100),
                               switch (activeProfile) {
-                                AsyncData(value: final profile?) => ProfileTile(
-                                  profile: profile,
-                                  isMain: true,
+                                AsyncData(value: final profile?) => PanahGlassSurface(
                                   margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                  child: ProfileTile(profile: profile, isMain: true),
                                 ),
                                 _ => const Text(""),
                               },
@@ -128,7 +127,10 @@ class HomePage extends HookConsumerWidget {
                                     ),
                                     _AutoBestServerChip(),
                                     Gap(10),
-                                    ActiveProxyFooter(),
+                                    PanahGlassSurface(
+                                      margin: const EdgeInsets.symmetric(horizontal: 16),
+                                      child: ActiveProxyFooter(),
+                                    ),
                                     Gap(32),
                                   ],
                                 ),
@@ -280,7 +282,7 @@ class _AutoBestServerChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.route_rounded, size: 17, color: Color(0xFFA3E635)),
+          const Icon(Icons.route_rounded, size: 17, color: Color(0xFF4FB6C8)),
           const Gap(6),
           Text(
             isFa ? 'بهترین سرور خودکار انتخاب می‌شود' : 'Best server is picked automatically',

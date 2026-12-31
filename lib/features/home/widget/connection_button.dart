@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -146,12 +147,12 @@ class ConnectionButton extends HookConsumerWidget {
       buttonColor: switch (look) {
         _Look.connected when degraded => _degradedColor,
         // the traffic waits for the chain hop: still on its way
-        _Look.connected when hopPending => const Color(0xFF0E9F6E),
+        _Look.connected when hopPending => const Color(0xFF2F5FD0),
         _Look.connected => buttonTheme.connectedColor!,
         _Look.noProxies => const Color.fromARGB(255, 185, 176, 103),
         _Look.failed => Colors.red,
         // the logo's own blue while the connection is on its way
-        _Look.connecting || _Look.waiting || _Look.hotReloading || _Look.disconnecting => const Color(0xFF0E9F6E),
+        _Look.connecting || _Look.waiting || _Look.hotReloading || _Look.disconnecting => const Color(0xFF2F5FD0),
         _ => buttonTheme.idleColor!,
       },
     );
@@ -500,6 +501,37 @@ class _ConnectionButton extends HookWidget {
                           ),
                         ),
                       ),
+                      // Liquid-glass rim: the disc's edge is frosted for
+                      // real (annular backdrop blur + specular sheen), so
+                      // the button reads as a glass lens over the road.
+                      // The mark and traffic arcs inside stay sharp.
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: ClipPath(
+                            clipper: const _GlassRimClipper(),
+                            child: BackdropFilter(
+                              filter: ui.ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Colors.white.withValues(alpha: .20),
+                                      Colors.white.withValues(alpha: .04),
+                                      (theme.brightness == Brightness.dark
+                                              ? PanahTokens.cyan
+                                              : PanahTokens.blue)
+                                          .withValues(alpha: .10),
+                                    ],
+                                    stops: const [0, .5, 1],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                       // the ink only tints the face a little: a solid hover or focus color would hide the logo
                       Listener(
                         onPointerDown: onHold == null ? null : (_) => hold.forward(),
@@ -839,4 +871,24 @@ class _ChainBadge extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// Annulus over the connect disc's rim (outer circle minus inner 84%),
+/// so the backdrop blur frosts only the edge of the button.
+class _GlassRimClipper extends CustomClipper<Path> {
+  const _GlassRimClipper();
+
+  @override
+  Path getClip(Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.shortestSide / 2;
+    return Path()
+      ..fillType = PathFillType.evenOdd
+      ..addOval(Rect.fromCircle(center: center, radius: radius))
+      ..addOval(Rect.fromCircle(center: center, radius: radius * .84));
+  }
+
+  @override
+  bool shouldReclip(_GlassRimClipper oldClipper) => false;
 }

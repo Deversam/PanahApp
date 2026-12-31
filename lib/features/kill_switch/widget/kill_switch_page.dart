@@ -256,7 +256,7 @@ class _FirewallCheck extends ConsumerWidget {
     final theme = Theme.of(context);
     final state = ref.watch(killSwitchFirewallProvider);
     final (text, color, icon) = switch (state.value) {
-      KillSwitchFirewallState.active => (k.firewallActive, Colors.green.shade600, Icons.verified_user_rounded),
+      KillSwitchFirewallState.active => (k.firewallActive, const Color(0xFF2F5FD0), Icons.verified_user_rounded),
       KillSwitchFirewallState.inactive => (
         k.firewallInactive,
         theme.colorScheme.onSurfaceVariant,

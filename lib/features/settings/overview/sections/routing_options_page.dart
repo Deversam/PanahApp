@@ -394,7 +394,7 @@ class _LogoStack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ring = Theme.of(context).scaffoldBackgroundColor;
+    final ring = Theme.of(context).colorScheme.surface;
     return SizedBox(
       width: _size + (children.length - 1) * _step,
       height: _size,

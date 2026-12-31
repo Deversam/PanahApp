@@ -238,7 +238,7 @@ class ProxyTile extends HookConsumerWidget with PresLogger {
         ),
       ),
       selected: selected,
-      // Fake Liquid Glass row: gradient + rim, no backdrop blur in lists.
+      // Liquid Glass row: translucent over the list's shared blurred backdrop.
       tileColor: Colors.transparent,
       selectedTileColor: theme.colorScheme.primaryContainer.withValues(alpha: .82),
       shape: RoundedRectangleBorder(
@@ -258,7 +258,7 @@ class ProxyTile extends HookConsumerWidget with PresLogger {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
         child: DecoratedBox(
-          decoration: PanahGlassSurface.fakeDecoration(context, selected: selected),
+          decoration: PanahGlassSurface.rowDecoration(context, selected: selected),
           child: tile,
         ),
       ),
@@ -338,13 +338,13 @@ class ProxyTile extends HookConsumerWidget with PresLogger {
   Color delayColor(BuildContext context, int delay) {
     if (Theme.of(context).brightness == Brightness.dark) {
       return switch (delay) {
-        < 800 => Colors.lightGreen,
+        < 800 => const Color(0xFF4FB6C8),
         < 1500 => Colors.orange,
         _ => Colors.redAccent,
       };
     }
     return switch (delay) {
-      < 800 => Colors.green,
+      < 800 => const Color(0xFF2F5FD0),
       < 1500 => Colors.deepOrangeAccent,
       _ => Colors.red,
     };
@@ -555,7 +555,7 @@ class _InUseBadge extends StatelessWidget {
   const _InUseBadge();
 
   static const _dot = DecoratedBox(
-    decoration: BoxDecoration(color: Color(0xFF4DCD5E), shape: BoxShape.circle),
+    decoration: BoxDecoration(color: Color(0xFF4FB6C8), shape: BoxShape.circle),
     child: SizedBox.square(dimension: 9),
   );
 
@@ -741,7 +741,7 @@ class _FlagSlot extends StatelessWidget {
                   height: inner,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.lightGreen, width: 2),
+                    border: Border.all(color: const Color(0xFF4FB6C8), width: 2),
                   ),
                 )
                 .animate(value: popIn ? 0 : 1)

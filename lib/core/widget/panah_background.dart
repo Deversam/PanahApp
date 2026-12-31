@@ -4,7 +4,7 @@ import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// PanahGozar «جاده شبانه» backdrop: a night sky, a gateway-arch glow and a
-/// road running to the horizon with a lime centre line. Painted, not an
+/// road running to the horizon with a cyan centre line. Painted, not an
 /// upstream image (the old world-map / mascot art is gone from the UI).
 /// Static by design — it sits behind content in its own repaint boundary.
 class PanahNightRoadBackground extends StatelessWidget {
@@ -44,8 +44,8 @@ class _NightRoadPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: dark
-              ? const [Color(0xFF0B3D2C), PanahTokens.nightDeep, PanahTokens.night]
-              : const [Color(0xFFE7F8F0), Color(0xFFD8F3E6), PanahTokens.cream],
+              ? const [Color(0xFF16294A), PanahTokens.nightDeep, PanahTokens.night]
+              : const [Color(0xFFEAF1FC), Color(0xFFDCE9FA), PanahTokens.paper],
           stops: const [0, .55, 1],
         ).createShader(rect),
     );
@@ -59,7 +59,7 @@ class _NightRoadPainter extends CustomPainter {
       Paint()
         ..shader = RadialGradient(
           colors: [
-            (dark ? PanahTokens.emerald : PanahTokens.mint).withValues(alpha: dark ? .30 : .35),
+            (dark ? PanahTokens.blue : PanahTokens.blueSoft).withValues(alpha: dark ? .30 : .35),
             Colors.transparent,
           ],
         ).createShader(Rect.fromCircle(center: archCenter, radius: archRadius)),
@@ -74,7 +74,7 @@ class _NightRoadPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.6
-          ..color = (dark ? PanahTokens.mintSoft : PanahTokens.emeraldDeep).withValues(alpha: alpha),
+          ..color = (dark ? PanahTokens.cyanSoft : PanahTokens.blueDeep).withValues(alpha: alpha),
       );
     }
 
@@ -91,7 +91,8 @@ class _NightRoadPainter extends CustomPainter {
     }
 
     if (!road) return;
-    // The road: a trapezoid to a vanishing point under the arch, lime dashes.
+    // The road: a trapezoid to a vanishing point under the arch, cyan dashes
+    // on navy, blue dashes on paper (cyan is a navy-only accent).
     final horizon = size.height * .72;
     final vanish = Offset(size.width / 2, horizon);
     final roadPath = Path()
@@ -107,15 +108,15 @@ class _NightRoadPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: dark
-              ? [PanahTokens.nightCard.withValues(alpha: .25), const Color(0xFF041F16)]
-              : [Colors.white.withValues(alpha: .35), const Color(0xFFBFE9D4)],
+              ? [PanahTokens.nightCard.withValues(alpha: .25), const Color(0xFF0A1526)]
+              : [Colors.white.withValues(alpha: .35), const Color(0xFFC9DDF5)],
         ).createShader(rect),
     );
     // Edge lines converging to the arch.
     final edge = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2
-      ..color = (dark ? PanahTokens.mint : PanahTokens.emeraldDeep).withValues(alpha: dark ? .5 : .45);
+      ..color = (dark ? PanahTokens.cyan : PanahTokens.blueDeep).withValues(alpha: dark ? .5 : .45);
     canvas.drawLine(Offset(size.width * .08, size.height), Offset(vanish.dx - size.width * .035, horizon), edge);
     canvas.drawLine(Offset(size.width * .92, size.height), Offset(vanish.dx + size.width * .035, horizon), edge);
     // Centre dashes, growing towards the viewer.
@@ -129,7 +130,7 @@ class _NightRoadPainter extends CustomPainter {
         Paint()
           ..strokeWidth = 2 + 7 * t0
           ..strokeCap = StrokeCap.round
-          ..color = PanahTokens.lime.withValues(alpha: dark ? .85 : .9),
+          ..color = (dark ? PanahTokens.cyan : PanahTokens.blue).withValues(alpha: dark ? .85 : .9),
       );
     }
   }

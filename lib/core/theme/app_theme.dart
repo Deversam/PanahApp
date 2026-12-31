@@ -7,8 +7,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// PanahGozar theme — «گذرگاه / جاده شبانه».
 ///
-/// The whole app is skinned from here: night-green surfaces, emerald/mint/lime
-/// brand, gateway-arch radii (26 cards, 32 sheets, pill buttons/chips) and
+/// The whole app is skinned from here: midnight-navy surfaces, the logo
+/// kit's blue/cyan brand, gateway-arch radii (26 cards, 32 sheets, pill
+/// buttons/chips) and
 /// heavy Persian-friendly type. Screens do not invent their own palette, so
 /// home, login, servers, settings, stats, dialogs and sheets all read as one
 /// PanahGozar product instead of a recolored upstream client.
@@ -61,7 +62,9 @@ class AppTheme {
       side: BorderSide(color: dark ? PanahTokens.glassRimDark : PanahTokens.glassRimLight),
     );
     return base.copyWith(
-      scaffoldBackgroundColor: dark && mode.trueBlack ? Colors.black : scheme.surface,
+      // Transparent: the shell paints the night-road backdrop behind every
+      // page, and glass surfaces blur it for real. True-black stays black.
+      scaffoldBackgroundColor: dark && mode.trueBlack ? Colors.black : Colors.transparent,
       textTheme: text,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
       appBarTheme: AppBarThemeData(
@@ -74,7 +77,7 @@ class AppTheme {
         iconTheme: IconThemeData(color: scheme.primary),
       ),
       cardTheme: CardThemeData(
-        color: scheme.surfaceContainer.withValues(alpha: dark ? .72 : .78),
+        color: scheme.surfaceContainer.withValues(alpha: dark ? .52 : .60),
         elevation: 0,
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         shape: cardShape,
@@ -146,7 +149,7 @@ class AppTheme {
         suffixIconColor: scheme.onSurfaceVariant,
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: scheme.surfaceContainerHigh.withValues(alpha: dark ? .66 : .72),
+        backgroundColor: scheme.surfaceContainerHigh.withValues(alpha: dark ? .50 : .58),
         selectedColor: scheme.primaryContainer.withValues(alpha: .88),
         checkmarkColor: scheme.onPrimaryContainer,
         labelStyle: text.labelLarge?.copyWith(color: scheme.onSurface),
@@ -155,7 +158,7 @@ class AppTheme {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: scheme.surfaceContainer.withValues(alpha: dark ? .88 : .92),
+        backgroundColor: scheme.surfaceContainer.withValues(alpha: dark ? .78 : .86),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(28),
@@ -273,18 +276,18 @@ class AppTheme {
 
   static const _darkScheme = ColorScheme(
     brightness: Brightness.dark,
-    primary: PanahTokens.mint,
-    onPrimary: PanahTokens.night,
-    primaryContainer: Color(0xFF0E4A36),
-    onPrimaryContainer: Color(0xFFA7F3D0),
-    secondary: PanahTokens.lime,
-    onSecondary: PanahTokens.night,
-    secondaryContainer: Color(0xFF2A4413),
-    onSecondaryContainer: Color(0xFFD9F99D),
-    tertiary: PanahTokens.mintSoft,
-    onTertiary: PanahTokens.night,
-    tertiaryContainer: Color(0xFF134E3A),
-    onTertiaryContainer: Color(0xFFA7F3D0),
+    primary: PanahTokens.cyan,
+    onPrimary: PanahTokens.navy,
+    primaryContainer: Color(0xFF1D3560),
+    onPrimaryContainer: Color(0xFFDCE9FA),
+    secondary: PanahTokens.blueSoft,
+    onSecondary: PanahTokens.navy,
+    secondaryContainer: Color(0xFF1B3153),
+    onSecondaryContainer: Color(0xFFDCE9FA),
+    tertiary: PanahTokens.cyanSoft,
+    onTertiary: PanahTokens.navy,
+    tertiaryContainer: Color(0xFF173A4A),
+    onTertiaryContainer: Color(0xFFCDEFF5),
     error: Color(0xFFFFB4AB),
     onError: Color(0xFF690005),
     errorContainer: Color(0xFF93000A),
@@ -292,53 +295,53 @@ class AppTheme {
     surface: PanahTokens.night,
     onSurface: PanahTokens.onNight,
     onSurfaceVariant: PanahTokens.onNightMuted,
-    outline: Color(0xFF5E8574),
+    outline: Color(0xFF5F7CA6),
     outlineVariant: PanahTokens.nightLine,
     shadow: Colors.black,
     scrim: Colors.black,
-    inverseSurface: PanahTokens.cream,
+    inverseSurface: PanahTokens.paper,
     onInverseSurface: PanahTokens.nightDeep,
-    inversePrimary: PanahTokens.emeraldDeep,
-    surfaceContainerLowest: Color(0xFF020D09),
+    inversePrimary: PanahTokens.blueDeep,
+    surfaceContainerLowest: Color(0xFF050B16),
     surfaceContainerLow: PanahTokens.nightDeep,
     surfaceContainer: PanahTokens.nightCard,
     surfaceContainerHigh: PanahTokens.nightCardHigh,
-    surfaceContainerHighest: Color(0xFF14452F),
+    surfaceContainerHighest: Color(0xFF24406B),
   );
 
   static const _lightScheme = ColorScheme(
     brightness: Brightness.light,
-    primary: PanahTokens.emeraldDeep,
+    primary: PanahTokens.blueDeep,
     onPrimary: Colors.white,
-    primaryContainer: Color(0xFFCDEEDD),
-    onPrimaryContainer: Color(0xFF04332A),
-    secondary: Color(0xFF4D7C0F),
+    primaryContainer: Color(0xFFDCE9FA),
+    onPrimaryContainer: Color(0xFF0E1B33),
+    secondary: PanahTokens.navy,
     onSecondary: Colors.white,
-    secondaryContainer: Color(0xFFECFCCB),
-    onSecondaryContainer: Color(0xFF1A2E05),
-    tertiary: PanahTokens.emeraldDark,
+    secondaryContainer: Color(0xFFE1EBFA),
+    onSecondaryContainer: Color(0xFF0E1B33),
+    tertiary: PanahTokens.blue,
     onTertiary: Colors.white,
-    tertiaryContainer: Color(0xFFD1FAE5),
-    onTertiaryContainer: Color(0xFF04332A),
+    tertiaryContainer: Color(0xFFDCE9FA),
+    onTertiaryContainer: Color(0xFF0E1B33),
     error: PanahTokens.error,
     onError: Colors.white,
     errorContainer: Color(0xFFF9DEDC),
     onErrorContainer: Color(0xFF410E0B),
-    surface: PanahTokens.cream,
-    onSurface: PanahTokens.onCream,
-    onSurfaceVariant: PanahTokens.onCreamMuted,
-    outline: Color(0xFF6B8F80),
-    outlineVariant: PanahTokens.creamLine,
-    shadow: Color(0xFF06231A),
-    scrim: Color(0xFF06231A),
+    surface: PanahTokens.paper,
+    onSurface: PanahTokens.onPaper,
+    onSurfaceVariant: PanahTokens.onPaperMuted,
+    outline: Color(0xFF7288A8),
+    outlineVariant: PanahTokens.paperLine,
+    shadow: Color(0xFF0E1B33),
+    scrim: Color(0xFF0E1B33),
     inverseSurface: PanahTokens.nightDeep,
     onInverseSurface: PanahTokens.onNight,
-    inversePrimary: PanahTokens.mint,
+    inversePrimary: PanahTokens.cyan,
     surfaceContainerLowest: Colors.white,
-    surfaceContainerLow: Color(0xFFE7F8F0),
-    surfaceContainer: PanahTokens.creamCard,
-    surfaceContainerHigh: Color(0xFFE0F5EA),
-    surfaceContainerHighest: Color(0xFFCDEEDD),
+    surfaceContainerLow: Color(0xFFEAF1FC),
+    surfaceContainer: PanahTokens.paperCard,
+    surfaceContainerHigh: Color(0xFFE3EDFB),
+    surfaceContainerHighest: Color(0xFFD3E0F2),
   );
 
   CupertinoThemeData cupertinoThemeData(bool sysDark, ColorScheme? lightColorScheme, ColorScheme? darkColorScheme) {
@@ -350,8 +353,8 @@ class AppTheme {
     };
     final def = CupertinoThemeData(
       brightness: isDark ? Brightness.dark : Brightness.light,
-      primaryColor: isDark ? PanahTokens.mint : PanahTokens.emeraldDeep,
-      scaffoldBackgroundColor: isDark ? PanahTokens.night : PanahTokens.cream,
+      primaryColor: isDark ? PanahTokens.cyan : PanahTokens.blueDeep,
+      scaffoldBackgroundColor: isDark ? PanahTokens.night : PanahTokens.paper,
       barBackgroundColor: isDark ? PanahTokens.nightCard : Colors.white,
     );
     TextStyle withFonts(TextStyle style) =>

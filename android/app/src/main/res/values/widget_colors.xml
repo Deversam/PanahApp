@@ -1,30 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The home screen widget's colors: the app's Material scheme from its brand blue
-     (lib/core/theme/app_theme.dart). Night versions in values-night. The Hi mark's and the
-     ping's colors are set from code and read well on both. -->
+<!-- The home screen widget's colors: the app's logo-kit palette (midnight navy
+     #0E1B33, cool blue #2F5FD0, cyan #4FB6C8 on navy). Night in values-night. -->
 <resources>
-    <color name="widget_surface">#FBF8FF</color>
-    <!-- the glass (widget_bg): the surface, see-through, lighter at the top, a faint dark edge
-         outside a bright one -->
+    <color name="widget_surface">#F4F8FF</color>
     <color name="widget_glass_top">#E6FFFFFF</color>
-    <color name="widget_glass_bottom">#C7F2F0F8</color>
-    <color name="widget_glass_edge">#29000000</color>
+    <color name="widget_glass_bottom">#C7EAF1FC</color>
+    <color name="widget_glass_edge">#290E1B33</color>
     <color name="widget_glass_stroke">#99FFFFFF</color>
-    <!-- a button in the row that is on: solid, the track color without its see-through -->
-    <color name="widget_action_on">#DDE1FF</color>
+    <color name="widget_action_on">#DCE9FA</color>
     <color name="widget_card">#FFFFFF</color>
-    <color name="widget_card_stroke">#E3E1EC</color>
-    <color name="widget_outline">#767680</color>
-    <color name="widget_pill">#EFEDF4</color>
-    <!-- the pickers' sheet: a step darker than the cards on it, so each card stands apart -->
-    <color name="widget_dialog_bg">#E9E7EF</color>
-    <color name="widget_primary">#4A57A9</color>
-    <!-- on the primary: the open-app button's icon and name -->
+    <color name="widget_card_stroke">#D3E0F2</color>
+    <color name="widget_outline">#7288A8</color>
+    <color name="widget_pill">#EAF1FC</color>
+    <color name="widget_dialog_bg">#E3EDFB</color>
+    <color name="widget_primary">#2450B4</color>
     <color name="widget_on_primary">#FFFFFF</color>
-    <!-- the update's disc after it succeeded or failed, under its green or red icon -->
-    <color name="widget_update_ok_bg">#DDF3E0</color>
+    <color name="widget_update_ok_bg">#D6F0F5</color>
     <color name="widget_update_failed_bg">#FFDAD6</color>
-    <color name="widget_track">#DDE1FF</color>
-    <color name="widget_text">#1B1B21</color>
-    <color name="widget_text_secondary">#46464F</color>
+    <color name="widget_track">#DCE9FA</color>
+    <color name="widget_text">#0E1B33</color>
+    <color name="widget_text_secondary">#43597A</color>
 </resources>

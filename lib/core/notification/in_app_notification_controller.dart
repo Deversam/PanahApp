@@ -171,7 +171,7 @@ extension NotificationTypeX on NotificationType {
   };
 
   Color get _color => switch (this) {
-    NotificationType.success => const Color(0xFF32BC32),
+    NotificationType.success => const Color(0xFF2F5FD0),
     NotificationType.error => const Color(0xFFFF3A30),
     NotificationType.info => const Color(0xFF47AFFF),
   };

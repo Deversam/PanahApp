@@ -988,7 +988,7 @@ class _ChosenTray extends ConsumerWidget {
     final s = theme.colorScheme;
     final dark = theme.brightness == Brightness.dark;
     Color pingColor(int delay) => switch (delay) {
-      < 800 => dark ? Colors.lightGreen : Colors.green,
+      < 800 => dark ? const Color(0xFF4FB6C8) : const Color(0xFF2F5FD0),
       < 1500 => dark ? Colors.orange : Colors.deepOrangeAccent,
       _ => dark ? Colors.redAccent : Colors.red,
     };

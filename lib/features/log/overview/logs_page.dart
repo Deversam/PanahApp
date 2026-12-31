@@ -543,7 +543,7 @@ class _LogRow extends ConsumerWidget {
 Color? _colorFor(Level level) => switch (level) {
   Level.FINEST || Level.FINER => Colors.lightBlueAccent,
   Level.FINE || Level.CONFIG => Colors.grey,
-  Level.INFO => Colors.lightGreen,
+  Level.INFO => const Color(0xFF4FB6C8),
   Level.WARNING => Colors.orange,
   Level.SEVERE => Colors.redAccent,
   Level.SHOUT => Colors.red,

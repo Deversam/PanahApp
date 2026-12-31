@@ -6,6 +6,7 @@ import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/router/adaptive_layout/shell_route_action.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/core/router/go_router/routing_config_notifier.dart';
+import 'package:hiddify/core/widget/panah_background.dart';
 import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/features/stats/widget/side_bar_stats_overview.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -94,9 +95,15 @@ class MyAdaptiveLayout extends HookConsumerWidget {
         },
         child: Material(
           child: Scaffold(
-            body: isMobileBreakpoint
-                ? navigationShell
-                : Row(
+            // The night road behind every page: glass surfaces blur it
+            // for real wherever they sit (home paints its own, with road).
+            body: Stack(
+              fit: StackFit.expand,
+              children: [
+                const Positioned.fill(child: PanahNightRoadBackground(road: false)),
+                isMobileBreakpoint
+                    ? navigationShell
+                    : Row(
                     children: [
                       FocusScope(
                         node: navScopeNode,
@@ -127,8 +134,10 @@ class MyAdaptiveLayout extends HookConsumerWidget {
                       // that reached the rail, so NVDA saw no sidebar at all
                       // (flutter/flutter#135656).
                       Expanded(child: Semantics(container: true, child: navigationShell)),
-                    ],
-                  ),
+                        ],
+                      ),
+              ],
+            ),
             // Floating Liquid Glass bar: one static backdrop blur, the
             // night road shows through it.
             bottomNavigationBar: isMobileBreakpoint

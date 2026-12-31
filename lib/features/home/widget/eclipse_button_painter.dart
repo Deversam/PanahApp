@@ -70,11 +70,12 @@ class EclipseTraffic {
 
 /// The PanahGozar connect button: a gateway arch («گذرگاه») over a night road.
 ///
-/// A deep-emerald disc (the approved icon's ground), a double arch ring, the
-/// white/mint P with its lime road swoosh in the middle, and road dashes
-/// running under it. Idle is dim and still; starting/waiting sends the dashes
-/// down the road and sweeps the arch; connected lights the arch and the road
-/// and shows traffic as mint (download) and lime (upload) arcs; error shakes
+/// A midnight-navy disc (the logo kit's ground), a double arch ring, the
+/// white gateway arch with its cyan road exiting right in the middle, and
+/// road dashes running under it. Idle is dim and still; starting/waiting
+/// sends the dashes down the road and sweeps the arch; connected lights the
+/// arch and the road and shows traffic as cyan (download) and blue (upload)
+/// arcs; error shakes
 /// with a badge. No upstream mascot, bars or eclipse-sun drawing remains.
 class EclipseButtonPainter extends CustomPainter {
   EclipseButtonPainter({
@@ -127,20 +128,20 @@ class EclipseButtonPainter extends CustomPainter {
       Paint()
         ..shader = RadialGradient(
           colors: [
-            (connected ? PanahTokens.emerald : accent).withValues(alpha: .38 * glowLevel),
+            (connected ? PanahTokens.blue : accent).withValues(alpha: .38 * glowLevel),
             Colors.transparent,
           ],
         ).createShader(Rect.fromCircle(center: center, radius: r * 1.55)),
     );
-    if (connected && !simple) _ripple(canvas, center, r, f.since, PanahTokens.mint);
+    if (connected && !simple) _ripple(canvas, center, r, f.since, PanahTokens.cyan);
 
-    // Traffic arcs round the rim: download mint from the top, upload lime back.
+    // Traffic arcs round the rim: download cyan from the top, upload blue back.
     if (connected) {
-      _arc(canvas, center, r * 1.09, -math.pi / 2, math.pi * 1.5 * traffic.down, PanahTokens.mint, 5);
-      _arc(canvas, center, r * 1.09, -math.pi / 2, -math.pi * 1.5 * traffic.up, PanahTokens.lime, 5);
+      _arc(canvas, center, r * 1.09, -math.pi / 2, math.pi * 1.5 * traffic.down, PanahTokens.cyan, 5);
+      _arc(canvas, center, r * 1.09, -math.pi / 2, -math.pi * 1.5 * traffic.up, PanahTokens.blueSoft, 5);
     }
 
-    // Shadow + disc: the icon's deep emerald ground, glossed at the top.
+    // Shadow + disc: the logo kit's midnight navy, glossed at the top.
     canvas.drawCircle(center.translate(0, r * .05), r, Paint()..color = Colors.black.withValues(alpha: dark ? .45 : .22));
     final discRect = Rect.fromCircle(center: center, radius: r);
     canvas.drawCircle(
@@ -153,8 +154,8 @@ class EclipseButtonPainter extends CustomPainter {
           colors: error
               ? const [Color(0xFF5A1616), Color(0xFF2A0A0A)]
               : connected || busy
-              ? const [Color(0xFF0E6B4F), PanahTokens.nightDeep, PanahTokens.night]
-              : const [Color(0xFF0A3D2E), Color(0xFF051F17), Color(0xFF02120E)],
+              ? const [Color(0xFF1D3A66), PanahTokens.nightDeep, PanahTokens.night]
+              : const [Color(0xFF14263F), Color(0xFF0E1B33), Color(0xFF081120)],
           stops: const [0, .55, 1],
         ).createShader(discRect),
     );
@@ -184,7 +185,7 @@ class EclipseButtonPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = width
           ..strokeCap = StrokeCap.round
-          ..color = (error ? const Color(0xFFFF6B6B) : PanahTokens.mintSoft).withValues(
+          ..color = (error ? const Color(0xFFFF6B6B) : PanahTokens.cyanSoft).withValues(
             alpha: alpha * (connected ? 1 : busy ? .75 : .4),
           ),
       );
@@ -201,7 +202,7 @@ class EclipseButtonPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 5
           ..strokeCap = StrokeCap.round
-          ..color = PanahTokens.lime.withValues(alpha: .95),
+          ..color = PanahTokens.cyan.withValues(alpha: .95),
       );
     }
     if (look == EclipseLook.waiting && !simple) {
@@ -210,21 +211,21 @@ class EclipseButtonPainter extends CustomPainter {
         r,
         Paint()
           ..shader = SweepGradient(
-            colors: [Colors.transparent, PanahTokens.mint.withValues(alpha: .16)],
+            colors: [Colors.transparent, PanahTokens.cyan.withValues(alpha: .16)],
             stops: const [.75, 1],
             transform: GradientRotation(2 * math.pi * f.time / 3.6),
           ).createShader(discRect),
       );
     }
 
-    // The road under the P: converging edges + centre dashes. Dashes travel
+    // The road under the arch: converging edges + centre dashes. Dashes travel
     // while busy/connected, rest dim while idle.
     final horizon = center.dy + r * .34;
     final bottom = center.dy + r;
     final edgePaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.2
-      ..color = PanahTokens.mint.withValues(alpha: connected ? .75 : .4);
+      ..color = PanahTokens.cyan.withValues(alpha: connected ? .75 : .4);
     canvas.drawLine(Offset(center.dx - r * .16, horizon), Offset(center.dx - r * .78, bottom), edgePaint);
     canvas.drawLine(Offset(center.dx + r * .16, horizon), Offset(center.dx + r * .78, bottom), edgePaint);
     final travel = simple ? 0.0 : (busy || connected ? (f.time * .55) % 1 : 0.0);
@@ -238,7 +239,7 @@ class EclipseButtonPainter extends CustomPainter {
         Paint()
           ..strokeWidth = 2 + 6 * t
           ..strokeCap = StrokeCap.round
-          ..color = PanahTokens.lime.withValues(alpha: (connected ? .95 : busy ? .8 : .45) * (0.35 + .65 * t)),
+          ..color = PanahTokens.cyan.withValues(alpha: (connected ? .95 : busy ? .8 : .45) * (0.35 + .65 * t)),
       );
     }
 
@@ -290,20 +291,20 @@ class EclipseButtonPainter extends CustomPainter {
           end: Alignment.bottomCenter,
           colors: [
             Colors.white.withValues(alpha: connected ? .95 : .75),
-            (error ? const Color(0xFFFF6B6B) : PanahTokens.mintSoft)
+            (error ? const Color(0xFFFF6B6B) : PanahTokens.cyanSoft)
                 .withValues(alpha: connected ? .9 : busy ? .6 : .35),
-            (error ? const Color(0xFFFF6B6B) : PanahTokens.mint)
+            (error ? const Color(0xFFFF6B6B) : PanahTokens.cyan)
                 .withValues(alpha: connected ? .55 : .22),
           ],
           stops: const [0, .35, 1],
         ).createShader(rimRect),
     );
 
-    // The P mark itself.
+    // The arch mark itself (road exits right, never mirrored).
     if (drawLogo) {
       final shake = error && !simple ? math.sin(f.since * 38) * math.exp(-f.since * 6) * 3 : 0.0;
       final pulse = busy && !simple ? .82 + .18 * math.sin(f.time * 4) : 1.0;
-      final markSize = r * 1.06;
+      final markSize = r * 1.18;
       final markRect = Rect.fromCenter(
         center: center.translate(shake, -r * .10),
         width: markSize,
@@ -313,7 +314,7 @@ class EclipseButtonPainter extends CustomPainter {
         canvas,
         markRect,
         color: error ? const Color(0xFFFFDAD6) : Colors.white,
-        roadColor: error ? const Color(0xFFFF6B6B) : PanahTokens.lime,
+        roadColor: error ? const Color(0xFFFF6B6B) : PanahTokens.cyan,
         opacity: logoOpacity * pulse * (look == EclipseLook.idle ? .92 : 1),
       );
     }

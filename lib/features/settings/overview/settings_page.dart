@@ -147,8 +147,13 @@ class SettingsPage extends HookConsumerWidget {
           const Gap(8),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
+      body: Stack(
+        children: [
+          // One shared blur behind the whole list: every translucent
+          // card above it is real glass, no per-row filter cost.
+          const Positioned.fill(child: PanahGlassBackdrop()),
+          ListView(
+            padding: const EdgeInsets.only(bottom: 24),
         children: [
           Card(
             child: Padding(
@@ -256,6 +261,8 @@ class SettingsPage extends HookConsumerWidget {
               namedLocation: context.namedLocation('about'),
             ),
           ],
+            ],
+          ),
         ],
       ),
     );
@@ -316,7 +323,7 @@ class SettingsSection extends HookConsumerWidget {
         leading: Container(
           width: 44,
           height: 44,
-          decoration: PanahGlassSurface.fakeDecoration(
+          decoration: PanahGlassSurface.rowDecoration(
             context,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(22), bottom: Radius.circular(14)),
             selected: true,

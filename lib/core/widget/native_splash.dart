@@ -7,10 +7,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hiddify/utils/platform_utils.dart';
 
 const _logo = 'assets/images/logo.svg';
-const _light = Color(0xFFF2FBF6);
-const _dark = Color(0xFF03150F);
+const _light = Color(0xFFF4F8FF);
+const _dark = Color(0xFF0E1B33);
 
-/// The native splash, the PanahGozar P on the night-road background, from the tap until the app shows its first
+/// The native splash, the PanahGozar arch on the navy background, from the tap until the app shows its first
 /// screen. Removed once: removing it twice fails an assertion.
 ///
 /// Desktop has no native splash: the window is shown during bootstrap, long before the app's first screen,

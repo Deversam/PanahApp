@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="docs/icon-preview.png" width="128" alt="پناه‌گذر" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-fa-dark.svg">
+  <img src="docs/logo-fa-light.svg" width="360" alt="پناه‌گذر" />
+</picture>
 
 # پناه‌گذر
 
@@ -8,9 +11,9 @@
 
 فقط یه دکمه: وصل شو. بقیه‌ش با خود اپه.
 
-[![دانلود آخرین نسخه](https://img.shields.io/github/v/release/Deversam/PanahApp?include_prereleases&label=%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF&color=0E9F6E)](https://github.com/Deversam/PanahApp/releases)
-[![مجوز](https://img.shields.io/badge/license-GPL--3.0-0B6B4F)](LICENSE.md)
-[![پلتفرم‌ها](https://img.shields.io/badge/platforms-Android%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-06231A)](#دانلود)
+[![دانلود آخرین نسخه](https://img.shields.io/github/v/release/Deversam/PanahApp?include_prereleases&label=%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF&color=2F5FD0)](https://github.com/Deversam/PanahApp/releases)
+[![مجوز](https://img.shields.io/badge/license-GPL--3.0-0E1B33)](LICENSE.md)
+[![پلتفرم‌ها](https://img.shields.io/badge/platforms-Android%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-0E1B33)](#دانلود)
 
 </div>
 
@@ -26,7 +29,7 @@
 - **آپدیت خودکار سرویس‌ها** — هر بار اپ رو باز می‌کنی، اشتراکت تازه می‌شه
 - **اتصال خودکار هوشمند** — همه سرورها و پروتکل‌ها تست می‌شن و سریع‌ترین انتخاب می‌شه؛ اگه اتصال قطع بشه، اپ خودش سرور بعدی رو امتحان می‌کنه تا وصل بمونی
 - **پشتیبان چندمسیره اشتراک** — اگه یه مسیر دانلود اشتراک بسته بود، اپ خودکار از مسیرهای جایگزین می‌گیره
-- **فارسی و راست‌چین** — با فونت‌های وزیرمتن و لاله‌زار، تم سبز تیره و آیکون‌های گرد
+- **فارسی و راست‌چین** — با فونت‌های وزیرمتن و لاله‌زار، تم سرمه‌ای و آبی و آیکون‌های گرد
 - **نمایش مصرف و انقضا** — حجم استفاده‌شده و تاریخ پایان اشتراک همیشه جلوی چشمته
 - **همه پلتفرم‌ها** — اندروید، ویندوز، مک و لینوکس با یه تجربه یکسان
 - **بدون لاگ از کاربر** — حریم خصوصی کاربر خط قرمزه
@@ -48,7 +51,7 @@
 
 1. اپ رو نصب و باز کن.
 2. با یوزرنیم و پسوردی که از پناه‌گذر گرفتی وارد شو.
-3. دکمه بزرگ سبز رو بزن. تمومه، وصلی.
+3. دکمه بزرگ رو بزن. تمومه، وصلی.
 
 اگه یوزرنیم و پسورد نداری، می‌تونی با لینک اشتراک یا اسکن QR هم وارد بشی.
 

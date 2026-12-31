@@ -36,7 +36,7 @@ class TransferCheckBadge extends ConsumerWidget {
     final theme = Theme.of(context);
     final color = !check.passed
         ? theme.colorScheme.error
-        : (theme.brightness == Brightness.dark ? Colors.lightGreen : Colors.green.shade700);
+        : (theme.brightness == Brightness.dark ? const Color(0xFF4FB6C8) : const Color(0xFF2450B4));
     return Tooltip(
       message: '${t.pages.proxies.speedCheck.title} · ${transferCheckText(context, t, check)}',
       // the tooltip is also what a screen reader says

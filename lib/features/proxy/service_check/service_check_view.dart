@@ -144,7 +144,7 @@ String serviceDetail(Translations t, String detail) {
   return switch (status) {
     ServiceStatus.SERVICE_STATUS_AVAILABLE => (
       strings.available,
-      dark ? Colors.lightGreen : Colors.green.shade700,
+      dark ? const Color(0xFF4FB6C8) : const Color(0xFF2450B4),
       Icons.check_circle_rounded,
     ),
     ServiceStatus.SERVICE_STATUS_PARTIAL => (
@@ -486,7 +486,7 @@ class _StepCard extends ConsumerWidget {
     final label = theme.textTheme.labelMedium?.copyWith(color: s.onSurfaceVariant);
     final codeColor = switch (step.code) {
       0 => s.error,
-      < 300 => Colors.green.shade600,
+      < 300 => const Color(0xFF2F5FD0),
       < 400 => s.primary,
       _ => s.error,
     };

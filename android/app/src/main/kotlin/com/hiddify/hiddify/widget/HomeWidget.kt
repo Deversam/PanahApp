@@ -266,10 +266,10 @@ object HomeWidget {
     private const val COLOR_MID = 0xFFF29D0C.toInt()
     private const val COLOR_BAD = 0xFFE5484D.toInt()
 
-    // the Hi mark on the app's connect button (lib/features/home/widget/connection_button.dart)
-    private const val COLOR_HI_OFF = 0xFF4A4D8B.toInt()
-    private const val COLOR_HI_BUSY = 0xFF455FE9.toInt()
-    private const val COLOR_HI_ON = 0xFF44A334.toInt()
+    // the arch mark on the app's connect button (lib/features/home/widget/connection_button.dart)
+    private const val COLOR_HI_OFF = 0xFF43597A.toInt()
+    private const val COLOR_HI_BUSY = 0xFF2F5FD0.toInt()
+    private const val COLOR_HI_ON = 0xFF2E7F92.toInt()
     private const val COLOR_HI_DEGRADED = 0xFFE3A63A.toInt()
     private const val COLOR_HI_ERROR = 0xFFE53935.toInt()
 

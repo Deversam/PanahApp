@@ -13,7 +13,7 @@ import 'package:hiddify/features/profile/overview/profiles_notifier.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-const _success = Color(0xFF32BC32);
+const _success = Color(0xFF2F5FD0);
 const _motion = Duration(milliseconds: 350);
 
 /// Updates every subscription, with its progress in a dialog the user can send to the background.

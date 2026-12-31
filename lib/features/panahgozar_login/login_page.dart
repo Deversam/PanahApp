@@ -225,13 +225,15 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Image.asset('assets/images/panahgozar_logo.png', height: 104),
-                          const SizedBox(height: 8),
-                          Text(
-                            'پناه‌گذر',
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.displaySmall?.copyWith(fontFamily: 'Lalezar'),
+                          // The kit wordmark (road exits right, never mirrored):
+                          // dark variant on navy, light variant on paper.
+                          Image.asset(
+                            theme.brightness == Brightness.dark
+                                ? 'assets/images/panahgozar_wordmark_dark.png'
+                                : 'assets/images/panahgozar_wordmark_light.png',
+                            height: 92,
                           ),
+                          const SizedBox(height: 8),
                           Text(
                             'با نام کاربری و رمز عبور وارد شوید؛ سرویس‌ها خودکار به‌روز می‌شوند.',
                             textAlign: TextAlign.center,

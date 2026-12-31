@@ -323,7 +323,7 @@ class ProfileActionButton extends HookConsumerWidget {
           liveRegion: true,
           child: Icon(
             success ? Icons.check_circle_outline_rounded : Icons.error_outline_rounded,
-            color: success ? Colors.green : Theme.of(context).colorScheme.error,
+            color: success ? const Color(0xFF2F5FD0) : Theme.of(context).colorScheme.error,
           ),
         );
       }

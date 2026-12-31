@@ -169,5 +169,5 @@ IconData _outboundIcon(Outbound outbound) => switch (outbound) {
 Color _outboundColor(Outbound outbound, ThemeData theme) => switch (outbound) {
   Outbound.block => theme.colorScheme.error,
   Outbound.proxy => theme.colorScheme.primary,
-  _ => Colors.green.shade700,
+  _ => const Color(0xFF2450B4),
 };

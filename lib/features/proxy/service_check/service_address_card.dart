@@ -58,7 +58,7 @@ String addressKindLabel(Translations t, ServiceCheckAddress address) {
 
 Color _riskColor(BuildContext context, int score) {
   final dark = Theme.of(context).brightness == Brightness.dark;
-  if (score < 34) return dark ? Colors.lightGreen : Colors.green.shade700;
+  if (score < 34) return dark ? const Color(0xFF4FB6C8) : const Color(0xFF2450B4);
   if (score < 67) return dark ? Colors.orange : Colors.deepOrange;
   return Theme.of(context).colorScheme.error;
 }
@@ -68,7 +68,7 @@ Color _kindColor(BuildContext context, ServiceCheckAddress address) {
   final dark = Theme.of(context).brightness == Brightness.dark;
   if (!address.detailed) return Theme.of(context).colorScheme.primary;
   if (address.flagged) return dark ? Colors.orange : Colors.deepOrange;
-  return dark ? Colors.lightGreen : Colors.green.shade700;
+  return dark ? const Color(0xFF4FB6C8) : const Color(0xFF2450B4);
 }
 
 /// The address the services see, the way a person reads it: its flag and place, its network, and

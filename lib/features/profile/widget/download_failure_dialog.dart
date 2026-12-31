@@ -439,7 +439,7 @@ class _Path extends ConsumerWidget {
     final colors = theme.colorScheme;
     final labels = t.errors.download.path;
     final failed = problem.failedStop;
-    final ok = theme.brightness == Brightness.dark ? const Color(0xFF81C784) : const Color(0xFF2E7D32);
+    final ok = theme.brightness == Brightness.dark ? const Color(0xFF4FB6C8) : const Color(0xFF2450B4);
     final idle = colors.outline;
     // the third stop is the subscription itself when the provider's server answered about it
     final ofSubscription = problem.side == DownloadProblemSide.subscription;

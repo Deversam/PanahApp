@@ -30,7 +30,7 @@ class EmptyProfilesHomeBody extends HookConsumerWidget {
                 gradient: const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xFF0E6B4F), Color(0xFF03150F)],
+                  colors: [Color(0xFF1D3A66), Color(0xFF0E1B33)],
                 ),
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(66), bottom: Radius.circular(32)),
                 border: Border.all(color: theme.colorScheme.primary.withValues(alpha: .5)),

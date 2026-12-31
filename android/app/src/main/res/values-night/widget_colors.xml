@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Night widget colours: logo-kit navy surfaces, cyan primary on navy. -->
 <resources>
-    <color name="widget_surface">#121318</color>
-    <color name="widget_glass_top">#D92A2B33</color>
-    <color name="widget_glass_bottom">#C7121318</color>
+    <color name="widget_surface">#081120</color>
+    <color name="widget_glass_top">#D914263F</color>
+    <color name="widget_glass_bottom">#C7081120</color>
     <color name="widget_glass_edge">#66000000</color>
     <color name="widget_glass_stroke">#33FFFFFF</color>
-    <color name="widget_action_on">#343F86</color>
-    <color name="widget_card">#1F1F25</color>
-    <color name="widget_card_stroke">#2A2A31</color>
-    <color name="widget_outline">#90909A</color>
-    <color name="widget_pill">#292A2F</color>
-    <color name="widget_dialog_bg">#121318</color>
-    <color name="widget_primary">#BAC3FF</color>
-    <color name="widget_on_primary">#1A2678</color>
-    <color name="widget_update_ok_bg">#1F3B24</color>
+    <color name="widget_action_on">#1D3560</color>
+    <color name="widget_card">#14263F</color>
+    <color name="widget_card_stroke">#2A4470</color>
+    <color name="widget_outline">#5F7CA6</color>
+    <color name="widget_pill">#1B3153</color>
+    <color name="widget_dialog_bg">#0E1B33</color>
+    <color name="widget_primary">#4FB6C8</color>
+    <color name="widget_on_primary">#0E1B33</color>
+    <color name="widget_update_ok_bg">#173A4A</color>
     <color name="widget_update_failed_bg">#5C1A16</color>
-    <color name="widget_track">#99343F86</color>
-    <color name="widget_text">#E4E1E9</color>
-    <color name="widget_text_secondary">#C7C5D0</color>
+    <color name="widget_track">#991D3560</color>
+    <color name="widget_text">#F2F7FF</color>
+    <color name="widget_text_secondary">#B9C9E2</color>
 </resources>

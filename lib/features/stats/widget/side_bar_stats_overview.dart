@@ -79,7 +79,7 @@ class SideBarStatsOverview extends HookConsumerWidget {
                   title: t.components.stats.trafficLive,
                   stats: [
                     (
-                      label: const Text("↑", style: TextStyle(color: Colors.green)),
+                      label: const Text("↑", style: TextStyle(color: Color(0xFF2F5FD0))),
                       data: Text(uplink.speed()),
                       semanticLabel: t.components.stats.uplink,
                     ),
@@ -95,7 +95,7 @@ class SideBarStatsOverview extends HookConsumerWidget {
                   title: t.components.stats.trafficTotal,
                   stats: [
                     (
-                      label: const Text("↑", style: TextStyle(color: Colors.green)),
+                      label: const Text("↑", style: TextStyle(color: Color(0xFF2F5FD0))),
                       data: Text(uplinkTotal.size()),
                       semanticLabel: t.components.stats.uplink,
                     ),

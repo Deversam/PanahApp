@@ -1,35 +1,36 @@
 import 'package:material_ui/material_ui.dart';
 
-/// PanahGozar design tokens — «گذرگاه / جاده شبانه» (night road / gateway).
-/// One identity for the whole app: deep night green, emerald, mint and the
-/// lime road-line from the approved glossy P icon. Every screen reads these
-/// through the theme; nothing keeps an upstream palette of its own.
+/// PanahGozar design tokens — «گذرگاه / جاده شبانه» (night road / gateway),
+/// in the logo kit's colours: midnight navy #0E1B33, cool blue #2F5FD0 and
+/// cyan #4FB6C8 (cyan is an accent on navy only, per the kit). Every screen
+/// reads these through the theme; nothing keeps an upstream palette.
 abstract final class PanahTokens {
-  // Night surfaces
-  static const night = Color(0xFF03150F);
-  static const nightDeep = Color(0xFF06231A);
-  static const nightCard = Color(0xFF0A2E22);
-  static const nightCardHigh = Color(0xFF0E3B2C);
-  static const nightLine = Color(0xFF1D4A3A);
+  // Night surfaces (navy family; nightDeep is the kit navy itself)
+  static const night = Color(0xFF081120);
+  static const nightDeep = Color(0xFF0E1B33);
+  static const nightCard = Color(0xFF14263F);
+  static const nightCardHigh = Color(0xFF1B3153);
+  static const nightLine = Color(0xFF2A4470);
 
-  // Brand
-  static const emerald = Color(0xFF0E9F6E);
-  static const emeraldDeep = Color(0xFF0B7A55);
-  static const emeraldDark = Color(0xFF0B6B4F);
-  static const mint = Color(0xFF34D399);
-  static const mintSoft = Color(0xFF6EE7B7);
-  static const lime = Color(0xFFA3E635);
+  // Brand (logo kit)
+  static const navy = Color(0xFF0E1B33);
+  static const blue = Color(0xFF2F5FD0);
+  static const blueDeep = Color(0xFF2450B4);
+  static const blueDark = Color(0xFF1D4396);
+  static const blueSoft = Color(0xFF7FA6E8);
+  static const cyan = Color(0xFF4FB6C8);
+  static const cyanSoft = Color(0xFF8FD3DE);
 
   // Text on night
-  static const onNight = Color(0xFFECFDF5);
-  static const onNightMuted = Color(0xFFA7C4B8);
+  static const onNight = Color(0xFFF2F7FF);
+  static const onNightMuted = Color(0xFFB9C9E2);
 
-  // Light surfaces (cream road at dawn, same greens)
-  static const cream = Color(0xFFF2FBF6);
-  static const creamCard = Color(0xFFFFFFFF);
-  static const creamLine = Color(0xFFCDEEDD);
-  static const onCream = Color(0xFF06231A);
-  static const onCreamMuted = Color(0xFF3D5C50);
+  // Light surfaces (pale blue paper, same navy/blue)
+  static const paper = Color(0xFFF4F8FF);
+  static const paperCard = Color(0xFFFFFFFF);
+  static const paperLine = Color(0xFFD3E0F2);
+  static const onPaper = Color(0xFF0E1B33);
+  static const onPaperMuted = Color(0xFF43597A);
 
   static const amber = Color(0xFFE3A63A);
   static const error = Color(0xFFB3261E);
@@ -44,10 +45,10 @@ abstract final class PanahTokens {
   // road, a specular top highlight and a bright rim. Real backdrop blur is
   // reserved for a few static surfaces (nav, sheets, login card); scrolling
   // lists use the same gradient without blur so weak phones stay smooth.
-  static const glassBlurSigma = 16.0;
-  static const glassRimDark = Color(0x59FFFFFF); // white 35%
+  static const glassBlurSigma = 18.0;
+  static const glassRimDark = Color(0x73FFFFFF); // white 45%
   static const glassRimLight = Color(0xB3FFFFFF); // white 70%
-  static const glassHighlightDark = Color(0x14FFFFFF); // white 8%
+  static const glassHighlightDark = Color(0x24FFFFFF); // white 14%
   static const glassHighlightLight = Color(0x8CFFFFFF); // white 55%
 }
 
@@ -58,8 +59,8 @@ class ConnectionButtonTheme extends ThemeExtension<ConnectionButtonTheme> {
   final Color? connectedColor;
 
   static const ConnectionButtonTheme light = ConnectionButtonTheme(
-    idleColor: PanahTokens.emeraldDark,
-    connectedColor: PanahTokens.emeraldDeep,
+    idleColor: PanahTokens.blueDark,
+    connectedColor: PanahTokens.blue,
   );
 
   @override

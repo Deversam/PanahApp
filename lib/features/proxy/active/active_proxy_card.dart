@@ -81,7 +81,8 @@ class ActiveProxyFooter extends HookConsumerWidget with InfraLogger {
     if (card == null) {
       return const SizedBox.shrink();
     }
-    return Card(margin: const EdgeInsets.all(16), clipBehavior: Clip.antiAlias, child: _Steps(card));
+    // Hosted in a PanahGlassSurface on the home page: real blurred glass.
+    return Card(margin: EdgeInsets.zero, color: Colors.transparent, elevation: 0, clipBehavior: Clip.antiAlias, child: _Steps(card));
   }
 }
 
@@ -988,7 +989,7 @@ class _FinalIpSwapState extends ConsumerState<_FinalIpSwap> {
     final t = ref.watch(translationsProvider).requireValue;
     final theme = Theme.of(context);
     // the QR dialog's green: M3 has no success role
-    final green = theme.brightness == Brightness.dark ? Colors.green.shade300 : Colors.green.shade800;
+    final green = theme.brightness == Brightness.dark ? const Color(0xFF8FD3DE) : const Color(0xFF2450B4);
     const duration = Duration(milliseconds: 300);
     Widget slot(Widget child, {required bool visible, required Offset hiddenOffset}) => IgnorePointer(
       ignoring: !visible,

@@ -156,7 +156,7 @@ class IntroPage extends HookConsumerWidget with PresLogger {
                         tap: (text) => TextSpan(
                           text: text,
                           style: TextStyle(
-                            color: focusStates[IntroConst.termsAndConditionsKey]!.value ? const Color(0xFF34D399) : const Color(0xFF0B7A55),
+                            color: focusStates[IntroConst.termsAndConditionsKey]!.value ? const Color(0xFF4FB6C8) : const Color(0xFF2F5FD0),
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {
@@ -188,7 +188,7 @@ class IntroPage extends HookConsumerWidget with PresLogger {
                         tap_source: (text) => TextSpan(
                           text: text,
                           style: TextStyle(
-                            color: focusStates[IntroConst.githubKey]!.value ? const Color(0xFF34D399) : const Color(0xFF0B7A55),
+                            color: focusStates[IntroConst.githubKey]!.value ? const Color(0xFF4FB6C8) : const Color(0xFF2F5FD0),
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {
@@ -198,7 +198,7 @@ class IntroPage extends HookConsumerWidget with PresLogger {
                         tap_license: (text) => TextSpan(
                           text: text,
                           style: TextStyle(
-                            color: focusStates[IntroConst.githubKey]!.value ? const Color(0xFF34D399) : const Color(0xFF0B7A55),
+                            color: focusStates[IntroConst.githubKey]!.value ? const Color(0xFF4FB6C8) : const Color(0xFF2F5FD0),
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {

@@ -46,7 +46,7 @@ Color uploadSpeedColor(BuildContext context, int bytesPerSecond) {
   final value = bytesPerSecond * 8 / 1e6;
   final dark = Theme.of(context).brightness == Brightness.dark;
   return switch (value) {
-    >= 10 => dark ? Colors.lightGreen : Colors.green,
+    >= 10 => dark ? const Color(0xFF4FB6C8) : const Color(0xFF2F5FD0),
     >= 2 => dark ? Colors.orange : Colors.deepOrangeAccent,
     _ => dark ? Colors.redAccent : Colors.red,
   };

@@ -107,7 +107,12 @@ class AboutPage extends HookConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset('assets/images/panahgozar_logo.png', width: 88, height: 64),
+                  Image.asset(
+                    Theme.of(context).brightness == Brightness.dark
+                        ? 'assets/images/panahgozar_wordmark_dark.png'
+                        : 'assets/images/panahgozar_wordmark_light.png',
+                    width: 168,
+                  ),
                   const Gap(16),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

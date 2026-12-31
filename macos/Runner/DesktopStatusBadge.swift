@@ -3,7 +3,7 @@ import AppKit
 /// The Dock icon tells the connection's status by the color of its logo (DesktopBadgeStatus in Dart).
 /// - none: disconnected — the real app icon
 /// - pending: on the way, or connected with no proxy that answers — amber
-/// - ok: connected with a valid ping — green
+/// - ok: connected with a valid ping — cyan (the logo road)
 /// - error: the connection failed — red
 enum DesktopStatusBadge {
   private static var cleanIcon: NSImage?
@@ -18,7 +18,7 @@ enum DesktopStatusBadge {
 
       switch status {
       case "ok":
-        NSApp.applicationIconImage = icon(status, red: 0x44, green: 0xA3, blue: 0x34)
+        NSApp.applicationIconImage = icon(status, red: 0x4F, green: 0xB6, blue: 0xC8)
       case "pending":
         NSApp.applicationIconImage = icon(status, red: 0xDD, green: 0x85, blue: 0x00)
       case "error":
@@ -58,7 +58,7 @@ enum DesktopStatusBadge {
 
   private static var icons: [String: NSImage] = [:]
 
-  /// The app icon with its logo in this color instead of blue. The rest, white and the grays of its
+  /// The app icon with its road in this color instead of cyan. The rest, navy and white,
   /// shading, stays as it is. It has 512 pixels, twice what the largest Dock shows on a Retina
   /// screen, whichever screen the app is on.
   private static func icon(_ status: String, red: Double, green: Double, blue: Double) -> NSImage {
@@ -83,14 +83,15 @@ enum DesktopStatusBadge {
       in: NSRect(x: 0, y: 0, width: pixels, height: pixels), from: .zero, operation: .sourceOver, fraction: 1)
     NSGraphicsContext.restoreGraphicsState()
 
-    // How blue a pixel is, 0 for a gray and 1 for the logo (#455FE9), tells how much it gets of the
-    // change to the new color, so the logo's soft edges blend as before.
-    let logo = (red: 69.0, green: 95.0, blue: 233.0)
+    // How cyan a pixel is, 0 for the navy/white of the icon and 1 for the
+    // logo road (#4FB6C8), tells how much it gets of the change to the new
+    // color, so the road's soft edges blend as before.
+    let logo = (red: 79.0, green: 182.0, blue: 200.0)
     let bytes = data.assumingMemoryBound(to: UInt8.self)
     for y in 0..<pixels {
       for x in 0..<pixels {
         let pixel = bytes + y * context.bytesPerRow + x * 4
-        let blueness = (Double(pixel[2]) - Double(pixel[0])) / (logo.blue - logo.red)
+        let blueness = (Double(pixel[1]) - Double(pixel[0])) / (logo.green - logo.red)
         if blueness <= 0 { continue }
         // the colors are multiplied by alpha, so none is above it
         let alpha = Double(pixel[3])

@@ -183,6 +183,8 @@ flutter:
     - assets/images/tray_icon.ico
     - assets/images/tray_icon.png
     - assets/images/panahgozar_logo.png
+    - assets/images/panahgozar_wordmark_dark.png
+    - assets/images/panahgozar_wordmark_light.png
     - assets/images/tray_icon_dark.ico
     - assets/images/tray_icon_dark.png
     - assets/images/tray_icon_connected.ico
@@ -251,13 +253,13 @@ flutter_gen:
 # Android: LaunchTheme and NormalTheme show res/drawable/splash_window.xml (the logo on
 # @color/splash_background) until Flutter's first frame; keep it there when regenerating.
 flutter_native_splash:
-  color: "#0A0E18"
-  color_dark: "#0A0E18"
+  color: "#0E1B33"
+  color_dark: "#0E1B33"
   image: assets/images/source/ic_launcher_splash.png
   android_gravity: center
   android_12:
-    color: "#0A0E18"
-    color_dark: "#0A0E18"
+    color: "#0E1B33"
+    color_dark: "#0E1B33"
     image: assets/images/source/ic_launcher_foreground.png
 
 ffigen:

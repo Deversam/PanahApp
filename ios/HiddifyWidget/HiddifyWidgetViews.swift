@@ -190,10 +190,10 @@ struct WidgetData {
 
 // MARK: - Look
 
-/// The app's colors (lib/core/theme, ConnectionButton): its Material scheme from the brand blue,
-/// and the colors of the Hi mark on the connect button.
+/// The app's colors (lib/core/theme, ConnectionButton): the logo kit's navy/blue/cyan,
+/// and the colors of the arch mark on the connect button.
 enum Palette {
-    static let brand = Color(hex: 0x455FE9)
+    static let brand = Color(hex: 0x2F5FD0)
     static let good = Color(hex: 0x2EAD4B)
     static let mid = Color(hex: 0xF29D0C)
     static let bad = Color(hex: 0xE5484D)
@@ -204,30 +204,30 @@ enum Palette {
         /// top and bottom of the mark: the app lights its mark from above
         var colors: [Color] {
             switch self {
-            case .off: return [Color(hex: 0x4A4D8B), Color(hex: 0x4A4D8B)]
-            case .busy: return [Color(hex: 0x5B74F2), Color(hex: 0x455FE9)]
-            case .on: return [Color(hex: 0x5DBB4F), Color(hex: 0x3E9A33)]
+            case .off: return [Color(hex: 0x43597A), Color(hex: 0x43597A)]
+            case .busy: return [Color(hex: 0x7FA6E8), Color(hex: 0x2F5FD0)]
+            case .on: return [Color(hex: 0x4FB6C8), Color(hex: 0x2E7F92)]
             case .degraded: return [Color(hex: 0xEDB650), Color(hex: 0xE3A63A)]
             case .error: return [Color(hex: 0xF26B70), Color(hex: 0xE53935)]
             }
         }
     }
 
-    static func surface(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x121318) : Color(hex: 0xFBF8FF) }
-    static func card(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x1F1F25) : .white }
-    static func outline(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x90909A) : Color(hex: 0x767680) }
-    static func pill(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x292A2F) : Color(hex: 0xEFEDF4) }
-    static func primary(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0xBAC3FF) : Color(hex: 0x4A57A9) }
-    static func track(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x343F86).opacity(0.6) : Color(hex: 0xDDE1FF) }
+    static func surface(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x081120) : Color(hex: 0xF4F8FF) }
+    static func card(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x14263F) : .white }
+    static func outline(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x5F7CA6) : Color(hex: 0x7288A8) }
+    static func pill(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x1B3153) : Color(hex: 0xEAF1FC) }
+    static func primary(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x4FB6C8) : Color(hex: 0x2450B4) }
+    static func track(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x1D3560).opacity(0.6) : Color(hex: 0xDCE9FA) }
     // as Android's widget_colors.xml
     static func cardStroke(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x2A2A31) : Color(hex: 0xE3E1EC) }
-    static func actionOn(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x343F86) : Color(hex: 0xDDE1FF) }
-    static func secondary(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0xC7C5D0) : Color(hex: 0x46464F) }
-    static func updateOk(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x1F3B24) : Color(hex: 0xDDF3E0) }
+    static func actionOn(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x1D3560) : Color(hex: 0xDCE9FA) }
+    static func secondary(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0xB9C9E2) : Color(hex: 0x43597A) }
+    static func updateOk(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x173A4A) : Color(hex: 0xD6F0F5) }
     static func updateFailed(_ s: ColorScheme) -> Color { s == .dark ? Color(hex: 0x5C1A16) : Color(hex: 0xFFDAD6) }
     /// The widget's glass, lighter at the top (Android's widget_bg; a widget here is opaque).
     static func glass(_ s: ColorScheme) -> LinearGradient {
-        LinearGradient(colors: s == .dark ? [Color(hex: 0x2A2B33), Color(hex: 0x121318)] : [.white, Color(hex: 0xF2F0F8)],
+        LinearGradient(colors: s == .dark ? [Color(hex: 0x14263F), Color(hex: 0x081120)] : [.white, Color(hex: 0xEAF1FC)],
                        startPoint: .top, endPoint: .bottom)
     }
     /// The button's face: white in both themes, as in the app.

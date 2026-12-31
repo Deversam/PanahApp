@@ -304,7 +304,7 @@ class _Header extends ConsumerWidget {
       Status.RECONNECTING => (t.pages.proxies.status.reconnecting, dark ? Colors.orange : Colors.deepOrange),
       // an invalid config never carries traffic, though a core may still call it ready
       _ when proxy.status == Status.FAILED || proxy.isInvalid => (t.pages.proxies.status.failed, s.error),
-      _ => (t.pages.proxies.status.ready, dark ? Colors.lightGreen : Colors.green.shade700),
+      _ => (t.pages.proxies.status.ready, dark ? const Color(0xFF4FB6C8) : const Color(0xFF2450B4)),
     };
     return Row(
       children: [
@@ -566,7 +566,7 @@ class _Speeds extends ConsumerWidget {
     final pingCached = proxy.urlTestDelay == 0 && proxy.sortDelay > 0;
     final delay = pingCached ? proxy.sortDelay : proxy.urlTestDelay;
     final pingColor = switch (delay) {
-      < 800 => dark ? Colors.lightGreen : Colors.green,
+      < 800 => dark ? const Color(0xFF4FB6C8) : const Color(0xFF2F5FD0),
       < 1500 => dark ? Colors.orange : Colors.deepOrangeAccent,
       _ => dark ? Colors.redAccent : Colors.red,
     };

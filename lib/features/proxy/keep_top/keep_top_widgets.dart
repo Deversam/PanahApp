@@ -153,7 +153,7 @@ class KeepTopFooter extends HookConsumerWidget {
     final tested = testedCounts(proxies);
     // the big figure: while testing, how many are left to test; then how many run
     final shown = picking ? max(0, total - tested.working - tested.failing) : running;
-    final good = theme.brightness == Brightness.dark ? const Color(0xFF81C784) : const Color(0xFF2E7D32);
+    final good = theme.brightness == Brightness.dark ? const Color(0xFF4FB6C8) : const Color(0xFF2450B4);
     // a full test of every proxy, the ones at rest too, which the core loads a few at a time for
     // it: not the quick one of the pick, which stops at the ones slower the last time. One at rest
     // that answers faster than the slowest one running, or while there is room, takes its place

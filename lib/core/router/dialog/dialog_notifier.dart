@@ -24,6 +24,7 @@ import 'package:hiddify/core/router/dialog/widgets/telegram_channel_dialog.dart'
 import 'package:hiddify/core/router/dialog/widgets/unknown_domains_warning_dialog.dart';
 import 'package:hiddify/core/router/dialog/widgets/window_closing_dialog.dart';
 import 'package:hiddify/core/router/go_router/go_router_notifier.dart';
+import 'package:hiddify/core/widget/panah_glass.dart';
 import 'package:hiddify/features/app_update/model/remote_version_entity.dart';
 import 'package:hiddify/features/chain/model/chain_enum.dart';
 import 'package:hiddify/features/common/qr_code_dialog.dart';
@@ -71,7 +72,16 @@ class DialogNotifier extends _$DialogNotifier {
     // ref.read(popupCountNotifierProvider.notifier).increase();
     return await Navigator.of(context)
         .push<T>(
-          DialogRoute(context: context, barrierDismissible: barrierDismissible, builder: (context) => child),
+          DialogRoute(
+            context: context,
+            barrierDismissible: barrierDismissible,
+            // Real liquid glass: the page behind the dialog is blurred
+            // and saturated; the dialog surface itself is translucent.
+            builder: (context) => Stack(
+              fit: StackFit.expand,
+              children: [const PanahGlassBackdrop(sigma: 12), child],
+            ),
+          ),
         )
         .then((value) {
           // ref.read(popupCountNotifierProvider.notifier).decrease();

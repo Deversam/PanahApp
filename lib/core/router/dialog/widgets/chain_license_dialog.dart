@@ -52,7 +52,7 @@ class ChainLicenseDialog extends HookConsumerWidget {
         ? t.dialogs.warpLicense.description(
             tos: (text) => TextSpan(
               text: text,
-              style: TextStyle(color: focusStates[termsKey]!.value ? Colors.green : Colors.blue),
+              style: TextStyle(color: focusStates[termsKey]!.value ? const Color(0xFF2F5FD0) : Colors.blue),
               recognizer: TapGestureRecognizer()
                 ..onTap = () async {
                   await UriUtils.tryLaunch(Uri.parse(WarpConst.url[termsKey]!));
@@ -60,7 +60,7 @@ class ChainLicenseDialog extends HookConsumerWidget {
             ),
             privacy: (text) => TextSpan(
               text: text,
-              style: TextStyle(color: focusStates[privacyKey]!.value ? Colors.green : Colors.blue),
+              style: TextStyle(color: focusStates[privacyKey]!.value ? const Color(0xFF2F5FD0) : Colors.blue),
               recognizer: TapGestureRecognizer()
                 ..onTap = () async {
                   await UriUtils.tryLaunch(Uri.parse(WarpConst.url[privacyKey]!));
@@ -71,7 +71,7 @@ class ChainLicenseDialog extends HookConsumerWidget {
             tos: (text) => TextSpan(
               text: text,
               style: TextStyle(
-                color: focusStates[termsKey]!.value ? Colors.green : Colors.blue,
+                color: focusStates[termsKey]!.value ? const Color(0xFF2F5FD0) : Colors.blue,
                 fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
               ),
@@ -83,7 +83,7 @@ class ChainLicenseDialog extends HookConsumerWidget {
             privacy: (text) => TextSpan(
               text: text,
               style: TextStyle(
-                color: focusStates[privacyKey]!.value ? Colors.green : Colors.blue,
+                color: focusStates[privacyKey]!.value ? const Color(0xFF2F5FD0) : Colors.blue,
                 fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
               ),

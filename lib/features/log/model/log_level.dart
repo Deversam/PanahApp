@@ -28,7 +28,7 @@ enum LogLevel {
   Color? get color => switch (this) {
     trace => Colors.lightBlueAccent,
     debug => Colors.grey,
-    info => Colors.lightGreen,
+    info => const Color(0xFF4FB6C8),
     warn => Colors.orange,
     error => Colors.redAccent,
     fatal => Colors.red,
