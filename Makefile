@@ -297,6 +297,16 @@ android-apk-release:
 	  --build-target-platform=android-arm,android-arm64,android-x64 \
 	  --build-dart-define=sentry_dsn=$(SENTRY_DSN) --build-dart-define=commit=$(APP_COMMIT) --build-dart-define=commit_date=$(APP_COMMIT_DATE) --build-dart-define=beta=$(APP_BETA) --build-dart-define=panahgozar_release=$(GITHUB_RUN_NUMBER)
 	ls -R build/app/outputs
+	# Per-processor APKs + universal: Gradle ABI splits emit
+	# app-<abi>-release.apk (arm64-v8a, armeabi-v7a, x86_64) plus
+	# app-release.apk (universal, all ABIs). Copy them where CI
+	# collects dist/*/*.apk so each ABI ships separately.
+	mkdir -p dist/panahgozar-abi
+	cp build/app/outputs/apk/release/app-arm64-v8a-release.apk dist/panahgozar-abi/PanahGozar-Android-arm64-v8a.apk
+	cp build/app/outputs/apk/release/app-armeabi-v7a-release.apk dist/panahgozar-abi/PanahGozar-Android-armeabi-v7a.apk
+	cp build/app/outputs/apk/release/app-x86_64-release.apk dist/panahgozar-abi/PanahGozar-Android-x86_64.apk
+	cp build/app/outputs/apk/release/app-release.apk dist/panahgozar-abi/PanahGozar-Android-universal.apk
+	ls -lh dist/panahgozar-abi
 
 android-aab-release:
 	fastforge package \
