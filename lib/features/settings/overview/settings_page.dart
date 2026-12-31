@@ -1,6 +1,7 @@
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/notification/in_app_notification_controller.dart';
+import 'package:hiddify/core/widget/panah_mark.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
@@ -146,8 +147,39 @@ class SettingsPage extends HookConsumerWidget {
         ],
       ),
       body: ListView(
+        padding: const EdgeInsets.only(bottom: 24),
         children: [
-          // TipCard(message: t.settings.experimentalMsg),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+              child: Row(
+                children: [
+                  const PanahMark(size: 44),
+                  const Gap(14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          Localizations.localeOf(context).languageCode == 'fa' ? 'گذرگاه تو، تنظیمات تو' : 'Your gateway, your settings',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        Text(
+                          Localizations.localeOf(context).languageCode == 'fa'
+                              ? 'بهترین سرور و آپدیت سرویس‌ها خودکار انجام می‌شود.'
+                              : 'Best server and service updates happen automatically.',
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const Gap(8),
           SettingsSection(
             title: t.pages.settings.general.title,
             icon: Icons.layers_rounded,
@@ -277,12 +309,23 @@ class SettingsSection extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      subtitle: subtitle,
-      trailing: trailing ?? const Icon(Icons.chevron_right_rounded),
-      onTap: onTap ?? () => context.go(namedLocation!),
+    final theme = Theme.of(context);
+    return Card(
+      child: ListTile(
+        leading: Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            color: theme.colorScheme.primaryContainer.withValues(alpha: .65),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(22), bottom: Radius.circular(14)),
+          ),
+          child: Icon(icon, color: theme.colorScheme.primary),
+        ),
+        title: Text(title),
+        subtitle: subtitle,
+        trailing: trailing ?? const Icon(Icons.chevron_right_rounded),
+        onTap: onTap ?? () => context.go(namedLocation!),
+      ),
     );
   }
 }

@@ -11,6 +11,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
+import 'package:hiddify/core/widget/panah_background.dart';
 import 'package:hiddify/features/panahgozar_login/subscription_mirrors.dart';
 import 'package:hiddify/features/profile/notifier/profile_notifier.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -200,20 +201,10 @@ class PanahgozarLoginPage extends HookConsumerWidget {
       await _importAndEnter(ref, mirrors);
     });
 
-    final isDark = theme.brightness == Brightness.dark;
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        body: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: isDark
-                  ? const [Color(0xFF0B3D2C), Color(0xFF06231A), Color(0xFF03150F)]
-                  : const [Color(0xFFE7F8F0), Color(0xFFCDEEDD), Color(0xFFA9DFC6)],
-            ),
-          ),
+        body: PanahNightRoadBackground(
           child: SafeArea(
             child: Center(
               child: SingleChildScrollView(
@@ -222,15 +213,17 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                   constraints: const BoxConstraints(maxWidth: 420),
                   child: Card(
                     elevation: 0,
-                    color: theme.colorScheme.surface.withValues(alpha: .92),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                    color: theme.colorScheme.surfaceContainer.withValues(alpha: .94),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(top: Radius.circular(120), bottom: Radius.circular(32)),
+                    ),
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+                      padding: const EdgeInsets.fromLTRB(26, 34, 26, 22),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Image.asset('assets/images/panahgozar_logo.png', height: 120),
+                          Image.asset('assets/images/panahgozar_logo.png', height: 104),
                           const SizedBox(height: 8),
                           Text(
                             'پناه‌گذر',
@@ -250,8 +243,6 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                             decoration: const InputDecoration(
                               labelText: 'نام کاربری',
                               prefixIcon: Icon(Icons.person_outline_rounded),
-                              filled: true,
-                              border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -264,8 +255,6 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                             decoration: InputDecoration(
                               labelText: 'رمز عبور',
                               prefixIcon: const Icon(Icons.lock_outline_rounded),
-                              filled: true,
-                              border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
                               suffixIcon: IconButton(
                                 icon: Icon(obscure.value ? Icons.visibility_off_rounded : Icons.visibility_rounded),
                                 onPressed: () => obscure.value = !obscure.value,
@@ -279,10 +268,7 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                           const SizedBox(height: 16),
                           FilledButton(
                             onPressed: busy.value ? null : login,
-                            style: FilledButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                            ),
+                            style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 17)),
                             child: busy.value
                                 ? const SizedBox(
                                     width: 22,
@@ -304,8 +290,6 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                               maxLines: 3,
                               decoration: const InputDecoration(
                                 labelText: 'لینک اشتراک',
-                                filled: true,
-                                border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
                               ),
                             ),
                             const SizedBox(height: 12),

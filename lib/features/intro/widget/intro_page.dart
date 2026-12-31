@@ -11,6 +11,7 @@ import 'package:hiddify/core/localization/locale_preferences.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/model/constants.dart';
 import 'package:hiddify/core/model/region.dart';
+import 'package:hiddify/core/widget/panah_background.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/features/common/general_pref_tiles.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
@@ -96,7 +97,8 @@ class IntroPage extends HookConsumerWidget with PresLogger {
     }, []);
 
     return Scaffold(
-      body: Center(
+      body: PanahNightRoadBackground(
+        child: Center(
         child: ScrollConfiguration(
           behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
           child: SingleChildScrollView(
@@ -154,7 +156,7 @@ class IntroPage extends HookConsumerWidget with PresLogger {
                         tap: (text) => TextSpan(
                           text: text,
                           style: TextStyle(
-                            color: focusStates[IntroConst.termsAndConditionsKey]!.value ? Colors.green : Colors.blue,
+                            color: focusStates[IntroConst.termsAndConditionsKey]!.value ? const Color(0xFF34D399) : const Color(0xFF0B7A55),
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {
@@ -186,7 +188,7 @@ class IntroPage extends HookConsumerWidget with PresLogger {
                         tap_source: (text) => TextSpan(
                           text: text,
                           style: TextStyle(
-                            color: focusStates[IntroConst.githubKey]!.value ? Colors.green : Colors.blue,
+                            color: focusStates[IntroConst.githubKey]!.value ? const Color(0xFF34D399) : const Color(0xFF0B7A55),
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {
@@ -196,7 +198,7 @@ class IntroPage extends HookConsumerWidget with PresLogger {
                         tap_license: (text) => TextSpan(
                           text: text,
                           style: TextStyle(
-                            color: focusStates[IntroConst.githubKey]!.value ? Colors.green : Colors.blue,
+                            color: focusStates[IntroConst.githubKey]!.value ? const Color(0xFF34D399) : const Color(0xFF0B7A55),
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () async {
@@ -218,6 +220,7 @@ class IntroPage extends HookConsumerWidget with PresLogger {
             ),
           ),
         ),
+        ),
       ),
       // In the bottom bar, not floating over the body: on a short screen (Android 7 at 360x640 dp) a
       // floating button covered the footer text, which the body can only scroll clear of by hand.
@@ -231,7 +234,7 @@ class IntroPage extends HookConsumerWidget with PresLogger {
             child: FloatingActionButton.extended(
               icon: isStarting.value
                   ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator())
-                  : const Icon(Icons.rocket_launch_rounded),
+                  : const Icon(Icons.route_rounded),
               label: Text(t.common.start, style: theme.textTheme.titleMedium),
               onPressed: () async {
                 if (isStarting.value) return;

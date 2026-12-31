@@ -5,22 +5,22 @@ import 'package:hiddify/gen/fonts.gen.dart';
 import 'package:hiddify/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// PanahGozar theme — «گذرگاه / جاده شبانه».
+///
+/// The whole app is skinned from here: night-green surfaces, emerald/mint/lime
+/// brand, gateway-arch radii (26 cards, 32 sheets, pill buttons/chips) and
+/// heavy Persian-friendly type. Screens do not invent their own palette, so
+/// home, login, servers, settings, stats, dialogs and sheets all read as one
+/// PanahGozar product instead of a recolored upstream client.
 class AppTheme {
   AppTheme(this.mode, this.fontFamily);
   final AppThemeMode mode;
   final String? fontFamily;
 
-  /// Fonts tried, before the system's, for what a style's own font has no glyph for: the app's font,
-  /// so Persian in a text with another font (monospace) is still Shabnam, then the flag font, so a
-  /// flag emoji is the same on every platform and Iran's is the lion and sun. Its line box fits in
-  /// the app font's: a flag does not make a line taller.
   static final List<String> fontFamilyFallback = fontFamilyFallbackFor(
     apple: PlatformUtils.isIOS || PlatformUtils.isMacOS,
   );
 
-  /// [fontFamilyFallback] with the flag font the platform draws: iOS and macOS need the flags in
-  /// another table, which puts them too high on Windows (tool/emoji_sbix). A browser on an Apple
-  /// device draws as the other platforms do.
   @visibleForTesting
   static List<String> fontFamilyFallbackFor({required bool apple}) => [
     'Vazirmatn',
@@ -28,30 +28,310 @@ class AppTheme {
     if (apple) FontFamily.emojiApple else FontFamily.emoji,
   ];
 
-  ThemeData lightTheme(ColorScheme? lightColorScheme) {
-    // PanahGozar emerald identity: always the brand green, not the system accent.
-    final ColorScheme scheme = ColorScheme.fromSeed(seedColor: const Color(0xFF0E9F6E));
-    return ThemeData(
+  ThemeData lightTheme(ColorScheme? lightColorScheme) => _build(dark: false);
+
+  ThemeData darkTheme(ColorScheme? darkColorScheme) => _build(dark: true);
+
+  ThemeData _build({required bool dark}) {
+    final scheme = dark ? _darkScheme : _lightScheme;
+    final base = ThemeData(
       useMaterial3: true,
+      brightness: dark ? Brightness.dark : Brightness.light,
       colorScheme: scheme,
       fontFamily: fontFamily,
       fontFamilyFallback: fontFamilyFallback,
+    );
+    final text = base.textTheme.copyWith(
+      displaySmall: base.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w800, height: 1.25),
+      headlineMedium: base.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800, height: 1.3),
+      headlineSmall: base.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800, height: 1.35),
+      titleLarge: base.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, height: 1.35),
+      titleMedium: base.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, height: 1.4),
+      titleSmall: base.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, height: 1.4),
+      bodyLarge: base.textTheme.bodyLarge?.copyWith(height: 1.55),
+      bodyMedium: base.textTheme.bodyMedium?.copyWith(height: 1.55),
+      bodySmall: base.textTheme.bodySmall?.copyWith(height: 1.5),
+      labelLarge: base.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+    );
+    const pill = StadiumBorder();
+    final cardShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(PanahTokens.radiusCard),
+      side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .55)),
+    );
+    return base.copyWith(
+      scaffoldBackgroundColor: dark && mode.trueBlack ? Colors.black : scheme.surface,
+      textTheme: text,
       extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
+      appBarTheme: AppBarThemeData(
+        backgroundColor: Colors.transparent,
+        foregroundColor: scheme.onSurface,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: text.titleLarge?.copyWith(color: scheme.onSurface),
+        iconTheme: IconThemeData(color: scheme.primary),
+      ),
+      cardTheme: CardThemeData(
+        color: scheme.surfaceContainer,
+        elevation: 0,
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        shape: cardShape,
+        clipBehavior: Clip.antiAlias,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          minimumSize: const Size(64, 54),
+          padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14),
+          shape: pill,
+          textStyle: text.labelLarge?.copyWith(fontSize: 16),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          elevation: 0,
+          minimumSize: const Size(64, 54),
+          padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14),
+          shape: pill,
+          textStyle: text.labelLarge?.copyWith(fontSize: 16),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: scheme.primary,
+          minimumSize: const Size(64, 52),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+          shape: pill,
+          side: BorderSide(color: scheme.primary.withValues(alpha: .65), width: 1.4),
+          textStyle: text.labelLarge,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: scheme.primary, shape: pill, textStyle: text.labelLarge),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          foregroundColor: scheme.primary,
+          backgroundColor: scheme.primaryContainer.withValues(alpha: dark ? .45 : .65),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationThemeData(
+        filled: true,
+        fillColor: scheme.surfaceContainerHigh,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(PanahTokens.radiusInput),
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(PanahTokens.radiusInput),
+          borderSide: BorderSide(color: scheme.outlineVariant),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(PanahTokens.radiusInput),
+          borderSide: BorderSide(color: scheme.primary, width: 1.8),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(PanahTokens.radiusInput),
+          borderSide: BorderSide(color: scheme.error, width: 1.4),
+        ),
+        labelStyle: TextStyle(color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600),
+        prefixIconColor: scheme.primary,
+        suffixIconColor: scheme.onSurfaceVariant,
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: scheme.surfaceContainerHigh,
+        selectedColor: scheme.primaryContainer,
+        checkmarkColor: scheme.onPrimaryContainer,
+        labelStyle: text.labelLarge?.copyWith(color: scheme.onSurface),
+        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .6)),
+        shape: pill,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: scheme.surfaceContainer,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        titleTextStyle: text.titleLarge?.copyWith(color: scheme.onSurface),
+        contentTextStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: scheme.surfaceContainer,
+        elevation: 0,
+        showDragHandle: true,
+        dragHandleColor: scheme.primary.withValues(alpha: .55),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(PanahTokens.radiusSheet)),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        height: 74,
+        backgroundColor: scheme.surfaceContainer,
+        indicatorColor: scheme.primaryContainer,
+        indicatorShape: pill,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => text.labelMedium?.copyWith(
+            fontWeight: states.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w600,
+            color: states.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant,
+          ),
+        ),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: scheme.surfaceContainer,
+        indicatorColor: scheme.primaryContainer,
+        indicatorShape: pill,
+        selectedIconTheme: IconThemeData(color: scheme.primary),
+        unselectedIconTheme: IconThemeData(color: scheme.onSurfaceVariant),
+        selectedLabelTextStyle: text.labelLarge?.copyWith(color: scheme.primary),
+        unselectedLabelTextStyle: text.labelMedium?.copyWith(color: scheme.onSurfaceVariant),
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+        iconColor: scheme.primary,
+        titleTextStyle: text.titleSmall?.copyWith(color: scheme.onSurface),
+        subtitleTextStyle: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? scheme.onPrimary : scheme.onSurfaceVariant,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? scheme.primary : scheme.surfaceContainerHighest,
+        ),
+        trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
+      ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: scheme.primary,
+        thumbColor: scheme.primary,
+        inactiveTrackColor: scheme.surfaceContainerHighest,
+        overlayColor: scheme.primary.withValues(alpha: .14),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.primary,
+        linearTrackColor: scheme.surfaceContainerHighest,
+        circularTrackColor: scheme.surfaceContainerHighest,
+      ),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant.withValues(alpha: .55), thickness: 1, space: 1),
+      tabBarTheme: TabBarThemeData(
+        labelColor: scheme.primary,
+        unselectedLabelColor: scheme.onSurfaceVariant,
+        labelStyle: text.labelLarge,
+        indicator: UnderlineTabIndicator(borderSide: BorderSide(color: scheme.primary, width: 3)),
+        dividerColor: Colors.transparent,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          shape: pill,
+          selectedBackgroundColor: scheme.primaryContainer,
+          selectedForegroundColor: scheme.onPrimaryContainer,
+          foregroundColor: scheme.onSurfaceVariant,
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: dark ? PanahTokens.nightCardHigh : PanahTokens.nightDeep,
+        contentTextStyle: text.bodyMedium?.copyWith(color: PanahTokens.onNight),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: scheme.surfaceContainer,
+        elevation: 2,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        textStyle: text.bodyMedium?.copyWith(color: scheme.onSurface),
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(color: PanahTokens.nightDeep, borderRadius: BorderRadius.circular(12)),
+        textStyle: text.bodySmall?.copyWith(color: PanahTokens.onNight),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+        elevation: 2,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
     );
   }
 
-  ThemeData darkTheme(ColorScheme? darkColorScheme) {
-    final ColorScheme scheme =
-        ColorScheme.fromSeed(seedColor: const Color(0xFF0E9F6E), brightness: Brightness.dark);
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: scheme,
-      scaffoldBackgroundColor: mode.trueBlack ? Colors.black : scheme.surface,
-      fontFamily: fontFamily,
-      fontFamilyFallback: fontFamilyFallback,
-      extensions: const <ThemeExtension<dynamic>>{ConnectionButtonTheme.light},
-    );
-  }
+  static const _darkScheme = ColorScheme(
+    brightness: Brightness.dark,
+    primary: PanahTokens.mint,
+    onPrimary: PanahTokens.night,
+    primaryContainer: Color(0xFF0E4A36),
+    onPrimaryContainer: Color(0xFFA7F3D0),
+    secondary: PanahTokens.lime,
+    onSecondary: PanahTokens.night,
+    secondaryContainer: Color(0xFF2A4413),
+    onSecondaryContainer: Color(0xFFD9F99D),
+    tertiary: PanahTokens.mintSoft,
+    onTertiary: PanahTokens.night,
+    tertiaryContainer: Color(0xFF134E3A),
+    onTertiaryContainer: Color(0xFFA7F3D0),
+    error: Color(0xFFFFB4AB),
+    onError: Color(0xFF690005),
+    errorContainer: Color(0xFF93000A),
+    onErrorContainer: Color(0xFFFFDAD6),
+    surface: PanahTokens.night,
+    onSurface: PanahTokens.onNight,
+    onSurfaceVariant: PanahTokens.onNightMuted,
+    outline: Color(0xFF5E8574),
+    outlineVariant: PanahTokens.nightLine,
+    shadow: Colors.black,
+    scrim: Colors.black,
+    inverseSurface: PanahTokens.cream,
+    onInverseSurface: PanahTokens.nightDeep,
+    inversePrimary: PanahTokens.emeraldDeep,
+    surfaceContainerLowest: Color(0xFF020D09),
+    surfaceContainerLow: PanahTokens.nightDeep,
+    surfaceContainer: PanahTokens.nightCard,
+    surfaceContainerHigh: PanahTokens.nightCardHigh,
+    surfaceContainerHighest: Color(0xFF14452F),
+  );
+
+  static const _lightScheme = ColorScheme(
+    brightness: Brightness.light,
+    primary: PanahTokens.emeraldDeep,
+    onPrimary: Colors.white,
+    primaryContainer: Color(0xFFCDEEDD),
+    onPrimaryContainer: Color(0xFF04332A),
+    secondary: Color(0xFF4D7C0F),
+    onSecondary: Colors.white,
+    secondaryContainer: Color(0xFFECFCCB),
+    onSecondaryContainer: Color(0xFF1A2E05),
+    tertiary: PanahTokens.emeraldDark,
+    onTertiary: Colors.white,
+    tertiaryContainer: Color(0xFFD1FAE5),
+    onTertiaryContainer: Color(0xFF04332A),
+    error: PanahTokens.error,
+    onError: Colors.white,
+    errorContainer: Color(0xFFF9DEDC),
+    onErrorContainer: Color(0xFF410E0B),
+    surface: PanahTokens.cream,
+    onSurface: PanahTokens.onCream,
+    onSurfaceVariant: PanahTokens.onCreamMuted,
+    outline: Color(0xFF6B8F80),
+    outlineVariant: PanahTokens.creamLine,
+    shadow: Color(0xFF06231A),
+    scrim: Color(0xFF06231A),
+    inverseSurface: PanahTokens.nightDeep,
+    onInverseSurface: PanahTokens.onNight,
+    inversePrimary: PanahTokens.mint,
+    surfaceContainerLowest: Colors.white,
+    surfaceContainerLow: Color(0xFFE7F8F0),
+    surfaceContainer: PanahTokens.creamCard,
+    surfaceContainerHigh: Color(0xFFE0F5EA),
+    surfaceContainerHighest: Color(0xFFCDEEDD),
+  );
 
   CupertinoThemeData cupertinoThemeData(bool sysDark, ColorScheme? lightColorScheme, ColorScheme? darkColorScheme) {
     final bool isDark = switch (mode) {
@@ -60,10 +340,12 @@ class AppTheme {
       AppThemeMode.dark => true,
       AppThemeMode.black => true,
     };
-    final def = CupertinoThemeData(brightness: isDark ? Brightness.dark : Brightness.light);
-    // final def = CupertinoThemeData(brightness: Brightness.dark);
-
-    // return def;
+    final def = CupertinoThemeData(
+      brightness: isDark ? Brightness.dark : Brightness.light,
+      primaryColor: isDark ? PanahTokens.mint : PanahTokens.emeraldDeep,
+      scaffoldBackgroundColor: isDark ? PanahTokens.night : PanahTokens.cream,
+      barBackgroundColor: isDark ? PanahTokens.nightCard : Colors.white,
+    );
     TextStyle withFonts(TextStyle style) =>
         style.copyWith(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback);
     final defaultMaterialTheme = isDark ? darkTheme(darkColorScheme) : lightTheme(lightColorScheme);

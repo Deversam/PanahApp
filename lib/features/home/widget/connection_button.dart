@@ -26,7 +26,6 @@ import 'package:hiddify/features/proxy/model/connection_health.dart';
 import 'package:hiddify/features/proxy/model/proxy_entity.dart';
 import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hiddify/features/stats/notifier/stats_notifier.dart';
-import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -105,7 +104,6 @@ class ConnectionButton extends HookConsumerWidget {
     final hopPending = look == _Look.connected && (health?.hopPending ?? false);
 
     const buttonTheme = ConnectionButtonTheme.light;
-    final today = DateTime.now();
     final button = _ConnectionButton(
       look: look,
       onTap: onTap,
@@ -155,11 +153,6 @@ class ConnectionButton extends HookConsumerWidget {
         _Look.connecting || _Look.waiting || _Look.hotReloading || _Look.disconnecting => const Color(0xFF0E9F6E),
         _ => buttonTheme.idleColor!,
       },
-      image: switch (look) {
-        _Look.connected || _Look.noProxies || _Look.hotReloading => Assets.images.connectNorouz,
-        _ => Assets.images.disconnectNorouz,
-      },
-      useImage: today.day >= 19 && today.day <= 23 && today.month == 3,
     );
     return button;
   }
@@ -252,8 +245,6 @@ class _ConnectionButton extends HookWidget {
     required this.onHop,
     required this.hopLabel,
     required this.buttonColor,
-    required this.image,
-    required this.useImage,
   });
 
   final _Look look;
@@ -288,8 +279,6 @@ class _ConnectionButton extends HookWidget {
   /// What the badge says to a screen reader and in its tooltip: the chain and its state.
   final String hopLabel;
   final Color buttonColor;
-  final AssetGenImage image;
-  final bool useImage;
 
   static const _size = 176.0;
 
@@ -499,7 +488,7 @@ class _ConnectionButton extends HookWidget {
                                     radius: _size / 2,
                                     traffic: still ? stillLightTraffic(target, background: !ambient) : light.traffic,
                                     dark: theme.brightness == Brightness.dark,
-                                    drawLogo: !useImage,
+                                    drawLogo: true,
                                     logoOpacity: look == _Look.loading ? .38 : 1,
                                     pixelRatio: MediaQuery.devicePixelRatioOf(context),
                                     simple: still,
@@ -540,7 +529,7 @@ class _ConnectionButton extends HookWidget {
                               hoverColor: Colors.black.withValues(alpha: .05),
                               highlightColor: Colors.black.withValues(alpha: .06),
                               splashColor: Colors.black.withValues(alpha: .08),
-                              child: useImage ? Padding(padding: const EdgeInsets.all(36), child: image.image()) : null,
+                              child: null,
                             ),
                           ),
                         ),
@@ -611,7 +600,26 @@ class _ConnectionButton extends HookWidget {
         Gap(24 * scale),
         Column(
           children: [
-            AnimatedText(label, style: theme.textTheme.titleMedium),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 9),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainer.withValues(alpha: .88),
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: theme.colorScheme.primary.withValues(alpha: .45)),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 9,
+                    height: 9,
+                    decoration: BoxDecoration(color: buttonColor, shape: BoxShape.circle),
+                  ),
+                  const Gap(9),
+                  AnimatedText(label, style: theme.textTheme.titleMedium),
+                ],
+              ),
+            ),
             AnimatedSwitcher(
               layoutBuilder: uniqueKeysLayout(),
               duration: const Duration(milliseconds: 250),

@@ -1,5 +1,46 @@
 import 'package:material_ui/material_ui.dart';
 
+/// PanahGozar design tokens — «گذرگاه / جاده شبانه» (night road / gateway).
+/// One identity for the whole app: deep night green, emerald, mint and the
+/// lime road-line from the approved glossy P icon. Every screen reads these
+/// through the theme; nothing keeps an upstream palette of its own.
+abstract final class PanahTokens {
+  // Night surfaces
+  static const night = Color(0xFF03150F);
+  static const nightDeep = Color(0xFF06231A);
+  static const nightCard = Color(0xFF0A2E22);
+  static const nightCardHigh = Color(0xFF0E3B2C);
+  static const nightLine = Color(0xFF1D4A3A);
+
+  // Brand
+  static const emerald = Color(0xFF0E9F6E);
+  static const emeraldDeep = Color(0xFF0B7A55);
+  static const emeraldDark = Color(0xFF0B6B4F);
+  static const mint = Color(0xFF34D399);
+  static const mintSoft = Color(0xFF6EE7B7);
+  static const lime = Color(0xFFA3E635);
+
+  // Text on night
+  static const onNight = Color(0xFFECFDF5);
+  static const onNightMuted = Color(0xFFA7C4B8);
+
+  // Light surfaces (cream road at dawn, same greens)
+  static const cream = Color(0xFFF2FBF6);
+  static const creamCard = Color(0xFFFFFFFF);
+  static const creamLine = Color(0xFFCDEEDD);
+  static const onCream = Color(0xFF06231A);
+  static const onCreamMuted = Color(0xFF3D5C50);
+
+  static const amber = Color(0xFFE3A63A);
+  static const error = Color(0xFFB3261E);
+
+  // Shape language: gateway arches and pills, never sharp upstream corners.
+  static const radiusCard = 26.0;
+  static const radiusSheet = 32.0;
+  static const radiusInput = 18.0;
+  static const radiusChip = 999.0;
+}
+
 class ConnectionButtonTheme extends ThemeExtension<ConnectionButtonTheme> {
   const ConnectionButtonTheme({this.idleColor, this.connectedColor});
 
@@ -7,8 +48,8 @@ class ConnectionButtonTheme extends ThemeExtension<ConnectionButtonTheme> {
   final Color? connectedColor;
 
   static const ConnectionButtonTheme light = ConnectionButtonTheme(
-    idleColor: Color(0xFF0B6B4F),
-    connectedColor: Color(0xFF0B7A55),
+    idleColor: PanahTokens.emeraldDark,
+    connectedColor: PanahTokens.emeraldDeep,
   );
 
   @override

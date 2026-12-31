@@ -3,6 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiddify/core/app_info/app_info_provider.dart';
 import 'package:hiddify/core/localization/translations.dart';
+import 'package:hiddify/core/widget/panah_background.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
@@ -74,41 +75,7 @@ class HomePage extends HookConsumerWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          RepaintBoundary(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                // A sky behind the connect button, as at an eclipse: in dark mode a touch lighter round
-                // the button, fading to the theme's own dark; in light mode brightest there, a touch
-                // darker towards the edges. Both barely there, centred on where the button sits.
-                // PanahGozar night road: deep emerald at the edges, a soft green
-                // glow where the connect button sits.
-                gradient: theme.brightness == Brightness.dark
-                    ? const RadialGradient(
-                        center: Alignment(0, -.15),
-                        radius: 1.1,
-                        colors: [Color(0xFF0B3D2C), Color(0xFF06231A), Color(0xFF03150F)],
-                        stops: [0, .55, 1],
-                      )
-                    : const RadialGradient(
-                        center: Alignment(0, -.15),
-                        radius: 1.1,
-                        colors: [Color(0xFFE7F8F0), Color(0xFFCDEEDD), Color(0xFFA9DFC6)],
-                        stops: [0, .55, 1],
-                      ),
-                image: DecorationImage(
-                  image: const AssetImage('assets/images/world_map.png'), // Replace with your image path
-                  fit: BoxFit.cover,
-                  opacity: 0.09,
-                  colorFilter: theme.brightness == Brightness.dark
-                      ? ColorFilter.mode(Colors.white.withValues(alpha: .15), BlendMode.srcIn) //
-                      : ColorFilter.mode(
-                          Colors.grey.withValues(alpha: 1),
-                          BlendMode.srcATop,
-                        ), // Apply white tint in dark mode
-                ),
-              ),
-            ),
-          ),
+          const Positioned.fill(child: PanahNightRoadBackground()),
           // Wide layouts have no bottom navigation bar, so the body reaches the system bar. The
           // content and the tabs keep clear of the gesture/navigation bar (a tablet, a desktop
           // window) while the sky and the map behind them still reach the edge. On phones the
@@ -194,8 +161,8 @@ class HomePage extends HookConsumerWidget {
                         Material(
                           color: theme.colorScheme.primaryContainer,
                           borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(16),
-                            topRight: Radius.circular(16),
+                            topLeft: Radius.circular(22),
+                            topRight: Radius.circular(22),
                           ),
                           child: InkWell(
                             borderRadius: const BorderRadius.only(
@@ -237,22 +204,27 @@ class HomeTitle extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
     return Row(
-      // the name's letters and the logo stand on one line (centred, the name was some pixels higher)
-      crossAxisAlignment: CrossAxisAlignment.baseline,
-      textBaseline: TextBaseline.alphabetic,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         // Both sides: bootstrap precaches the SVG (#2800), but when that fails or times out it is
         // decoded after the first frame, and until then flutter_svg lays out an empty box of the
         // given size. With the height alone that box had no width, so the title moved right when
         // the logo arrived (#2789).
         // In a text of its own: only a text has a baseline for the row to align.
-        Text.rich(
-          WidgetSpan(
-            alignment: PlaceholderAlignment.aboveBaseline,
-            baseline: TextBaseline.alphabetic,
-            child: Image.asset('assets/images/panahgozar_logo.png', width: 44, height: 33),
+        Container(
+          width: 46,
+          height: 46,
+          padding: const EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFF0E6B4F), Color(0xFF03150F)],
+            ),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(23), bottom: Radius.circular(14)),
+            border: Border.all(color: const Color(0xFF34D399).withValues(alpha: .55)),
           ),
-          textScaler: TextScaler.noScaling,
+          child: Image.asset('assets/images/panahgozar_logo.png', fit: BoxFit.contain),
         ),
         const Gap(8),
         Text.rich(
@@ -310,17 +282,17 @@ class _AutoBestServerChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
       decoration: BoxDecoration(
-        color: theme.colorScheme.primaryContainer.withValues(alpha: .85),
+        color: theme.colorScheme.surfaceContainer.withValues(alpha: .9),
         borderRadius: BorderRadius.circular(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.bolt_rounded, size: 16, color: theme.colorScheme.onPrimaryContainer),
+          const Icon(Icons.route_rounded, size: 17, color: Color(0xFFA3E635)),
           const Gap(6),
           Text(
             isFa ? 'بهترین سرور خودکار انتخاب می‌شود' : 'Best server is picked automatically',
-            style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onPrimaryContainer),
+            style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurface),
           ),
         ],
       ),

@@ -24,11 +24,15 @@ class StatsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveTitleStyle = titleStyle ?? Theme.of(context).textTheme.bodySmall;
+    final effectiveTitleStyle = titleStyle ?? Theme.of(context).textTheme.titleSmall;
     final effectiveLabelStyle =
-        labelStyle ?? Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w300);
+        labelStyle ?? Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     final effectiveDataStyle =
-        dataStyle ?? Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w300);
+        dataStyle ??
+        Theme.of(context).textTheme.bodySmall?.copyWith(
+          fontWeight: FontWeight.w800,
+          color: Theme.of(context).colorScheme.primary,
+        );
 
     return Card(
       margin: EdgeInsets.zero,

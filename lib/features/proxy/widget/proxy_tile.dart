@@ -18,7 +18,6 @@ import 'package:hiddify/features/proxy/widget/proxy_type_label.dart';
 import 'package:hiddify/features/proxy/widget/server_upgrade.dart';
 import 'package:hiddify/features/proxy/widget/transfer_check.dart';
 import 'package:hiddify/features/proxy/widget/upload_speed.dart';
-import 'package:hiddify/gen/assets.gen.dart';
 import 'package:hiddify/hiddifycore/generated/v2/hcore/hcore.pb.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -561,17 +560,15 @@ class _InUseBadge extends StatelessWidget {
   );
 }
 
-/// The Hiddify logo as the signal: its three columns light like a phone's three bars.
+/// PanahGozar signal: three road-bars rising to the gateway, lit by ping.
+/// (Replaces the upstream logo-columns signal.)
 class _Logo extends StatelessWidget {
   const _Logo(this.colors);
   final List<Color> colors;
 
-  /// The first [bars] columns in [color], the rest faint.
   factory _Logo.lit(Color color, {required int bars}) =>
       _Logo([for (var b = 0; b < 3; b++) if (b < bars) color else color.withValues(alpha: .25)]);
 
-  /// Waiting: the columns light up in turn, then dim in turn. Their size never changes. A slow
-  /// loop: a page of rows waiting for their first ping should read as calm, not busy.
   static Widget loading(Color color) => _Looping(
     period: const Duration(milliseconds: 2800),
     builder: (v) {
@@ -587,38 +584,22 @@ class _Logo extends StatelessWidget {
 
   static const size = 13.0;
 
-  // where the logo's columns split, as parts of its width (assets/images/logo.svg, 64 wide)
-  static const _cuts = [0.0, 17.6 / 64, 45.6 / 64, 1.0];
-
   @override
   Widget build(BuildContext context) => SizedBox.square(
     dimension: size,
-    child: Stack(
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         for (var b = 0; b < 3; b++)
-          ClipRect(
-            clipper: _ColumnClip(_cuts[b], _cuts[b + 1]),
-            child: Assets.images.logo.svg(
-              width: size,
-              height: size,
-              colorFilter: ColorFilter.mode(colors[b], BlendMode.srcIn),
-            ),
+          Container(
+            width: 3.2,
+            height: 4.5 + b * 3.6,
+            decoration: BoxDecoration(color: colors[b], borderRadius: BorderRadius.circular(2)),
           ),
       ],
     ),
   );
-}
-
-class _ColumnClip extends CustomClipper<Rect> {
-  const _ColumnClip(this.from, this.to);
-  final double from;
-  final double to;
-
-  @override
-  Rect getClip(Size size) => Rect.fromLTRB(size.width * from, 0, size.width * to, size.height);
-
-  @override
-  bool shouldReclip(_ColumnClip old) => old.from != from || old.to != to;
 }
 
 /// Searching: a magnifier circling slowly.

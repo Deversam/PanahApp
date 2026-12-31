@@ -1,54 +1,57 @@
 import 'package:gap/gap.dart';
 import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
+import 'package:hiddify/core/widget/panah_mark.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Empty state, PanahGozar style: the P under a gateway arch, one clear
+/// recovery action (add a profile) — never a dead end.
 class EmptyProfilesHomeBody extends HookConsumerWidget {
   const EmptyProfilesHomeBody({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = ref.watch(translationsProvider).requireValue;
+    final theme = Theme.of(context);
 
     return SliverFillRemaining(
       hasScrollBody: false,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(t.dialogs.noActiveProfile.msg),
-          const Gap(16),
-          ElevatedButton(
-            onPressed: () => ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
-            // icon: const Icon(Icons.add_rounded),
-            child: Text(t.pages.profiles.add),
-          ),
-        ],
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 132,
+              height: 132,
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFF0E6B4F), Color(0xFF03150F)],
+                ),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(66), bottom: Radius.circular(32)),
+                border: Border.all(color: theme.colorScheme.primary.withValues(alpha: .5)),
+              ),
+              child: const PanahMark(color: Colors.white),
+            ),
+            const Gap(22),
+            Text(
+              t.dialogs.noActiveProfile.msg,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium,
+            ),
+            const Gap(18),
+            FilledButton.icon(
+              onPressed: () => ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
+              icon: const Icon(Icons.add_rounded),
+              label: Text(t.pages.profiles.add),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
-
-// class EmptyActiveProfileHomeBody extends HookConsumerWidget {
-//   const EmptyActiveProfileHomeBody({super.key});
-
-//   @override
-//   Widget build(BuildContext context, WidgetRef ref) {
-//     final t = ref.watch(translationsProvider).requireValue;
-
-//     return SliverFillRemaining(
-//       hasScrollBody: false,
-//       child: Column(
-//         mainAxisAlignment: MainAxisAlignment.center,
-//         children: [
-//           Text(t.home.noActiveProfileMsg),
-//           const Gap(16),
-//           OutlinedButton(
-//             onPressed: () => const ProfilesOverviewRoute().push(context),
-//             child: Text(t.profile.overviewPageTitle),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }

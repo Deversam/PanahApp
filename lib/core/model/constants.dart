@@ -73,7 +73,7 @@ abstract class ProfileTileConst {
   /// carousel and the trusted-link warning are all still in place.
   static const showProviderLinks = false;
 
-  static const radius = Radius.circular(16);
+  static const radius = Radius.circular(26);
   static const cardBorderRadius = BorderRadius.all(radius);
   static const topOnlyBorderRadius = BorderRadius.vertical(top: radius);
   static const borderRadiusRight = BorderRadius.horizontal(right: radius);
