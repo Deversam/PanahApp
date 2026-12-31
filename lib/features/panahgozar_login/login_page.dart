@@ -63,7 +63,7 @@ Future<Map<dynamic, dynamic>> _panahgozarLogin(String username, String password)
     }
     if (data == null) continue;
     final status = res.statusCode ?? 0;
-    if (status == 401 || status == 403) {
+    if (status == 401 || status == 403 || data['error'] == 'invalid_credentials') {
       throw Exception('نام کاربری یا رمز عبور اشتباه است.');
     }
     if (status == 429) {
