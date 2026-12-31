@@ -22,7 +22,6 @@ import com.hiddify.core.PlatformUser
 import com.hiddify.core.ShellSession
 import com.hiddify.core.TunOptions
 import com.hiddify.core.WIFIState
-import com.hiddify.core.findConnectionOwnerUid
 import com.hiddify.hiddify.Application
 import java.net.Inet6Address
 import java.net.InetSocketAddress
@@ -251,4 +250,49 @@ interface PlatformInterfaceWrapper : PlatformInterface {
     } else {
         "${address.hostAddress}/$networkPrefixLength"
     }
+}
+
+// PanahGozar: upstream beta expects findConnectionOwnerUid from an unreleased
+// hiddify-core; provide the same /proc/net lookup locally (Android < 10 path).
+private fun findConnectionOwnerUid(
+    ipProtocol: Int,
+    sourceAddress: String,
+    sourcePort: Int,
+    destinationAddress: String,
+    destinationPort: Int,
+): Int {
+    val files = when (ipProtocol) {
+        OsConstants.IPPROTO_TCP -> listOf("/proc/net/tcp", "/proc/net/tcp6")
+        OsConstants.IPPROTO_UDP -> listOf("/proc/net/udp", "/proc/net/udp6")
+        else -> return Process.INVALID_UID
+    }
+    fun hexPort(port: Int) = port.toString(16).uppercase().padStart(4, '0')
+    fun hexAddr(address: String): String? {
+        val bytes = runCatching { java.net.InetAddress.getByName(address).address }.getOrNull() ?: return null
+        return if (bytes.size == 4) {
+            bytes.reversed().joinToString("") { "%02X".format(it) }
+        } else {
+            bytes.toList().chunked(4).joinToString("") { chunk ->
+                chunk.reversed().joinToString("") { "%02X".format(it) }
+            }
+        }
+    }
+    val src = hexAddr(sourceAddress) ?: return Process.INVALID_UID
+    val dst = hexAddr(destinationAddress)
+    for (file in files) {
+        val lines = runCatching { java.io.File(file).readLines() }.getOrNull() ?: continue
+        for (line in lines.drop(1)) {
+            val parts = line.trim().split(Regex("\\s+"))
+            if (parts.size < 8) continue
+            val local = parts[1].split(":")
+            val remote = parts[2].split(":")
+            if (local.size != 2 || remote.size != 2) continue
+            if (local[0] == src && local[1] == hexPort(sourcePort) &&
+                (dst == null || (remote[0] == dst && remote[1] == hexPort(destinationPort)))
+            ) {
+                return parts[7].toIntOrNull() ?: Process.INVALID_UID
+            }
+        }
+    }
+    return Process.INVALID_UID
 }
