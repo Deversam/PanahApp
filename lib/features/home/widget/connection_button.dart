@@ -16,6 +16,7 @@ import 'package:hiddify/features/chain/model/chain_enum.dart';
 import 'package:hiddify/features/chain/overview/chain_mode_icon.dart';
 import 'package:hiddify/features/connection/model/connection_failure.dart';
 import 'package:hiddify/features/connection/model/connection_status.dart';
+import 'package:hiddify/features/connection/notifier/auto_connect_notifier.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/home/widget/eclipse_button_painter.dart';
 import 'package:hiddify/features/home/widget/key_hold.dart';
@@ -97,6 +98,7 @@ class ConnectionButton extends HookConsumerWidget {
 
     // Connected means some server answers; the user's pick or the chain hop can still be down.
     final health = ref.watch(connectionHealthProvider);
+    final autoRepair = ref.watch(autoConnectNotifierProvider);
     final h = t.connection.health;
     final chainName = health?.chain?.present(t) ?? '';
     final degraded = look == _Look.connected && (health?.degraded ?? false);
@@ -118,6 +120,7 @@ class ConnectionButton extends HookConsumerWidget {
         _Look.loading => "",
         _Look.disconnected => t.connection.tapToConnect,
         _Look.connecting => t.connection.connecting,
+        _Look.waiting when autoRepair.active => t.connection.autoRepair.repairing(attempt: autoRepair.attempt),
         _Look.waiting => t.connection.waiting,
         _Look.noProxies => t.connection.noAvailableProxies,
         // connected says the traffic gets through; when it does not, say what stops it
@@ -230,9 +233,8 @@ class ConnectionButton extends HookConsumerWidget {
 /// light that stood still and then jumped with the traffic once a second looked as if the app lagged
 /// (#2975).
 @visibleForTesting
-EclipseTraffic stillLightTraffic(EclipseTraffic t, {required bool background}) => background
-    ? const EclipseTraffic()
-    : EclipseTraffic(down: (t.down * 4).round() / 4, up: (t.up * 4).round() / 4);
+EclipseTraffic stillLightTraffic(EclipseTraffic t, {required bool background}) =>
+    background ? const EclipseTraffic() : EclipseTraffic(down: (t.down * 4).round() / 4, up: (t.up * 4).round() / 4);
 
 class _ConnectionButton extends HookWidget {
   const _ConnectionButton({

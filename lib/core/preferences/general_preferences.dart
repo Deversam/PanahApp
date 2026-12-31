@@ -175,13 +175,20 @@ abstract class Preferences {
 
   /// Whether a copy that updates itself (outside a store) looks for a new version on its own, once a
   /// day after the start. A check from About runs either way.
-  static final autoCheckUpdates = PreferencesNotifier.create<bool, bool>("auto_check_updates", false); // PanahGozar: no upstream update check
+  static final autoCheckUpdates = PreferencesNotifier.create<bool, bool>(
+    "auto_check_updates",
+    false,
+  ); // PanahGozar: no upstream update check
 
   /// The dev build (version+build) that last joined the beta channel on its own, so that a dev
   /// build joins it once and the user can still leave it.
   static final betaUpdatesJoinedBy = PreferencesNotifier.create<String, String>("beta_updates_joined_by", "");
 
   static final startedByUser = PreferencesNotifier.create<bool, bool>("started_by_user", false);
+
+  /// PanahGozar auto-repair: when a connection the user asked for does not carry
+  /// traffic, cycle servers/protocols/modes until one works (auto_connect_notifier).
+  static final autoRepair = PreferencesNotifier.create<bool, bool>("auto_repair", true);
 
   static final storeReviewedByUser = PreferencesNotifier.create<bool, bool>("store_reviewed_by_user", false);
 

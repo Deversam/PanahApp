@@ -23,6 +23,7 @@ import 'package:hiddify/core/widget/ambient_motion.dart';
 import 'package:hiddify/features/app_based_routing/overview/app_based_routing_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_update_notifier.dart';
 import 'package:hiddify/features/app_update/notifier/app_updater.dart';
+import 'package:hiddify/features/connection/notifier/auto_connect_notifier.dart';
 import 'package:hiddify/features/connection/notifier/connection_notifier.dart';
 import 'package:hiddify/features/connection/widget/connection_wrapper.dart';
 import 'package:hiddify/features/crash_report/notifier/crash_report_notifier.dart';
@@ -90,6 +91,8 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
     final activeBreakpoint = Breakpoint(context).activeBreakpoint;
 
     ref.listen(foregroundProfilesUpdateNotifierProvider, (_, _) {});
+    // PanahGozar auto-repair: cycle servers/protocols/modes until traffic flows
+    ref.listen(autoConnectNotifierProvider, (_, _) {});
     // a .ovpn or .conf file opened with the app from a file manager, a chat or Explorer
     if (PlatformUtils.isAndroid || PlatformUtils.isWindows) ref.listen(openedProfileFilesProvider, (_, _) {});
     // detailed logging from Report a problem ends on time, also when the app was closed meanwhile
@@ -244,9 +247,7 @@ class App extends HookConsumerWidget with WidgetsBindingObserver, PresLogger {
                     // (#2532).
                     value: SystemUiOverlayStyle(
                       systemNavigationBarColor: theme.scaffoldBackgroundColor,
-                      statusBarIconBrightness: theme.brightness == Brightness.dark
-                          ? Brightness.light
-                          : Brightness.dark,
+                      statusBarIconBrightness: theme.brightness == Brightness.dark ? Brightness.light : Brightness.dark,
                       systemNavigationBarIconBrightness: theme.brightness == Brightness.dark
                           ? Brightness.light
                           : Brightness.dark,

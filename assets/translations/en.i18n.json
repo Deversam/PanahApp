@@ -2613,6 +2613,12 @@
     "failed": "Couldn't connect",
     "slow": "Taking longer than usual…",
     "tapToRetry": "Tap to try again",
+    "autoRepair": {
+      "testing": "Testing all servers and protocols…",
+      "repairing": "Finding a working connection… (try ${attempt})",
+      "connected": "Connected — found a working server",
+      "failed": "No server responded. Check your internet and try again."
+    },
     "errorDetails": "Error details",
     "reconnect": "Reconnect",
     "reconnectMsg": "Reconnecting to apply changes…",
