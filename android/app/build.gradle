@@ -125,10 +125,17 @@ android {
             } else {
                 signingConfig signingConfigs.debug
             }
+            // Size: R8 minify + resource shrinking on every release APK/AAB.
+            // Keep rules live in proguard-rules.pro (core API reflection) and
+            // in the core AAR's consumer rules (com.hiddify.core.Native).
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             ndk {
                 //noinspection ChromeOsAbiSupport
                 abiFilters "x86_64", "armeabi-v7a", "arm64-v8a"
-                debugSymbolLevel 'FULL'
+                // No native debug symbols in the shipped bundle/APK.
+                debugSymbolLevel 'NONE'
             }
         }
     }
@@ -144,6 +151,24 @@ android {
             // store native libs (mainly the Go core) compressed in the APK; Android extracts them
             // at install. Much smaller download, slightly larger installed size and install time.
             useLegacyPackaging = true
+        }
+        resources {
+            // Size: desktop-only Flutter assets never used on Android
+            // (system-tray icons, norouz/world-map art, Apple emoji font).
+            // They stay in the repo/pubspec for desktop/iOS builds; only
+            // the Android APK/AAB drops them.
+            excludes += [
+                'assets/flutter_assets/assets/images/tray_icon*.ico',
+                'assets/flutter_assets/assets/images/tray_icon*.png',
+                'assets/flutter_assets/assets/images/connect_norouz.PNG',
+                'assets/flutter_assets/assets/images/disconnect_norouz.PNG',
+                'assets/flutter_assets/assets/images/world_map.png',
+                'assets/flutter_assets/assets/fonts/EmojiApple.ttf',
+                'META-INF/*.version',
+                'META-INF/DEPENDENCIES',
+                'META-INF/LICENSE*',
+                'META-INF/NOTICE*',
+            ]
         }
     }
 
