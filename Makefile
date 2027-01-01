@@ -308,6 +308,9 @@ android-apk-release:
 	for f in $$(find build/app/outputs -name '*armeabi-v7a*.apk' | head -n 1); do cp "$$f" dist/panahgozar-abi/PanahGozar-Android-armeabi-v7a.apk; done
 	for f in $$(find build/app/outputs -name '*x86_64*.apk' | head -n 1); do cp "$$f" dist/panahgozar-abi/PanahGozar-Android-x86_64.apk; done
 	for f in $$(find build/app/outputs -name 'app-release.apk' | head -n 1); do cp "$$f" dist/panahgozar-abi/PanahGozar-Android-universal.apk; done
+	# Drop fastforge's duplicate hiddify-named APK: CI collects dist/*/*.apk
+	# and the per-ABI copies above are the ones users should download.
+	find dist -name 'hiddify-*.apk' -delete
 	ls -lh dist/panahgozar-abi
 android-aab-release:
 	fastforge package \

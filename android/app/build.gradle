@@ -256,3 +256,16 @@ dependencies {
     androidTestImplementation 'io.grpc:grpc-protobuf-lite:1.64.0'
     androidTestImplementation 'io.grpc:grpc-stub:1.64.0'
 }
+
+// Size: strip desktop-only Flutter assets from the merged Android assets
+// (packaging.resources.excludes does not apply to flutter_assets).
+tasks.matching { it.name.startsWith('merge') && it.name.endsWith('Assets') }.configureEach {
+    doLast {
+        def root = new File(project.buildDir, "intermediates/assets/${name.contains('Release') ? 'release' : 'debug'}/merge${name.contains('Release') ? 'Release' : 'Debug'}Assets/flutter_assets/assets")
+        ['images/tray_icon*.ico', 'images/tray_icon*.png',
+         'images/connect_norouz.PNG', 'images/disconnect_norouz.PNG',
+         'images/world_map.png', 'fonts/EmojiApple.ttf'].each { pattern ->
+            fileTree(dir: root, include: pattern).each { f -> f.delete() }
+        }
+    }
+}
