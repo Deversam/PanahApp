@@ -429,71 +429,12 @@ class ProfileActionsMenu extends HookConsumerWidget {
             ref.read(updateProfileNotifierProvider(profile.id).notifier).updateProfile(profile as RemoteProfileEntity);
           },
         ),
-      AdaptiveMenuItem(
-        title: t.common.share,
-        leadingIcon: Icon(AdaptiveIcon(context).share),
-        onTap: () async {
-          final dialogs = ref.read(dialogNotifierProvider.notifier);
-          final ProfileLock current = lock ?? await ref.read(profileLockProvider(profile).future);
-          if (current.isProtected) {
-            // an encrypted profile is shared only as the encrypted text it came as
-            final encrypted = switch (profile) {
-              RemoteProfileEntity(:final url) => url,
-              _ => await ref.read(profilesNotifierProvider.notifier).rawConfig(profile),
-            };
-            await dialogs.showShareProfile(name: profile.name, loadConfig: () async => '', encryptedText: encrypted);
-            return;
-          }
-          final link = switch (profile) {
-            RemoteProfileEntity(:final url, :final name) => LinkParser.generateSubShareLink(url, name),
-            _ => '',
-          };
-          await dialogs.showShareProfile(
-            name: profile.name,
-            link: link.isEmpty ? null : link,
-            loadConfig: () => ref.read(profilesNotifierProvider.notifier).generateConfig(profile),
-          );
-        },
-      ),
-      if (lock?.canEdit ?? false)
-        AdaptiveMenuItem(
-          leadingIcon: const Icon(Icons.edit_rounded),
-          title: t.common.edit,
-          onTap: () {
-            closeSheet();
-            context.goNamed('profileDetails', pathParameters: {'id': profile.id});
-          },
-        ),
-      // which of its proxies run, without opening or choosing the profile
-      AdaptiveMenuItem(
-        leadingIcon: const Icon(Icons.filter_alt_rounded),
-        title: t.pages.proxies.filter.title,
-        onTap: () {
-          final keepTop = ref.read(keepTopNotifierProvider.notifier);
-          closeSheet();
-          keepTop.choose(profile);
-        },
-      ),
       if (lock != null && lock.content != ProfileProtection.none)
         AdaptiveMenuItem(
           leadingIcon: const Icon(Icons.lock_open_rounded),
           title: t.pages.profiles.protection.unlock,
           onTap: () => unlockProfile(ref, profile),
         ),
-      AdaptiveMenuItem(
-        leadingIcon: const Icon(Icons.delete_outline_rounded),
-        title: t.common.delete,
-        onTap: () async => await ref
-            .read(dialogNotifierProvider.notifier)
-            .showConfirmation(
-              title: t.dialogs.confirmation.profile.delete.title,
-              message: t.dialogs.confirmation.profile.delete.msg,
-            )
-            .then((deleteConfirmed) async {
-              if (!deleteConfirmed) return;
-              await ref.read(profilesNotifierProvider.notifier).deleteProfile(profile);
-            }),
-      ),
     ];
 
     return AdaptiveMenu(builder: builder, items: menuItems, child: child);

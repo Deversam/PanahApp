@@ -15,6 +15,10 @@ import 'package:hiddify/features/settings/notifier/reset_tunnel/reset_tunnel_not
 import 'package:hiddify/hiddifycore/hiddify_core_service.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
 import 'package:hiddify/utils/utils.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:hiddify/core/preferences/general_preferences.dart';
+import 'package:hiddify/features/panahgozar_login/subscription_mirrors.dart';
+import 'package:hiddify/features/profile/overview/profiles_notifier.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -69,39 +73,6 @@ class SettingsPage extends HookConsumerWidget {
         actions: [
           MenuAnchor(
             menuChildren: <Widget>[
-              SubmenuButton(
-                menuChildren: <Widget>[
-                  MenuItemButton(
-                    onPressed: () async => await ref
-                        .read(dialogNotifierProvider.notifier)
-                        .showConfirmation(
-                          title: t.common.msg.import.confirm,
-                          message: t.dialogs.confirmation.settings.import.msg,
-                        )
-                        .then((shouldImport) async {
-                          if (shouldImport) {
-                            await ref.read(configOptionNotifierProvider.notifier).importFromClipboard();
-                          }
-                        }),
-                    child: Text(t.pages.settings.options.import.clipboard),
-                  ),
-                  MenuItemButton(
-                    onPressed: () async => await ref
-                        .read(dialogNotifierProvider.notifier)
-                        .showConfirmation(
-                          title: t.common.msg.import.confirm,
-                          message: t.dialogs.confirmation.settings.import.msg,
-                        )
-                        .then((shouldImport) async {
-                          if (shouldImport) {
-                            await ref.read(configOptionNotifierProvider.notifier).importFromJsonFile();
-                          }
-                        }),
-                    child: Text(t.pages.settings.options.import.file),
-                  ),
-                ],
-                child: Text(t.common.import),
-              ),
               SubmenuButton(
                 menuChildren: <Widget>[
                   MenuItemButton(
@@ -184,6 +155,22 @@ class SettingsPage extends HookConsumerWidget {
             ),
           ),
           const Gap(8),
+          SettingsSection(
+            title: 'خروج از حساب',
+            icon: Icons.logout_rounded,
+            subtitle: const Text('پروفایل حساب از این دستگاه پاک می‌شود.'),
+            onTap: () async {
+              final profiles = ref.read(profilesNotifierProvider).value ?? const [];
+              if (profiles.isNotEmpty) {
+                await ref.read(profilesNotifierProvider.notifier).deleteProfiles(profiles);
+              }
+              await PanahgozarSubscriptionMirrors.clear();
+              await const FlutterSecureStorage().delete(key: 'panahgozar_token');
+              await const FlutterSecureStorage().delete(key: 'panahgozar_username');
+              await ref.read(Preferences.introCompleted.notifier).update(false);
+              if (context.mounted) context.go('/intro');
+            },
+          ),
           SettingsSection(
             title: t.pages.settings.general.title,
             icon: Icons.layers_rounded,
@@ -282,8 +269,8 @@ class ChainSection extends ConsumerWidget {
         title: t.pages.settings.chain.title,
         icon: Icons.webhook_rounded,
         subtitle: Text(t.pages.settings.chain.needProfile),
-        trailing: const Icon(Icons.add_rounded),
-        onTap: () => ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
+        trailing: const Icon(Icons.login_rounded),
+        onTap: () {},
       );
     }
     return SettingsSection(

@@ -65,7 +65,12 @@ class BottomSheetsNotifier extends _$BottomSheetsNotifier {
   /// The link that opened the app and is asked about now.
   String? _askingAbout;
 
+  /// Manual import is disabled (امیر): profiles only enter via account login.
+  /// Deep links, clipboard, shortcuts and widget taps land here and do nothing.
   Future<void> showAddProfile({String? url, bool triggeredByDeepLink = false, bool paste = false}) async {
+    return;
+    // ignore: dead_code
+    // (kept below for reference; unreachable)
     if (url != null && triggeredByDeepLink) {
       if (_askingAbout == url) return; // a second click on the link that is asked about
       // Preventing Zero-click SSRF
@@ -96,6 +101,8 @@ class BottomSheetsNotifier extends _$BottomSheetsNotifier {
   /// Offers to add [files] the system opened with the app as profiles; another app can open
   /// them without a tap in Hiddify, so the user confirms first, seeing their names.
   Future<void> showAddProfileFiles(List<ProfileFile> files) async {
+    return; // manual file import disabled (امیر)
+    // ignore: dead_code
     if (files.isEmpty) return;
     final t = ref.read(translationsProvider).requireValue;
     final isConfirmed = await ref

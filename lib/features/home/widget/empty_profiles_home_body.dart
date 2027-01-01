@@ -1,6 +1,7 @@
 import 'package:gap/gap.dart';
 import 'package:hiddify/core/localization/translations.dart';
-import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hiddify/core/preferences/general_preferences.dart';
 import 'package:hiddify/core/widget/panah_mark.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -45,9 +46,12 @@ class EmptyProfilesHomeBody extends HookConsumerWidget {
             ),
             const Gap(18),
             FilledButton.icon(
-              onPressed: () => ref.read(bottomSheetsNotifierProvider.notifier).showAddProfile(),
-              icon: const Icon(Icons.add_rounded),
-              label: Text(t.pages.profiles.add),
+              onPressed: () async {
+                await ref.read(Preferences.introCompleted.notifier).update(false);
+                if (context.mounted) context.go('/intro');
+              },
+              icon: const Icon(Icons.login_rounded),
+              label: const Text('ورود به حساب'),
             ),
           ],
         ),

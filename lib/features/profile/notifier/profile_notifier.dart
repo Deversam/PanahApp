@@ -148,6 +148,11 @@ class AddProfileNotifier extends _$AddProfileNotifier with AppLogger {
         _skipped = null;
         _deviceFields = const {};
       }
+      if (_accountImport) {
+        // login shows its own Persian error; no toast/dialog for account import
+        if (!next.isLoading) _accountImport = false;
+        return;
+      }
       switch (next) {
         case AsyncData(value: final _?):
           _showSaved(ref, t.pages.profiles.msg.save.success, skipped, deviceFields);
@@ -171,6 +176,19 @@ class AddProfileNotifier extends _$AddProfileNotifier with AppLogger {
 
   ProfileRepository get _profilesRepo => ref.read(profileRepositoryProvider).requireValue;
   CancelToken? _cancelToken;
+  bool _accountImport = false;
+
+  /// PanahGozar account import: the only way a profile enters the app.
+  /// Idempotent — an existing profile for this subscription is updated and
+  /// re-selected, never duplicated and never asked about.
+  Future<void> addAccountSubscription(String url) async {
+    if (state.isLoading) return;
+    _accountImport = true;
+    final cancelled = _start();
+    final result = await AsyncValue.guard(() => _addOne(url, askDuplicate: false));
+    if (_replaced(cancelled)) return;
+    state = result;
+  }
 
   /// Shows the failed attempt in the sheet until the next one ends.
   void _onRetry(ProfileDownloadFailure failure, int next, int of) =>

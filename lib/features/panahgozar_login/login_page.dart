@@ -1,7 +1,8 @@
 // PanahGozar login (added 2026-12-31, modified from Hiddify GPL-3.0).
 // Username+password against the PanahGozar app API (see APP_API.md in the
 // panahgozar-app folder). The backend does not exist yet: on any failure the
-// user gets a clear Persian error and can fall back to paste-link / QR import.
+// user gets a clear Persian error. Manual import is not allowed (امیر):
+// username/password login with automatic account import is the only way in.
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -10,7 +11,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hiddify/core/preferences/general_preferences.dart';
-import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/theme/theme_extensions.dart';
 import 'package:hiddify/core/widget/panah_background.dart';
 import 'package:hiddify/core/widget/panah_glass.dart';
@@ -88,8 +88,7 @@ Future<Map<dynamic, dynamic>> _panahgozarLogin(String username, String password)
   final fromGithub = await _panahgozarGithubLogin(username, password);
   if (fromGithub != null) return fromGithub;
   throw Exception(
-    'سرویس ورود در دسترس نیست. اتصال اینترنت را بررسی کنید، '
-    'یا با لینک اشتراک / QR وارد شوید.',
+    'سرویس ورود در دسترس نیست. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.',
   );
 }
 
@@ -145,7 +144,7 @@ class PanahgozarLoginPage extends HookConsumerWidget {
     await PanahgozarSubscriptionMirrors.save(mirrors);
     Object? lastError;
     for (final url in mirrors) {
-      await ref.read(addProfileNotifierProvider.notifier).addClipboard(url);
+      await ref.read(addProfileNotifierProvider.notifier).addAccountSubscription(url);
       final state = ref.read(addProfileNotifierProvider);
       if (!state.hasError) {
         await ref.read(Preferences.introCompleted.notifier).update(true);
@@ -161,10 +160,8 @@ class PanahgozarLoginPage extends HookConsumerWidget {
     final theme = Theme.of(context);
     final username = useTextEditingController();
     final password = useTextEditingController();
-    final link = useTextEditingController();
     final busy = useState(false);
     final error = useState<String?>(null);
-    final showFallback = useState(false);
     final obscure = useState(true);
 
     Future<void> run(Future<void> Function() action) async {
@@ -197,6 +194,7 @@ class PanahgozarLoginPage extends HookConsumerWidget {
       if (mirrors.isEmpty) {
         throw Exception('اشتراکی برای این حساب پیدا نشد. با پشتیبانی در تماس باشید.');
       }
+      await const FlutterSecureStorage().write(key: 'panahgozar_username', value: u);
       if (token != null && token.isNotEmpty) {
         await const FlutterSecureStorage().write(key: 'panahgozar_token', value: token);
       }
@@ -290,58 +288,6 @@ class PanahgozarLoginPage extends HookConsumerWidget {
                                 : const Icon(Icons.login_rounded),
                             label: const Text('ورود'),
                           ),
-                          const SizedBox(height: 8),
-                          TextButton.icon(
-                            onPressed: () => showFallback.value = !showFallback.value,
-                            icon: const Icon(Icons.link_rounded),
-                            label: const Text('ورود با لینک اشتراک یا QR'),
-                          ),
-                          if (showFallback.value) ...[
-                            TextField(
-                              controller: link,
-                              textDirection: TextDirection.ltr,
-                              minLines: 1,
-                              maxLines: 3,
-                              decoration: const InputDecoration(
-                                labelText: 'لینک اشتراک',
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: OutlinedButton.icon(
-                                    icon: const Icon(Icons.link_rounded),
-                                    label: const Text('ثبت لینک'),
-                                    onPressed: busy.value
-                                        ? null
-                                        : () => run(() async {
-                                            if (link.text.trim().isEmpty) {
-                                              throw Exception('لینک اشتراک را وارد کنید.');
-                                            }
-                                            await _importAndEnter(ref, PanahgozarSubscriptionMirrors.derive(link.text));
-                                          }),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: OutlinedButton.icon(
-                                    icon: const Icon(Icons.qr_code_scanner_rounded),
-                                    label: const Text('اسکن QR'),
-                                    onPressed: busy.value
-                                        ? null
-                                        : () => run(() async {
-                                            final code = await ref
-                                                .read(dialogNotifierProvider.notifier)
-                                                .showQrScanner();
-                                            if (code == null || code.isEmpty) return;
-                                            await _importAndEnter(ref, PanahgozarSubscriptionMirrors.derive(code));
-                                          }),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
                           const SizedBox(height: 24),
                           Text(
                             'پناه‌گذر — متن‌باز تحت مجوز GPL-3.0',

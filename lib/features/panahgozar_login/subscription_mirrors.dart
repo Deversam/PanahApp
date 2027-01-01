@@ -60,6 +60,10 @@ abstract class PanahgozarSubscriptionMirrors {
     await const FlutterSecureStorage().write(key: _secureKey, value: jsonEncode(list));
   }
 
+  static Future<void> clear() async {
+    await const FlutterSecureStorage().delete(key: _secureKey);
+  }
+
   static Future<List<String>> load() async {
     try {
       final raw = await const FlutterSecureStorage().read(key: _secureKey);
