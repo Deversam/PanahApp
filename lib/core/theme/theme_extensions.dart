@@ -43,10 +43,10 @@ abstract final class PanahTokens {
 
   // Classic chic glass: frosted translucent panels, bright rim, top
   // sheen, real backdrop blur (shared per list for performance).
-  static const glassBlurSigma = 18.0;
-  static const glassRimDark = Color(0x73FFFFFF); // white 45%
+  static const glassBlurSigma = 20.0;
+  static const glassRimDark = Color(0x998FD3DE); // cyanSoft 60% — coloured edge light, not gray
   static const glassRimLight = Color(0xB3FFFFFF); // white 70%
-  static const glassHighlightDark = Color(0x24FFFFFF); // white 14%
+  static const glassHighlightDark = Color(0x14FFFFFF); // white 8% sheen only
   static const glassHighlightLight = Color(0x8CFFFFFF); // white 55%
 }
 

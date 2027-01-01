@@ -21,7 +21,11 @@ class PanahNightRoadBackground extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        RepaintBoundary(child: CustomPaint(painter: _NightRoadPainter(dark: dark, road: road))),
+        RepaintBoundary(
+          child: CustomPaint(
+            painter: _NightRoadPainter(dark: dark, road: road),
+          ),
+        ),
         ?child,
       ],
     );
@@ -44,9 +48,9 @@ class _NightRoadPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: dark
-              ? const [Color(0xFF16294A), PanahTokens.nightDeep, PanahTokens.night]
-              : const [Color(0xFFEAF1FC), Color(0xFFDCE9FA), PanahTokens.paper],
-          stops: const [0, .55, 1],
+              ? const [Color(0xFF1D3A6E), Color(0xFF12305E), PanahTokens.nightDeep, Color(0xFF0A1B38)]
+              : const [Color(0xFFDCEBFF), Color(0xFFC9DFFB), PanahTokens.paper],
+          stops: dark ? const [0, .38, .72, 1] : const [0, .55, 1],
         ).createShader(rect),
     );
 
@@ -59,11 +63,59 @@ class _NightRoadPainter extends CustomPainter {
       Paint()
         ..shader = RadialGradient(
           colors: [
-            (dark ? PanahTokens.blue : PanahTokens.blueSoft).withValues(alpha: dark ? .30 : .35),
+            (dark ? PanahTokens.blue : PanahTokens.blueSoft).withValues(alpha: dark ? .55 : .45),
             Colors.transparent,
           ],
         ).createShader(Rect.fromCircle(center: archCenter, radius: archRadius)),
     );
+    // Vivid colour orbs + light streaks BEHIND the glass: without bright
+    // colour/light back there, BackdropFilter has nothing visible to blur
+    // and frosted panels read flat gray (امیر, test-52). Blue/cyan glows
+    // pass behind cards, rows and the floating nav on every screen.
+    void orb(Offset c, double r, Color color, double alpha) {
+      canvas.drawCircle(
+        c,
+        r,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              color.withValues(alpha: alpha),
+              color.withValues(alpha: alpha * .45),
+              Colors.transparent,
+            ],
+            stops: const [0, .55, 1],
+          ).createShader(Rect.fromCircle(center: c, radius: r)),
+      );
+    }
+
+    final w = size.width;
+    final h = size.height;
+    if (dark) {
+      orb(Offset(w * .88, h * .06), w * .62, PanahTokens.cyan, .44);
+      orb(Offset(w * .02, h * .30), w * .70, PanahTokens.blue, .62);
+      orb(Offset(w * .96, h * .52), w * .58, PanahTokens.blue, .55);
+      orb(Offset(w * .10, h * .78), w * .66, PanahTokens.cyan, .42);
+      orb(Offset(w * .82, h * .94), w * .60, PanahTokens.blue, .58);
+      orb(Offset(w * .50, h * .38), w * .55, PanahTokens.cyan, .30);
+    } else {
+      orb(Offset(w * .88, h * .06), w * .62, PanahTokens.cyan, .38);
+      orb(Offset(w * .02, h * .32), w * .70, PanahTokens.blueSoft, .55);
+      orb(Offset(w * .94, h * .60), w * .58, PanahTokens.blue, .30);
+      orb(Offset(w * .12, h * .86), w * .62, PanahTokens.cyan, .34);
+    }
+    // Diagonal light streaks crossing behind the panels.
+    for (final (y0, alpha, width) in [(.16, .20, 26.0), (.44, .14, 18.0), (.70, .18, 30.0)]) {
+      canvas.drawLine(
+        Offset(-w * .1, h * y0),
+        Offset(w * 1.1, h * (y0 - .18)),
+        Paint()
+          ..strokeWidth = width
+          ..strokeCap = StrokeCap.round
+          ..color = (dark ? PanahTokens.cyanSoft : PanahTokens.blueSoft).withValues(alpha: dark ? alpha : alpha * .8)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 18),
+      );
+    }
+
     // Two thin arch rings — the «گذرگاه» frame.
     for (final (scale, alpha) in [(.78, .20), (.95, .10)]) {
       canvas.drawArc(
@@ -81,11 +133,11 @@ class _NightRoadPainter extends CustomPainter {
     if (dark) {
       // Stars: fixed pseudo-random points, brighter near the top.
       final star = Paint()..color = Colors.white;
-      for (var i = 0; i < 90; i++) {
+      for (var i = 0; i < 130; i++) {
         final x = _hash(i, 7) * size.width;
-        final y = _hash(i, 13) * size.height * .62;
-        final r = .6 + _hash(i, 21) * 1.3;
-        star.color = Colors.white.withValues(alpha: .12 + _hash(i, 31) * .5 * (1 - y / size.height));
+        final y = _hash(i, 13) * size.height;
+        final r = .7 + _hash(i, 21) * 1.9;
+        star.color = (i % 3 == 0 ? PanahTokens.cyanSoft : Colors.white).withValues(alpha: .25 + _hash(i, 31) * .65);
         canvas.drawCircle(Offset(x, y), r, star);
       }
     }

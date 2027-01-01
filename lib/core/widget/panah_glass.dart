@@ -5,7 +5,8 @@ import 'package:material_ui/material_ui.dart';
 
 /// PanahGozar classic chic glass — frosted translucent panels over the
 /// night road. Real [BackdropFilter] blur (moderate sigma) with a
-/// saturation lift, subtle white/navy translucency, a 1px bright rim,
+/// strong saturation (no brightness lift — that washed panels gray),
+/// navy/blue translucency (never a white/gray wash), a 1px bright rim,
 /// a soft shadow, rounded corners and a slight top sheen. Consistent
 /// everywhere: cards, navigation, sheets, dialogs, login, rows and the
 /// connect button.
@@ -40,7 +41,7 @@ class PanahGlassSurface extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final s = sigma ?? PanahTokens.glassBlurSigma;
     return ui.ImageFilter.compose(
-      outer: ui.ColorFilter.matrix(_saturationMatrix(dark ? 1.4 : 1.22, dark ? 5 : 2)),
+      outer: ui.ColorFilter.matrix(_saturationMatrix(dark ? 1.75 : 1.35, 0)),
       inner: ui.ImageFilter.blur(sigmaX: s, sigmaY: s),
     );
   }
@@ -49,10 +50,26 @@ class PanahGlassSurface extends StatelessWidget {
     const lr = 0.2126, lg = 0.7152, lb = 0.0722;
     final inv = 1 - saturation;
     return [
-      inv * lr + saturation, inv * lg, inv * lb, 0, lift,
-      inv * lr, inv * lg + saturation, inv * lb, 0, lift,
-      inv * lr, inv * lg, inv * lb + saturation, 0, lift,
-      0, 0, 0, 1, 0,
+      inv * lr + saturation,
+      inv * lg,
+      inv * lb,
+      0,
+      lift,
+      inv * lr,
+      inv * lg + saturation,
+      inv * lb,
+      0,
+      lift,
+      inv * lr,
+      inv * lg,
+      inv * lb + saturation,
+      0,
+      lift,
+      0,
+      0,
+      0,
+      1,
+      0,
     ];
   }
 
@@ -71,14 +88,14 @@ class PanahGlassSurface extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: dark
                     ? [
-                        Colors.white.withValues(alpha: .11),
-                        (tint ?? PanahTokens.cyan).withValues(alpha: .09),
-                        PanahTokens.nightCard.withValues(alpha: .55),
+                        PanahTokens.blue.withValues(alpha: .20),
+                        (tint ?? PanahTokens.cyan).withValues(alpha: .06),
+                        PanahTokens.navy.withValues(alpha: .48),
                       ]
                     : [
-                        Colors.white.withValues(alpha: .50),
-                        (tint ?? PanahTokens.blue).withValues(alpha: .08),
-                        PanahTokens.paper.withValues(alpha: .52),
+                        Colors.white.withValues(alpha: .34),
+                        (tint ?? PanahTokens.blue).withValues(alpha: .14),
+                        PanahTokens.paper.withValues(alpha: .40),
                       ],
                 stops: const [0, .45, 1],
               ),
@@ -92,10 +109,7 @@ class PanahGlassSurface extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.center,
-                  colors: [
-                    dark ? PanahTokens.glassHighlightDark : PanahTokens.glassHighlightLight,
-                    Colors.transparent,
-                  ],
+                  colors: [dark ? PanahTokens.glassHighlightDark : PanahTokens.glassHighlightLight, Colors.transparent],
                 ),
               ),
             ),
@@ -107,10 +121,7 @@ class PanahGlassSurface extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 borderRadius: radius,
-                border: Border.all(
-                  color: dark ? PanahTokens.glassRimDark : PanahTokens.glassRimLight,
-                  width: 1,
-                ),
+                border: Border.all(color: dark ? PanahTokens.glassRimDark : PanahTokens.glassRimLight, width: 1),
               ),
             ),
           ),
@@ -119,7 +130,12 @@ class PanahGlassSurface extends StatelessWidget {
     );
     Widget surface = ClipRRect(
       borderRadius: radius,
-      child: blur ? BackdropFilter(filter: filter(context, sigma: sigma), child: content) : content,
+      child: blur
+          ? BackdropFilter(
+              filter: filter(context, sigma: sigma),
+              child: content,
+            )
+          : content,
     );
     surface = DecoratedBox(
       decoration: BoxDecoration(
@@ -140,11 +156,7 @@ class PanahGlassSurface extends StatelessWidget {
 
   /// Translucent row for scrolling lists over one shared
   /// [PanahGlassBackdrop]: frosted fill, bright rim, no own filter.
-  static BoxDecoration rowDecoration(
-    BuildContext context, {
-    BorderRadius? borderRadius,
-    bool selected = false,
-  }) {
+  static BoxDecoration rowDecoration(BuildContext context, {BorderRadius? borderRadius, bool selected = false}) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final scheme = Theme.of(context).colorScheme;
     return BoxDecoration(
@@ -158,13 +170,10 @@ class PanahGlassSurface extends StatelessWidget {
                 scheme.primaryContainer.withValues(alpha: dark ? .54 : .64),
               ]
             : dark
-            ? [Colors.white.withValues(alpha: .09), PanahTokens.nightCard.withValues(alpha: .48)]
-            : [Colors.white.withValues(alpha: .54), PanahTokens.paper.withValues(alpha: .58)],
+            ? [PanahTokens.blue.withValues(alpha: .16), PanahTokens.navy.withValues(alpha: .44)]
+            : [Colors.white.withValues(alpha: .36), PanahTokens.paper.withValues(alpha: .42)],
       ),
-      border: Border.all(
-        color: dark ? PanahTokens.glassRimDark : PanahTokens.glassRimLight,
-        width: 1,
-      ),
+      border: Border.all(color: dark ? PanahTokens.glassRimDark : PanahTokens.glassRimLight, width: 1),
     );
   }
 }
@@ -185,11 +194,9 @@ class PanahIconBadge extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: accent
-            ? scheme.primaryContainer.withValues(alpha: .85)
-            : scheme.surfaceContainerHighest.withValues(alpha: .75),
+        color: accent ? scheme.primaryContainer.withValues(alpha: .85) : PanahTokens.blue.withValues(alpha: .28),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(16), bottom: Radius.circular(10)),
-        border: Border.all(color: Colors.white.withValues(alpha: .28)),
+        border: Border.all(color: PanahTokens.cyanSoft.withValues(alpha: .45)),
       ),
       child: Icon(icon, size: size * .52, color: accent ? scheme.onPrimaryContainer : scheme.onSurfaceVariant),
     );
