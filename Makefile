@@ -309,20 +309,6 @@ android-apk-release:
 	for f in $$(find build/app/outputs -name '*x86_64*.apk' | head -n 1); do cp "$$f" dist/panahgozar-abi/PanahGozar-Android-x86_64.apk; done
 	for f in $$(find build/app/outputs -name 'app-release.apk' | head -n 1); do cp "$$f" dist/panahgozar-abi/PanahGozar-Android-universal.apk; done
 	ls -lh dist/panahgozar-abi
-	# Also build the AAB (Play-style splits) in the same job: per-device
-	# download is far smaller than the universal APK. Direct-install APKs
-	# above stay the primary artifacts.
-	fastforge package \
-	  --platform android \
-	  --targets aab \
-	  --skip-clean \
-	  --flutter-build-args obfuscate,split-debug-info=build/symbols \
-	  --build-target=$(TARGET) \
-	  --build-dart-define=sentry_dsn=$(SENTRY_DSN) --build-dart-define=commit=$(APP_COMMIT) --build-dart-define=commit_date=$(APP_COMMIT_DATE) --build-dart-define=beta=$(APP_BETA) --build-dart-define=panahgozar_release=$(GITHUB_RUN_NUMBER)
-	find dist build/app/outputs -name '*.aab' -print
-	for f in $$(find dist build/app/outputs -name '*.aab' | head -n 1); do cp "$$f" dist/panahgozar-abi/PanahGozar-Android.aab; done
-	ls -lh dist/panahgozar-abi
-
 android-aab-release:
 	fastforge package \
 	  --platform android \
