@@ -176,6 +176,7 @@ class ProxyTile extends HookConsumerWidget with PresLogger {
             _UsedBeforeBadge(lastUse: proxy.lastUse.toInt(), faded: faded),
           // its speed was checked automatically: whether the check ran, and what it found
           if (proxy.hasTransferCheck()) TransferCheckBadge(proxy.transferCheck, faded: faded),
+          _ProtocolBadge(proxy.typeWithoutStatus),
           Flexible(
             child: ProxyTypeLabel(
               proxy.typeWithoutStatus,
@@ -785,4 +786,38 @@ class _FlagSlot extends StatelessWidget {
       decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(8)),
     ),
   );
+}
+
+/// Small protocol icon chip before the type label: QUIC protocols get a bolt,
+/// TLS-camouflaged ones a shield, WireGuard-family a key, the rest a generic
+/// swap icon. Kit colours only (blue fill, cyan icon on navy).
+class _ProtocolBadge extends StatelessWidget {
+  const _ProtocolBadge(this.type);
+  final String type;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = type.toLowerCase();
+    final icon = switch (t) {
+      _ when t.contains('hysteria') || t.contains('tuic') || t.contains('juicity') || t.contains('shadowquic') =>
+        Icons.bolt_rounded,
+      _ when t.contains('shadowtls') || t.contains('anytls') || t.contains('trojan') || t.contains('naive') =>
+        Icons.shield_rounded,
+      _ when t.contains('wireguard') || t.contains('awg') || t.contains('warp') => Icons.vpn_key_rounded,
+      _ when t.contains('vless') || t.contains('vmess') => Icons.swap_horiz_rounded,
+      _ => Icons.router_rounded,
+    };
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 6),
+      child: Container(
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          color: const Color(0xFF2F5FD0).withValues(alpha: .25),
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: const Color(0xFF4FB6C8).withValues(alpha: .45)),
+        ),
+        child: Icon(icon, size: 13, color: const Color(0xFF4FB6C8)),
+      ),
+    );
+  }
 }

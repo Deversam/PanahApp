@@ -20,6 +20,7 @@ enum ProxyType {
   juicity("Juicity"),
   shadowquic("ShadowQUIC"),
   hysteria2("Hysteria2"),
+  anytls("AnyTLS"),
   mieru("Mieru"),
 
   selector("Selector"),
